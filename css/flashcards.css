@@ -1,0 +1,378 @@
+/* ==========================================================================
+   FlashMe Japan - Flashcards View Stylesheet
+   ========================================================================== */
+
+.flashcard-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Deck Toolbar */
+.deck-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.toolbar-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toolbar-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--panel-border);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-chip input[type="checkbox"] {
+  accent-color: var(--primary-color);
+}
+
+.select-input {
+  background-color: var(--bg-color);
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* HUD Banner */
+.hud-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 0.9rem;
+}
+
+.hud-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-value {
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.badge-srs {
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Interactive Flashcard Card */
+.flashcard-container {
+  width: 100%;
+  perspective: 1000px;
+}
+
+.flashcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 380px;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card-correct {
+  border-color: var(--success-color) !important;
+  box-shadow: 0 0 15px rgba(46, 125, 50, 0.15);
+}
+
+.card-incorrect {
+  border-color: var(--danger-color) !important;
+  box-shadow: 0 0 15px rgba(198, 40, 40, 0.15);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-type-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--primary-color);
+  background-color: var(--primary-light);
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+/* Big Symbol Display */
+.symbol-display {
+  font-family: var(--font-japanese);
+  font-size: 5.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-main);
+  padding: 10px 0;
+  line-height: 1.1;
+  user-select: none;
+}
+
+.symbol-concealed {
+  color: var(--text-muted);
+  font-style: italic;
+  letter-spacing: 2px;
+}
+
+/* Drawing Canvas Section */
+.drawing-pad-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  background-color: var(--bg-color);
+  border: 1px dashed var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+}
+
+.drawing-canvas {
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.canvas-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Keyboard Input Area */
+.input-area {
+  display: flex;
+  gap: 12px;
+}
+
+.input-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.card-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1.1rem;
+  font-family: var(--font-sans), var(--font-japanese);
+  border: 2px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: border-color var(--transition-fast);
+}
+
+.card-input:focus {
+  border-color: var(--primary-color);
+}
+
+.ime-hint {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-japanese);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  pointer-events: none;
+}
+
+/* Result & Details Box */
+.result-details-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.result-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.banner-correct {
+  background-color: rgba(46, 125, 50, 0.12);
+  color: var(--success-color);
+}
+
+.banner-incorrect {
+  background-color: rgba(198, 40, 40, 0.12);
+  color: var(--danger-color);
+}
+
+/* Details Grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.detail-item {
+  background-color: var(--bg-color);
+  border: 1px solid var(--panel-border);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.detail-val {
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-japanese);
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+/* Mnemonic Card Box */
+.mnemonic-card-box {
+  background-color: var(--primary-light);
+  border: 1px solid var(--panel-border);
+  border-left: 4px solid var(--primary-color);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mnemonic-header {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mnemonic-text {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  line-height: 1.4;
+}
+
+/* Sample Japanese Context Sentence Reveal */
+.sample-sentence-card {
+  background-color: var(--bg-color);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sentence-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sentence-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.sentence-jp {
+  font-family: var(--font-japanese);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.sentence-reading {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.sentence-en {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* 60s Arcade Blitz Banner */
+.arcade-timer-banner {
+  background: linear-gradient(135deg, var(--primary-color), #8e24aa);
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.arcade-clock {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.arcade-score {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

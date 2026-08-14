@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="washi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlashMe Japan - Portable Japanese Flashcards & Symbol Codex</title>
+
+  <!-- Google Fonts for Authentic Japanese Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Core & View Stylesheets -->
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/flashcards.css" />
+  <link rel="stylesheet" href="css/codex.css" />
+  <link rel="stylesheet" href="css/stats.css" />
+</head>
+<body>
+
+  <!-- Main Application Header -->
+  <header class="app-header">
+    <div class="logo-area">
+      <span class="logo-icon">🏯</span>
+      <div>
+        <span class="logo-text">FlashMe Japan</span>
+        <span class="logo-sub">Portable Symbol Trainer & Codex</span>
+      </div>
+    </div>
+
+    <!-- Routing Navigation -->
+    <nav class="app-nav">
+      <button class="nav-btn active" id="nav-flashcards">🎴 Flashcards</button>
+      <button class="nav-btn" id="nav-codex">📖 Codex</button>
+      <button class="nav-btn" id="nav-stats">📊 Metrics & Badges</button>
+    </nav>
+
+    <!-- Gamification & USB Controls Bar -->
+    <div class="header-gamification">
+      <div class="header-streak-badge" title="Daily Study Streak">
+        <span>🔥</span>
+        <span id="header-streak-val">1 d</span>
+      </div>
+
+      <div class="user-xp-box" title="Level Rank & XP Progress">
+        <span class="user-rank" id="header-rank-title">見習い (Apprentice)</span>
+        <div class="xp-mini-bar-bg">
+          <div class="xp-mini-bar-fill" id="header-xp-fill"></div>
+        </div>
+      </div>
+
+      <!-- Theme Switcher -->
+      <select id="theme-select" class="select-input" title="Choose Visual Theme">
+        <option value="washi">📜 Zen Washi</option>
+        <option value="dark">🌙 Midnight Dark</option>
+        <option value="sakura">🌸 Sakura Soft</option>
+        <option value="matcha">🍵 Matcha Zen</option>
+      </select>
+
+      <!-- USB Backup Controls -->
+      <button class="btn-icon" id="btn-export-usb" title="Save Backup JSON to USB Stick">💾 Save USB</button>
+      <button class="btn-icon" id="btn-import-usb" title="Load Backup JSON from USB Stick">📂 Load USB</button>
+      <input type="file" id="file-import-usb" class="hidden" accept=".json" />
+    </div>
+  </header>
+
+  <!-- Main Content View Area -->
+  <main class="app-main">
+    <!-- View 1: Interactive Flashcard Queue -->
+    <section id="view-flashcards" class="view-panel"></section>
+
+    <!-- View 2: Exhaustive Japanese Symbol Codex Reference -->
+    <section id="view-codex" class="view-panel hidden"></section>
+
+    <!-- View 3: Gamification Metrics & Stats Dashboard -->
+    <section id="view-stats" class="view-panel hidden"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <p>FlashMe Japan v1.0 • Portable Japanese Language Speed Trainer & Codex • Zero-Install USB Ready</p>
+  </footer>
+
+  <!-- Self-Contained Standalone Bundle (No CORS file:/// Restrictions) -->
+  <script src="js/app.bundle.js"></script>
+</body>
+</html>

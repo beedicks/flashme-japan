@@ -1,0 +1,245 @@
+/* ==========================================================================
+   FlashMe Japan - Gamification Metrics Dashboard Stylesheet
+   ========================================================================== */
+
+.stats-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stats-header h2 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.stats-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Metrics Top Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.metric-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metric-icon {
+  font-size: 1.3rem;
+}
+
+.metric-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.rank-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.stat-highlight {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.xp-progress-bar-container,
+.daily-progress-bar-container {
+  width: 100%;
+  height: 10px;
+  background-color: var(--bg-color);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.xp-progress-bar,
+.daily-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+  width: 0%;
+  transition: width var(--transition-normal);
+}
+
+.xp-text,
+.metric-sub-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* SRS Stage Distribution */
+.srs-distribution-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.srs-stage-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.srs-stage-item {
+  background-color: var(--bg-color);
+  border: 1px solid var(--panel-border);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stage-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.stage-count {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* Problem Characters Heatmap */
+.problem-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px;
+}
+
+.problem-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 8px;
+  background-color: var(--danger-bg);
+  border-color: rgba(201, 42, 42, 0.2);
+}
+
+.problem-symbol {
+  font-size: 2.2rem;
+  font-weight: 700;
+  font-family: 'Noto Serif JP', serif;
+  color: var(--danger-color);
+}
+
+.problem-reading {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.problem-acc {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--danger-color);
+}
+
+.problem-wrong {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.empty-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 20px;
+  color: var(--text-muted);
+}
+
+/* Achievements Badges */
+.achievements-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.badge-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  transition: opacity var(--transition-fast);
+}
+
+.badge-card.locked {
+  opacity: 0.5;
+  background-color: var(--bg-color);
+}
+
+.badge-card.unlocked {
+  border-color: var(--accent-color);
+}
+
+.badge-icon {
+  font-size: 2rem;
+}
+
+.badge-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.badge-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.badge-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-top: 2px;
+}

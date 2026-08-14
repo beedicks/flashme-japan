@@ -1,0 +1,57 @@
+================================================================================
+                           FLASHME JAPAN - TECHNICAL CODEX
+                            OFFICIAL SPECIFICATION v1.0
+================================================================================
+
+1. APPLICATION OVERVIEW & PORTABILITY CONTRACT
+--------------------------------------------------------------------------------
+FlashMe Japan is a zero-install, USB-portable Japanese speed trainer and symbol 
+reference catalog. It provides complete coverage for:
+  - 104 Hiragana characters (Basic, Dakuon, Yōon)
+  - 116 Katakana characters (Basic, Dakuon, Yōon, Extended loanwords)
+  - Beginner Kanji (JLPT N5 & N4) with readings, stroke counts, components,
+    etymological memory mnemonics, and Japanese sample context sentences.
+
+Portable Operational Guarantee:
+The application executes 100% offline via double-clicking `index.html` on any
+Windows, macOS, or Linux computer (or directly from a USB flash drive) using
+standalone bundled code (`js/app.bundle.js`) without CORS file:/// restrictions.
+
+--------------------------------------------------------------------------------
+2. FEATURE SPECIFICATIONS & NEW SYSTEMS
+--------------------------------------------------------------------------------
+- Interactive Stroke Drawing Pad:
+  - Toggleable canvas overlaid on flashcards for drawing Kana/Kanji strokes.
+  - Supports touch gestures and mouse drawing with clear canvas controls.
+
+- Audio-Only Listening Quiz Mode:
+  - Conceals visual symbols (`🎧 ?`) and plays native Japanese speech audio.
+  - Tests listening comprehension and ear calibration.
+
+- 60-Second Arcade Blitz Time Attack Mode:
+  - Time-attack practice mode with a 60-second countdown timer.
+  - Earn +2s time bonuses for fast answers (<=1.2s) and combo score multipliers.
+
+- Custom Deck Builder & CSV/JSON Importer:
+  - Import custom vocabulary lists via `.csv` or `.json` files.
+  - Custom decks persist in local storage.
+
+- Kanji Memory Mnemonics & Radical Component Breakdowns:
+  - Etymological stories explaining character component origins.
+
+- Printable Paper Cheat Sheet & CSS Print Engine:
+  - 1-click `🖨️ Print Cheat Sheet` button in the Codex.
+  - Uses `@media print` layout rules for clean paper cheat sheets.
+
+- Spaced Repetition System (Leitner 5-Box SRS):
+  - Automatically moves cards through Box 1 (New) to Box 5 (Mastered).
+
+- 50 Unlockable Achievements & Level Ranks:
+  - 10 Level ranks (見習い Apprentice → 漢字王 Kanji King).
+  - 50 unlockable badges across 8 categories.
+
+--------------------------------------------------------------------------------
+3. USB MAINTAINABILITY & BACKUP INSTRUCTIONS
+--------------------------------------------------------------------------------
+- Save USB: Exports complete SRS & gamification progress into a `.json` backup file.
+- Load USB: Restores full study progress on any new computer or browser.

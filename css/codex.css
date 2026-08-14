@@ -1,0 +1,359 @@
+/* ==========================================================================
+   FlashMe Japan - Codex View Stylesheet
+   ========================================================================== */
+
+.codex-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.codex-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.codex-title-area h2 {
+  font-size: 1.5rem;
+  color: var(--primary-color);
+}
+
+.codex-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Category Tabs */
+.codex-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tab-btn {
+  background: var(--bg-color);
+  border: 1px solid var(--panel-border);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--text-main);
+}
+
+.tab-btn.active {
+  background: var(--primary-color);
+  color: #ffffff;
+  border-color: var(--primary-color);
+}
+
+/* Search Bar */
+.codex-search-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+}
+
+.search-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Symbol Grid Container */
+.codex-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 14px;
+}
+
+.empty-grid-msg {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Individual Symbol Codex Card */
+.codex-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 10px;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  position: relative;
+}
+
+.codex-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-color);
+}
+
+.codex-card-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.codex-type-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background-color: var(--bg-color);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.codex-srs-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ccc;
+}
+
+.codex-srs-dot.box-1 { background-color: #e0e0e0; }
+.codex-srs-dot.box-2 { background-color: #ffb74d; }
+.codex-srs-dot.box-3 { background-color: #64b5f6; }
+.codex-srs-dot.box-4 { background-color: #81c784; }
+.codex-srs-dot.box-5 { background-color: #ffd54f; }
+
+.codex-symbol {
+  font-family: var(--font-japanese);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.codex-reading {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-top: 4px;
+}
+
+.codex-meaning {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90px;
+}
+
+/* Modal Inspector Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.codex-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-symbol-large {
+  font-family: var(--font-japanese);
+  font-size: 5rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-main);
+}
+
+.modal-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.modal-detail-box {
+  background-color: var(--bg-color);
+  border: 1px solid var(--panel-border);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.modal-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+.modal-sentence-box {
+  background-color: var(--bg-color);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modal-sentence-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.modal-sentence-jp {
+  font-family: var(--font-japanese);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.modal-sentence-reading {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.modal-sentence-en {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.modal-mastery-box {
+  background-color: var(--primary-light);
+  border: 1px solid var(--panel-border);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.mastery-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.mastery-stats-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   PRINT MEDIA STYLESHEET (🖨️ Printable Cheat Sheet Engine)
+   ========================================================================== */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .app-header, .app-footer, .codex-search-row, .codex-tabs, .modal-overlay, #btn-print-codex, #btn-import-custom-deck {
+    display: none !important;
+  }
+  .view-panel.hidden {
+    display: none !important;
+  }
+  #view-codex {
+    display: block !important;
+  }
+  .codex-header {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 20px !important;
+  }
+  .codex-title-area h2 {
+    color: #000000 !important;
+    font-size: 1.8rem !important;
+  }
+  .codex-grid {
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 8px !important;
+  }
+  .codex-card {
+    border: 1px solid #000000 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    padding: 6px !important;
+  }
+  .codex-symbol {
+    font-size: 2rem !important;
+    color: #000000 !important;
+  }
+  .codex-reading {
+    color: #333333 !important;
+    font-size: 0.8rem !important;
+  }
+  .codex-meaning {
+    color: #555555 !important;
+    font-size: 0.75rem !important;
+  }
+}

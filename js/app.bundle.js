@@ -1,2057 +1,2108 @@
-/**
- * FlashMe Japan - Complete Standalone Application Bundle
- * Built for zero-install USB offline execution via file:/// protocol.
- */
-
-(function() {
-  'use strict';
-
-  // --- DATASETS ---
-  /**
- * FlashMe Japan - Complete Hiragana Dataset
- * Includes Gojūon (Basic 46), Dakuon & Handakuon (25), and Yōon (36)
- */
-
-const HIRAGANA_DATA = [
-  // --- Basic Gojūon (46) ---
-  { id: 'h_a', symbol: 'あ', type: 'hiragana', group: 'basic', romaji: 'a', meanings: ['a'], sampleWord: 'あさ (asa - morning)' },
-  { id: 'h_i', symbol: 'い', type: 'hiragana', group: 'basic', romaji: 'i', meanings: ['i'], sampleWord: 'いぬ (inu - dog)' },
-  { id: 'h_u', symbol: 'う', type: 'hiragana', group: 'basic', romaji: 'u', meanings: ['u'], sampleWord: '海 (umi - sea)' },
-  { id: 'h_e', symbol: 'え', type: 'hiragana', group: 'basic', romaji: 'e', meanings: ['e'], sampleWord: '駅 (eki - station)' },
-  { id: 'h_o', symbol: 'お', type: 'hiragana', group: 'basic', romaji: 'o', meanings: ['o'], sampleWord: 'お茶 (ocha - tea)' },
-
-  { id: 'h_ka', symbol: 'か', type: 'hiragana', group: 'basic', romaji: 'ka', meanings: ['ka'], sampleWord: '川 (kawa - river)' },
-  { id: 'h_ki', symbol: 'き', type: 'hiragana', group: 'basic', romaji: 'ki', meanings: ['ki'], sampleWord: '木 (ki - tree)' },
-  { id: 'h_ku', symbol: 'く', type: 'hiragana', group: 'basic', romaji: 'ku', meanings: ['ku'], sampleWord: '車 (kuruma - car)' },
-  { id: 'h_ke', symbol: 'け', type: 'hiragana', group: 'basic', romaji: 'ke', meanings: ['ke'], sampleWord: '池 (ike - pond)' },
-  { id: 'h_ko', symbol: 'こ', type: 'hiragana', group: 'basic', romaji: 'ko', meanings: ['ko'], sampleWord: '子供 (kodomo - child)' },
-
-  { id: 'h_sa', symbol: 'さ', type: 'hiragana', group: 'basic', romaji: 'sa', meanings: ['sa'], sampleWord: '魚 (sakana - fish)' },
-  { id: 'h_shi', symbol: 'し', type: 'hiragana', group: 'basic', romaji: 'shi', meanings: ['shi', 'si'], sampleWord: '白 (shiro - white)' },
-  { id: 'h_su', symbol: 'す', type: 'hiragana', group: 'basic', romaji: 'su', meanings: ['su'], sampleWord: '寿司 (sushi - sushi)' },
-  { id: 'h_se', symbol: 'せ', type: 'hiragana', group: 'basic', romaji: 'se', meanings: ['se'], sampleWord: '世界 (sekai - world)' },
-  { id: 'h_so', symbol: 'そ', type: 'hiragana', group: 'basic', romaji: 'so', meanings: ['so'], sampleWord: '空 (sora - sky)' },
-
-  { id: 'h_ta', symbol: 'た', type: 'hiragana', group: 'basic', romaji: 'ta', meanings: ['ta'], sampleWord: '卵 (tamago - egg)' },
-  { id: 'h_chi', symbol: 'ち', type: 'hiragana', group: 'basic', romaji: 'chi', meanings: ['chi', 'ti'], sampleWord: '地下鉄 (chikatetsu - subway)' },
-  { id: 'h_tsu', symbol: 'つ', type: 'hiragana', group: 'basic', romaji: 'tsu', meanings: ['tsu', 'tu'], sampleWord: '机 (tsukue - desk)' },
-  { id: 'h_te', symbol: 'て', type: 'hiragana', group: 'basic', romaji: 'te', meanings: ['te'], sampleWord: '手 (te - hand)' },
-  { id: 'h_to', symbol: 'と', type: 'hiragana', group: 'basic', romaji: 'to', meanings: ['to'], sampleWord: '友達 (tomodachi - friend)' },
-
-  { id: 'h_na', symbol: 'な', type: 'hiragana', group: 'basic', romaji: 'na', meanings: ['na'], sampleWord: '夏 (natsu - summer)' },
-  { id: 'h_ni', symbol: 'に', type: 'hiragana', group: 'basic', romaji: 'ni', meanings: ['ni'], sampleWord: '日本 (nihon - Japan)' },
-  { id: 'h_nu', symbol: 'ぬ', type: 'hiragana', group: 'basic', romaji: 'nu', meanings: ['nu'], sampleWord: '犬 (inu - dog)' },
-  { id: 'h_ne', symbol: 'ね', type: 'hiragana', group: 'basic', romaji: 'ne', meanings: ['ne'], sampleWord: '猫 (neko - cat)' },
-  { id: 'h_no', symbol: 'の', type: 'hiragana', group: 'basic', romaji: 'no', meanings: ['no'], sampleWord: '飲み物 (nomimono - drink)' },
-
-  { id: 'h_ha', symbol: 'は', type: 'hiragana', group: 'basic', romaji: 'ha', meanings: ['ha', 'wa'], sampleWord: '花 (hana - flower)' },
-  { id: 'h_hi', symbol: 'ひ', type: 'hiragana', group: 'basic', romaji: 'hi', meanings: ['hi'], sampleWord: '光 (hikari - light)' },
-  { id: 'h_fu', symbol: 'ふ', type: 'hiragana', group: 'basic', romaji: 'fu', meanings: ['fu', 'hu'], sampleWord: '冬 (fuyu - winter)' },
-  { id: 'h_he', symbol: 'へ', type: 'hiragana', group: 'basic', romaji: 'he', meanings: ['he', 'e'], sampleWord: '部屋 (heya - room)' },
-  { id: 'h_ho', symbol: 'ほ', type: 'hiragana', group: 'basic', romaji: 'ho', meanings: ['ho'], sampleWord: '星 (hoshi - star)' },
-
-  { id: 'h_ma', symbol: 'ま', type: 'hiragana', group: 'basic', romaji: 'ma', meanings: ['ma'], sampleWord: '町 (machi - town)' },
-  { id: 'h_mi', symbol: 'み', type: 'hiragana', group: 'basic', romaji: 'mi', meanings: ['mi'], sampleWord: '水 (mizu - water)' },
-  { id: 'h_mu', symbol: 'む', type: 'hiragana', group: 'basic', romaji: 'mu', meanings: ['mu'], sampleWord: '虫 (mushi - insect)' },
-  { id: 'h_me', symbol: 'め', type: 'hiragana', group: 'basic', romaji: 'me', meanings: ['me'], sampleWord: '目 (me - eye)' },
-  { id: 'h_mo', symbol: 'も', type: 'hiragana', group: 'basic', romaji: 'mo', meanings: ['mo'], sampleWord: '森 (mori - forest)' },
-
-  { id: 'h_ya', symbol: 'や', type: 'hiragana', group: 'basic', romaji: 'ya', meanings: ['ya'], sampleWord: '山 (yama - mountain)' },
-  { id: 'h_yu', symbol: 'ゆ', type: 'hiragana', group: 'basic', romaji: 'yu', meanings: ['yu'], sampleWord: '雪 (yuki - snow)' },
-  { id: 'h_yo', symbol: 'よ', type: 'hiragana', group: 'basic', romaji: 'yo', meanings: ['yo'], sampleWord: '夜 (yoru - night)' },
-
-  { id: 'h_ra', symbol: 'ら', type: 'hiragana', group: 'basic', romaji: 'ra', meanings: ['ra'], sampleWord: '桜 (sakura - cherry blossom)' },
-  { id: 'h_ri', symbol: 'り', type: 'hiragana', group: 'basic', romaji: 'ri', meanings: ['ri'], sampleWord: 'リンゴ (ringo - apple)' },
-  { id: 'h_ru', symbol: 'る', type: 'hiragana', group: 'basic', romaji: 'ru', meanings: ['ru'], sampleWord: '部屋に居る (iru - to be)' },
-  { id: 'h_re', symbol: 'れ', type: 'hiragana', group: 'basic', romaji: 're', meanings: ['re'], sampleWord: '歴史 (rekishi - history)' },
-  { id: 'h_ro', symbol: 'ろ', type: 'hiragana', group: 'basic', romaji: 'ro', meanings: ['ro'], sampleWord: '白 (shiro - white)' },
-
-  { id: 'h_wa', symbol: 'わ', type: 'hiragana', group: 'basic', romaji: 'wa', meanings: ['wa'], sampleWord: '私 (watashi - I, me)' },
-  { id: 'h_wo', symbol: 'を', type: 'hiragana', group: 'basic', romaji: 'wo', meanings: ['wo', 'o'], sampleWord: '本を読む (o - particle)' },
-  { id: 'h_n',  symbol: 'ん', type: 'hiragana', group: 'basic', romaji: 'n',  meanings: ['n', 'nn'], sampleWord: '本 (hon - book)' },
-
-  // --- Dakuon & Handakuon (25) ---
-  { id: 'h_ga', symbol: 'が', type: 'hiragana', group: 'dakuon', romaji: 'ga', meanings: ['ga'], sampleWord: '学校 (gakkou - school)' },
-  { id: 'h_gi', symbol: 'ぎ', type: 'hiragana', group: 'dakuon', romaji: 'gi', meanings: ['gi'], sampleWord: '銀行 (ginkou - bank)' },
-  { id: 'h_gu', symbol: 'ぐ', type: 'hiragana', group: 'dakuon', romaji: 'gu', meanings: ['gu'], sampleWord: '家具 (kagu - furniture)' },
-  { id: 'h_ge', symbol: 'げ', type: 'hiragana', group: 'dakuon', romaji: 'ge', meanings: ['ge'], sampleWord: '月曜日 (getsuyoubi - Monday)' },
-  { id: 'h_go', symbol: 'ご', type: 'hiragana', group: 'dakuon', romaji: 'go', meanings: ['go'], sampleWord: 'ご飯 (gohan - rice/meal)' },
-
-  { id: 'h_za', symbol: 'ざ', type: 'hiragana', group: 'dakuon', romaji: 'za', meanings: ['za'], sampleWord: '雑誌 (zasshi - magazine)' },
-  { id: 'h_ji', symbol: 'じ', type: 'hiragana', group: 'dakuon', romaji: 'ji', meanings: ['ji', 'zi'], sampleWord: '時間 (jikan - time)' },
-  { id: 'h_zu', symbol: 'ず', type: 'hiragana', group: 'dakuon', romaji: 'zu', meanings: ['zu'], sampleWord: '地図 (chizu - map)' },
-  { id: 'h_ze', symbol: 'ぜ', type: 'hiragana', group: 'dakuon', romaji: 'ze', meanings: ['ze'], sampleWord: '全部 (zenbu - all)' },
-  { id: 'h_zo', symbol: 'ぞ', type: 'hiragana', group: 'dakuon', romaji: 'zo', meanings: ['zo'], sampleWord: '象 (zou - elephant)' },
-
-  { id: 'h_da', symbol: 'だ', type: 'hiragana', group: 'dakuon', romaji: 'da', meanings: ['da'], sampleWord: '大学 (daigaku - university)' },
-  { id: 'h_dji', symbol: 'ぢ', type: 'hiragana', group: 'dakuon', romaji: 'ji', meanings: ['ji', 'dji'], sampleWord: '鼻血 (hanaji - nosebleed)' },
-  { id: 'h_dzu', symbol: 'づ', type: 'hiragana', group: 'dakuon', romaji: 'zu', meanings: ['zu', 'dzu'], sampleWord: 'つづく (tsuzuku - to continue)' },
-  { id: 'h_de', symbol: 'で', type: 'hiragana', group: 'dakuon', romaji: 'de', meanings: ['de'], sampleWord: '電車 (densha - train)' },
-  { id: 'h_do', symbol: 'ど', type: 'hiragana', group: 'dakuon', romaji: 'do', meanings: ['do'], sampleWord: '動物 (doubutsu - animal)' },
-
-  { id: 'h_ba', symbol: 'ば', type: 'hiragana', group: 'dakuon', romaji: 'ba', meanings: ['ba'], sampleWord: '場所 (basho - place)' },
-  { id: 'h_bi', symbol: 'び', type: 'hiragana', group: 'dakuon', romaji: 'bi', meanings: ['bi'], sampleWord: '美術館 (bijutsukan - museum)' },
-  { id: 'h_bu', symbol: 'ぶ', type: 'hiragana', group: 'dakuon', romaji: 'bu', meanings: ['bu'], sampleWord: '豚肉 (butaniku - pork)' },
-  { id: 'h_be', symbol: 'べ', type: 'hiragana', group: 'dakuon', romaji: 'be', meanings: ['be'], sampleWord: '勉強 (benkyou - study)' },
-  { id: 'h_bo', symbol: 'ぼ', type: 'hiragana', group: 'dakuon', romaji: 'bo', meanings: ['bo'], sampleWord: '帽子 (boushi - hat)' },
-
-  { id: 'h_pa', symbol: 'ぱ', type: 'hiragana', group: 'dakuon', romaji: 'pa', meanings: ['pa'], sampleWord: 'パン (pan - bread)' },
-  { id: 'h_pi', symbol: 'ぴ', type: 'hiragana', group: 'dakuon', romaji: 'pi', meanings: ['pi'], sampleWord: 'ピカピカ (pikapika - shiny)' },
-  { id: 'h_pu', symbol: 'ぷ', type: 'hiragana', group: 'dakuon', romaji: 'pu', meanings: ['pu'], sampleWord: 'プール (puuru - pool)' },
-  { id: 'h_pe', symbol: 'ぺ', type: 'hiragana', group: 'dakuon', romaji: 'pe', meanings: ['pe'], sampleWord: 'ペン (pen - pen)' },
-  { id: 'h_po', symbol: 'ぽ', type: 'hiragana', group: 'dakuon', romaji: 'po', meanings: ['po'], sampleWord: 'ポケット (poketto - pocket)' },
-
-  // --- Yōon Digraphs (36) ---
-  { id: 'h_kya', symbol: 'きゃ', type: 'hiragana', group: 'yoon', romaji: 'kya', meanings: ['kya'], sampleWord: 'キャベツ (kyabetsu - cabbage)' },
-  { id: 'h_kyu', symbol: 'きゅ', type: 'hiragana', group: 'yoon', romaji: 'kyu', meanings: ['kyu'], sampleWord: '野球 (yakyuu - baseball)' },
-  { id: 'h_kyo', symbol: 'きょ', type: 'hiragana', group: 'yoon', romaji: 'kyo', meanings: ['kyo'], sampleWord: '今日 (kyou - today)' },
-
-  { id: 'h_sha', symbol: 'しゃ', type: 'hiragana', group: 'yoon', romaji: 'sha', meanings: ['sha'], sampleWord: '写真 (shashin - photo)' },
-  { id: 'h_shu', symbol: 'しゅ', type: 'hiragana', group: 'yoon', romaji: 'shu', meanings: ['shu'], sampleWord: '宿題 (shukudai - homework)' },
-  { id: 'h_sho', symbol: 'しょ', type: 'hiragana', group: 'yoon', romaji: 'sho', meanings: ['sho'], sampleWord: '食堂 (shokudou - cafeteria)' },
-
-  { id: 'h_cha', symbol: 'ちゃ', type: 'hiragana', group: 'yoon', romaji: 'cha', meanings: ['cha'], sampleWord: 'お茶 (ocha - tea)' },
-  { id: 'h_chu', symbol: 'ちゅ', type: 'hiragana', group: 'yoon', romaji: 'chu', meanings: ['chu'], sampleWord: '中国 (chuugoku - China)' },
-  { id: 'h_cho', symbol: 'ちょ', type: 'hiragana', group: 'yoon', romaji: 'cho', meanings: ['cho'], sampleWord: '駐車場 (chuusha-jou - parking)' },
-
-  { id: 'h_nya', symbol: 'にゃ', type: 'hiragana', group: 'yoon', romaji: 'nya', meanings: ['nya'], sampleWord: 'こんにゃく (konnyaku)' },
-  { id: 'h_nyu', symbol: 'にゅ', type: 'hiragana', group: 'yoon', romaji: 'nyu', meanings: ['nyu'], sampleWord: '牛乳 (gyuunyuu - milk)' },
-  { id: 'h_nyo', symbol: 'にょ', type: 'hiragana', group: 'yoon', romaji: 'nyo', meanings: ['nyo'], sampleWord: '女房 (nyoubou - wife)' },
-
-  { id: 'h_hya', symbol: 'ひゃ', type: 'hiragana', group: 'yoon', romaji: 'hya', meanings: ['hya'], sampleWord: '百 (hyaku - 100)' },
-  { id: 'h_hyu', symbol: 'ひゅ', type: 'hiragana', group: 'yoon', romaji: 'hyu', meanings: ['hyu'], sampleWord: '日休 (hyuu)' },
-  { id: 'h_hyo', symbol: 'ひょ', type: 'hiragana', group: 'yoon', romaji: 'hyo', meanings: ['hyo'], sampleWord: '表 (hyou - chart/table)' },
-
-  { id: 'h_mya', symbol: 'みゃ', type: 'hiragana', group: 'yoon', romaji: 'mya', meanings: ['mya'], sampleWord: '脈 (myaku - pulse)' },
-  { id: 'h_myu', symbol: 'みゅ', type: 'hiragana', group: 'yoon', romaji: 'myu', meanings: ['myu'], sampleWord: 'ミュート (myuuto - mute)' },
-  { id: 'h_myo', symbol: 'みょ', type: 'hiragana', group: 'yoon', romaji: 'myo', meanings: ['myo'], sampleWord: '苗字 (myouji - surname)' },
-
-  { id: 'h_rya', symbol: 'りゃ', type: 'hiragana', group: 'yoon', romaji: 'rya', meanings: ['rya'], sampleWord: '略す (ryakusu - abbreviate)' },
-  { id: 'h_ryu', symbol: 'りゅ', type: 'hiragana', group: 'yoon', romaji: 'ryu', meanings: ['ryu'], sampleWord: '留学 (ryuugaku - study abroad)' },
-  { id: 'h_ryo', symbol: 'りょ', type: 'hiragana', group: 'yoon', romaji: 'ryo', meanings: ['ryo'], sampleWord: '旅行 (ryokou - travel)' },
-
-  { id: 'h_gya', symbol: 'ぎゃ', type: 'hiragana', group: 'yoon', romaji: 'gya', meanings: ['gya'], sampleWord: '逆 (gyaku - reverse)' },
-  { id: 'h_gyu', symbol: 'ぎゅ', type: 'hiragana', group: 'yoon', romaji: 'gyu', meanings: ['gyu'], sampleWord: '牛肉 (gyuuniku - beef)' },
-  { id: 'h_gyo', symbol: 'ぎょ', type: 'hiragana', group: 'yoon', romaji: 'gyo', meanings: ['gyo'], sampleWord: '金魚 (kingyo - goldfish)' },
-
-  { id: 'h_ja',  symbol: 'じゃ', type: 'hiragana', group: 'yoon', romaji: 'ja',  meanings: ['ja', 'zya'], sampleWord: 'じゃあ (jaa - well then)' },
-  { id: 'h_ju',  symbol: 'じゅ', type: 'hiragana', group: 'yoon', romaji: 'ju',  meanings: ['ju', 'zyu'], sampleWord: '授業 (jugyou - class)' },
-  { id: 'h_jo',  symbol: 'じょ', type: 'hiragana', group: 'yoon', romaji: 'jo',  meanings: ['jo', 'zyo'], sampleWord: '女性 (josei - woman)' },
-
-  { id: 'h_bya', symbol: 'びゃ', type: 'hiragana', group: 'yoon', romaji: 'bya', meanings: ['bya'], sampleWord: '三百 (sanbyaku - 300)' },
-  { id: 'h_byu', symbol: 'びゅ', type: 'hiragana', group: 'yoon', romaji: 'byu', meanings: ['byu'], sampleWord: 'インタビュー (interview)' },
-  { id: 'h_byo', symbol: 'びょ', type: 'hiragana', group: 'yoon', romaji: 'byo', meanings: ['byo'], sampleWord: '病院 (byouin - hospital)' },
-
-  { id: 'h_pya', symbol: 'ぴゃ', type: 'hiragana', group: 'yoon', romaji: 'pya', meanings: ['pya'], sampleWord: '六百 (roppyaku - 600)' },
-  { id: 'h_pyu', symbol: 'ぴゅ', type: 'hiragana', group: 'yoon', romaji: 'pyu', meanings: ['pyu'], sampleWord: 'ピューマ (puma)' },
-  { id: 'h_pyo', symbol: 'ぴょ', type: 'hiragana', group: 'yoon', romaji: 'pyo', meanings: ['pyo'], sampleWord: 'ぴょんぴょん (hopping)' }
-];
-
-
-  /**
- * FlashMe Japan - Complete Katakana Dataset
- * Includes Gojūon (Basic 46), Dakuon & Handakuon (25), Yōon (36), and Extended Katakana (12)
- */
-
-const KATAKANA_DATA = [
-  // --- Basic Gojūon (46) ---
-  { id: 'k_a', symbol: 'ア', type: 'katakana', group: 'basic', romaji: 'a', meanings: ['a'], sampleWord: 'アイス (aisu - ice cream)' },
-  { id: 'k_i', symbol: 'イ', type: 'katakana', group: 'basic', romaji: 'i', meanings: ['i'], sampleWord: 'インク (inku - ink)' },
-  { id: 'k_u', symbol: 'ウ', type: 'katakana', group: 'basic', romaji: 'u', meanings: ['u'], sampleWord: 'ウェブ (webu - web)' },
-  { id: 'k_e', symbol: 'エ', type: 'katakana', group: 'basic', romaji: 'e', meanings: ['e'], sampleWord: 'エアコン (eakon - air conditioner)' },
-  { id: 'k_o', symbol: 'オ', type: 'katakana', group: 'basic', romaji: 'o', meanings: ['o'], sampleWord: 'オレンジ (orenji - orange)' },
-
-  { id: 'k_ka', symbol: 'カ', type: 'katakana', group: 'basic', romaji: 'ka', meanings: ['ka'], sampleWord: 'カメラ (kamera - camera)' },
-  { id: 'k_ki', symbol: 'キ', type: 'katakana', group: 'basic', romaji: 'ki', meanings: ['ki'], sampleWord: 'キャンプ (kyampu - camp)' },
-  { id: 'k_ku', symbol: 'ク', type: 'katakana', group: 'basic', romaji: 'ku', meanings: ['ku'], sampleWord: 'クラス (kurasu - class)' },
-  { id: 'k_ke', symbol: 'ケ', type: 'katakana', group: 'basic', romaji: 'ke', meanings: ['ke'], sampleWord: 'ケーキ (keeki - cake)' },
-  { id: 'k_ko', symbol: 'コ', type: 'katakana', group: 'basic', romaji: 'ko', meanings: ['ko'], sampleWord: 'コーヒー (koohii - coffee)' },
-
-  { id: 'k_sa', symbol: 'サ', type: 'katakana', group: 'basic', romaji: 'sa', meanings: ['sa'], sampleWord: 'サラダ (sarada - salad)' },
-  { id: 'k_shi', symbol: 'シ', type: 'katakana', group: 'basic', romaji: 'shi', meanings: ['shi', 'si'], sampleWord: 'シャツ (shatsu - shirt)' },
-  { id: 'k_su', symbol: 'ス', type: 'katakana', group: 'basic', romaji: 'su', meanings: ['su'], sampleWord: 'スポーツ (supootsu - sports)' },
-  { id: 'k_se', symbol: 'セ', type: 'katakana', group: 'basic', romaji: 'se', meanings: ['se'], sampleWord: 'セーター (seetaa - sweater)' },
-  { id: 'k_so', symbol: 'ソ', type: 'katakana', group: 'basic', romaji: 'so', meanings: ['so'], sampleWord: 'ソファ (sofa - sofa)' },
-
-  { id: 'k_ta', symbol: 'タ', type: 'katakana', group: 'basic', romaji: 'ta', meanings: ['ta'], sampleWord: 'タクシー (takushii - taxi)' },
-  { id: 'k_chi', symbol: 'チ', type: 'katakana', group: 'basic', romaji: 'chi', meanings: ['chi', 'ti'], sampleWord: 'チケット (chiketto - ticket)' },
-  { id: 'k_tsu', symbol: 'ツ', type: 'katakana', group: 'basic', romaji: 'tsu', meanings: ['tsu', 'tu'], sampleWord: 'ツアー (tsuaa - tour)' },
-  { id: 'k_te', symbol: 'テ', type: 'katakana', group: 'basic', romaji: 'te', meanings: ['te'], sampleWord: 'テスト (tesuto - test)' },
-  { id: 'k_to', symbol: 'ト', type: 'katakana', group: 'basic', romaji: 'to', meanings: ['to'], sampleWord: 'トマト (tomato - tomato)' },
-
-  { id: 'k_na', symbol: 'ナ', type: 'katakana', group: 'basic', romaji: 'na', meanings: ['na'], sampleWord: 'ナイフ (naifu - knife)' },
-  { id: 'k_ni', symbol: 'ニ', type: 'katakana', group: 'basic', romaji: 'ni', meanings: ['ni'], sampleWord: 'ニュース (nyuusu - news)' },
-  { id: 'k_nu', symbol: 'ヌ', type: 'katakana', group: 'basic', romaji: 'nu', meanings: ['nu'], sampleWord: 'ヌードル (nuudoru - noodle)' },
-  { id: 'k_ne', symbol: 'ネ', type: 'katakana', group: 'basic', romaji: 'ne', meanings: ['ne'], sampleWord: 'ネクタイ (nekutai - tie)' },
-  { id: 'k_no', symbol: 'ノ', type: 'katakana', group: 'basic', romaji: 'no', meanings: ['no'], sampleWord: 'ノート (nooto - notebook)' },
-
-  { id: 'k_ha', symbol: 'ハ', type: 'katakana', group: 'basic', romaji: 'ha', meanings: ['ha'], sampleWord: 'ハンバーガー (hanbaagaa)' },
-  { id: 'k_hi', symbol: 'ヒ', type: 'katakana', group: 'basic', romaji: 'hi', meanings: ['hi'], sampleWord: 'ヒーロー (hiiroo - hero)' },
-  { id: 'k_fu', symbol: 'フ', type: 'katakana', group: 'basic', romaji: 'fu', meanings: ['fu', 'hu'], sampleWord: 'フォーク (fooku - fork)' },
-  { id: 'k_he', symbol: 'ヘ', type: 'katakana', group: 'basic', romaji: 'he', meanings: ['he'], sampleWord: 'ヘリコプター (herikoputaa)' },
-  { id: 'k_ho', symbol: 'ホ', type: 'katakana', group: 'basic', romaji: 'ho', meanings: ['ho'], sampleWord: 'ホテル (hoteru - hotel)' },
-
-  { id: 'k_ma', symbol: 'マ', type: 'katakana', group: 'basic', romaji: 'ma', meanings: ['ma'], sampleWord: 'マイク (maiku - microphone)' },
-  { id: 'k_mi', symbol: 'ミ', type: 'katakana', group: 'basic', romaji: 'mi', meanings: ['mi'], sampleWord: 'ミルク (miruku - milk)' },
-  { id: 'k_mu', symbol: 'ム', type: 'katakana', group: 'basic', romaji: 'mu', meanings: ['mu'], sampleWord: 'ムービー (muubii - movie)' },
-  { id: 'k_me', symbol: 'メ', type: 'katakana', group: 'basic', romaji: 'me', meanings: ['me'], sampleWord: 'メニュー (menyuu - menu)' },
-  { id: 'k_mo', symbol: 'モ', type: 'katakana', group: 'basic', romaji: 'mo', meanings: ['mo'], sampleWord: 'モデル (moderu - model)' },
-
-  { id: 'k_ya', symbol: 'ヤ', type: 'katakana', group: 'basic', romaji: 'ya', meanings: ['ya'], sampleWord: '野球 (yakyuu - baseball)' },
-  { id: 'k_yu', symbol: 'ユ', type: 'katakana', group: 'basic', romaji: 'yu', meanings: ['yu'], sampleWord: 'ユニフォーム (yunifoomu)' },
-  { id: 'k_yo', symbol: 'ヨ', type: 'katakana', group: 'basic', romaji: 'yo', meanings: ['yo'], sampleWord: 'ヨーグルト (yooguruto)' },
-
-  { id: 'k_ra', symbol: 'ラ', type: 'katakana', group: 'basic', romaji: 'ra', meanings: ['ra'], sampleWord: 'ラジオ (rajio - radio)' },
-  { id: 'k_ri', symbol: 'リ', type: 'katakana', group: 'basic', romaji: 'ri', meanings: ['ri'], sampleWord: 'リンゴ (ringo - apple)' },
-  { id: 'k_ru', symbol: 'ル', type: 'katakana', group: 'basic', romaji: 'ru', meanings: ['ru'], sampleWord: 'ルール (ruuru - rule)' },
-  { id: 'k_re', symbol: 'レ', type: 'katakana', group: 'basic', romaji: 're', meanings: ['re'], sampleWord: 'レストラン (resutoran)' },
-  { id: 'k_ro', symbol: 'ロ', type: 'katakana', group: 'basic', romaji: 'ro', meanings: ['ro'], sampleWord: 'ロボット (robotto - robot)' },
-
-  { id: 'k_wa', symbol: 'ワ', type: 'katakana', group: 'basic', romaji: 'wa', meanings: ['wa'], sampleWord: 'ワイン (wain - wine)' },
-  { id: 'k_wo', symbol: 'ヲ', type: 'katakana', group: 'basic', romaji: 'wo', meanings: ['wo', 'o'], sampleWord: 'ヲ (rarely used katakana wo)' },
-  { id: 'k_n',  symbol: 'ン', type: 'katakana', group: 'basic', romaji: 'n',  meanings: ['n', 'nn'], sampleWord: 'コイン (koin - coin)' },
-
-  // --- Dakuon & Handakuon (25) ---
-  { id: 'k_ga', symbol: 'ガ', type: 'katakana', group: 'dakuon', romaji: 'ga', meanings: ['ga'], sampleWord: 'ガラス (garasu - glass)' },
-  { id: 'k_gi', symbol: 'ギ', type: 'katakana', group: 'dakuon', romaji: 'gi', meanings: ['gi'], sampleWord: 'ギター (gitaa - guitar)' },
-  { id: 'k_gu', symbol: 'グ', type: 'katakana', group: 'dakuon', romaji: 'gu', meanings: ['gu'], sampleWord: 'グループ (guruupu - group)' },
-  { id: 'k_ge', symbol: 'ゲ', type: 'katakana', group: 'dakuon', romaji: 'ge', meanings: ['ge'], sampleWord: 'ゲーム (geemu - game)' },
-  { id: 'k_go', symbol: 'ゴ', type: 'katakana', group: 'dakuon', romaji: 'go', meanings: ['go'], sampleWord: 'ゴルフ (gorufu - golf)' },
-
-  { id: 'k_za', symbol: 'ザ', type: 'katakana', group: 'dakuon', romaji: 'za', meanings: ['za'], sampleWord: 'デザイン (dezain - design)' },
-  { id: 'k_ji', symbol: 'ジ', type: 'katakana', group: 'dakuon', romaji: 'ji', meanings: ['ji', 'zi'], sampleWord: 'ジュース (juusu - juice)' },
-  { id: 'k_zu', symbol: 'ズ', type: 'katakana', group: 'dakuon', romaji: 'zu', meanings: ['zu'], sampleWord: 'サイズ (saizu - size)' },
-  { id: 'k_ze', symbol: 'ゼ', type: 'katakana', group: 'dakuon', romaji: 'ze', meanings: ['ze'], sampleWord: 'ゼロ (zero - zero)' },
-  { id: 'k_zo', symbol: 'ゾ', type: 'katakana', group: 'dakuon', romaji: 'zo', meanings: ['zo'], sampleWord: 'ゾーン (zoon - zone)' },
-
-  { id: 'k_da', symbol: 'ダ', type: 'katakana', group: 'dakuon', romaji: 'da', meanings: ['da'], sampleWord: 'ダンス (dansu - dance)' },
-  { id: 'k_dji', symbol: 'ヂ', type: 'katakana', group: 'dakuon', romaji: 'ji', meanings: ['ji', 'dji'], sampleWord: 'ヂ (rarely used katakana)' },
-  { id: 'k_dzu', symbol: 'ヅ', type: 'katakana', group: 'dakuon', romaji: 'zu', meanings: ['zu', 'dzu'], sampleWord: 'ヅ (rarely used katakana)' },
-  { id: 'k_de', symbol: 'デ', type: 'katakana', group: 'dakuon', romaji: 'de', meanings: ['de'], sampleWord: 'デパート (depaato - department store)' },
-  { id: 'k_do', symbol: 'ド', type: 'katakana', group: 'dakuon', romaji: 'do', meanings: ['do'], sampleWord: 'ドア (doa - door)' },
-
-  { id: 'k_ba', symbol: 'バ', type: 'katakana', group: 'dakuon', romaji: 'ba', meanings: ['ba'], sampleWord: 'バス (basu - bus)' },
-  { id: 'k_bi', symbol: 'ビ', type: 'katakana', group: 'dakuon', romaji: 'bi', meanings: ['bi'], sampleWord: 'ビル (biru - building)' },
-  { id: 'k_bu', symbol: 'ブ', type: 'katakana', group: 'dakuon', romaji: 'bu', meanings: ['bu'], sampleWord: 'ブーツ (buutsu - boots)' },
-  { id: 'k_be', symbol: 'ベ', type: 'katakana', group: 'dakuon', romaji: 'be', meanings: ['be'], sampleWord: 'ベッド (beddo - bed)' },
-  { id: 'k_bo', symbol: 'ボ', type: 'katakana', group: 'dakuon', romaji: 'bo', meanings: ['bo'], sampleWord: 'ボール (booru - ball)' },
-
-  { id: 'k_pa', symbol: 'パ', type: 'katakana', group: 'dakuon', romaji: 'pa', meanings: ['pa'], sampleWord: 'パスポート (pasupooto - passport)' },
-  { id: 'k_pi', symbol: 'ピ', type: 'katakana', group: 'dakuon', romaji: 'pi', meanings: ['pi'], sampleWord: 'ピアノ (piano - piano)' },
-  { id: 'k_pu', symbol: 'プ', type: 'katakana', group: 'dakuon', romaji: 'pu', meanings: ['pu'], sampleWord: 'プレゼント (purezento)' },
-  { id: 'k_pe', symbol: 'ペ', type: 'katakana', group: 'dakuon', romaji: 'pe', meanings: ['pe'], sampleWord: 'ページ (peeji - page)' },
-  { id: 'k_po', symbol: 'ポ', type: 'katakana', group: 'dakuon', romaji: 'po', meanings: ['po'], sampleWord: 'ポスト (posuto - post box)' },
-
-  // --- Yōon Digraphs (36) ---
-  { id: 'k_kya', symbol: 'キャ', type: 'katakana', group: 'yoon', romaji: 'kya', meanings: ['kya'], sampleWord: 'キャンプ (kyampu - camp)' },
-  { id: 'k_kyu', symbol: 'キュ', type: 'katakana', group: 'yoon', romaji: 'kyu', meanings: ['kyu'], sampleWord: 'キューブ (kyuubu - cube)' },
-  { id: 'k_kyo', symbol: 'キョ', type: 'katakana', group: 'yoon', romaji: 'kyo', meanings: ['kyo'], sampleWord: 'キロ (kiro - kilo)' },
-
-  { id: 'k_sha', symbol: 'シャ', type: 'katakana', group: 'yoon', romaji: 'sha', meanings: ['sha'], sampleWord: 'シャワー (shawaa - shower)' },
-  { id: 'k_shu', symbol: 'シュ', type: 'katakana', group: 'yoon', romaji: 'shu', meanings: ['shu'], sampleWord: 'シュガー (shugaa - sugar)' },
-  { id: 'k_sho', symbol: 'ショ', type: 'katakana', group: 'yoon', romaji: 'sho', meanings: ['sho'], sampleWord: 'ショップ (shoppu - shop)' },
-
-  { id: 'k_cha', symbol: 'チャ', type: 'katakana', group: 'yoon', romaji: 'cha', meanings: ['cha'], sampleWord: 'チャット (chatto - chat)' },
-  { id: 'k_chu', symbol: 'チュ', type: 'katakana', group: 'yoon', romaji: 'chu', meanings: ['chu'], sampleWord: 'チューリップ (tulp)' },
-  { id: 'k_cho', symbol: 'チョ', type: 'katakana', group: 'yoon', romaji: 'cho', meanings: ['cho'], sampleWord: 'チョコ (choko - chocolate)' },
-
-  { id: 'k_nya', symbol: 'ニャ', type: 'katakana', group: 'yoon', romaji: 'nya', meanings: ['nya'], sampleWord: 'ニャー (nyaa - meow)' },
-  { id: 'k_nyu', symbol: 'ニュ', type: 'katakana', group: 'yoon', romaji: 'nyu', meanings: ['nyu'], sampleWord: 'ニュース (nyuusu - news)' },
-  { id: 'k_nyo', symbol: 'ニョ', type: 'katakana', group: 'yoon', romaji: 'nyo', meanings: ['nyo'], sampleWord: 'ニョッキ (gnocchi)' },
-
-  { id: 'k_hya', symbol: 'ヒャ', type: 'katakana', group: 'yoon', romaji: 'hya', meanings: ['hya'], sampleWord: 'ヒャッハー (hyahhaa)' },
-  { id: 'k_hyu', symbol: 'ヒュ', type: 'katakana', group: 'yoon', romaji: 'hyu', meanings: ['hyu'], sampleWord: 'ヒューズ (hyuuzu - fuse)' },
-  { id: 'k_hyo', symbol: 'ヒョ', type: 'katakana', group: 'yoon', romaji: 'hyo', meanings: ['hyo'], sampleWord: 'ヒョウ (hyou - leopard)' },
-
-  { id: 'k_mya', symbol: 'ミャ', type: 'katakana', group: 'yoon', romaji: 'mya', meanings: ['mya'], sampleWord: 'ミャンマー (Myanmar)' },
-  { id: 'k_myu', symbol: 'ミュ', type: 'katakana', group: 'yoon', romaji: 'myu', meanings: ['myu'], sampleWord: 'ミュージック (myuujikku)' },
-  { id: 'k_myo', symbol: 'ミョ', type: 'katakana', group: 'yoon', romaji: 'myo', meanings: ['myo'], sampleWord: 'ミョウガ (myouga)' },
-
-  { id: 'k_rya', symbol: 'リャ', type: 'katakana', group: 'yoon', romaji: 'rya', meanings: ['rya'], sampleWord: 'リャマ (llama)' },
-  { id: 'k_ryu', symbol: 'リュ', type: 'katakana', group: 'yoon', romaji: 'ryu', meanings: ['ryu'], sampleWord: 'リュック (ryukku - backpack)' },
-  { id: 'k_ryo', symbol: 'リョ', type: 'katakana', group: 'yoon', romaji: 'ryo', meanings: ['ryo'], sampleWord: 'リョーシカ (matryoshka)' },
-
-  { id: 'k_gya', symbol: 'ギャ', type: 'katakana', group: 'yoon', romaji: 'gya', meanings: ['gya'], sampleWord: 'ギャラリー (gyararii - gallery)' },
-  { id: 'k_gyu', symbol: 'ギュ', type: 'katakana', group: 'yoon', romaji: 'gyu', meanings: ['gyu'], sampleWord: 'ギュッと (gyutto - tightly)' },
-  { id: 'k_gyo', symbol: 'ギョ', type: 'katakana', group: 'yoon', romaji: 'gyo', meanings: ['gyo'], sampleWord: 'ギョーザ (gyoza - dumpling)' },
-
-  { id: 'k_ja',  symbol: 'ジャ', type: 'katakana', group: 'yoon', romaji: 'ja',  meanings: ['ja', 'zya'], sampleWord: 'ジャケット (jaketto - jacket)' },
-  { id: 'k_ju',  symbol: 'ジュ', type: 'katakana', group: 'yoon', romaji: 'ju',  meanings: ['ju', 'zyu'], sampleWord: 'ジュース (juusu - juice)' },
-  { id: 'k_jo',  symbol: 'ジョ', type: 'katakana', group: 'yoon', romaji: 'jo',  meanings: ['jo', 'zyo'], sampleWord: 'ジョギング (jogging)' },
-
-  { id: 'k_bya', symbol: 'ビャ', type: 'katakana', group: 'yoon', romaji: 'bya', meanings: ['bya'], sampleWord: 'ビャクダン (sandalwood)' },
-  { id: 'k_byu', symbol: 'ビュ', type: 'katakana', group: 'yoon', romaji: 'byu', meanings: ['byu'], sampleWord: 'ビュッフェ (byuffe - buffet)' },
-  { id: 'k_byo', symbol: 'ビョ', type: 'katakana', group: 'yoon', romaji: 'byo', meanings: ['byo'], sampleWord: 'ビョウ (tack/pin)' },
-
-  { id: 'k_pya', symbol: 'ピャ', type: 'katakana', group: 'yoon', romaji: 'pya', meanings: ['pya'], sampleWord: 'ピャー (pyaa)' },
-  { id: 'k_pyu', symbol: 'ピュ', type: 'katakana', group: 'yoon', romaji: 'pyu', meanings: ['pyu'], sampleWord: 'ピューマ (pyuuma - puma)' },
-  { id: 'k_pyo', symbol: 'ピョ', type: 'katakana', group: 'yoon', romaji: 'pyo', meanings: ['pyo'], sampleWord: 'ピョンヤン (Pyongyang)' },
-
-  // --- Extended Katakana Loanwords (12) ---
-  { id: 'k_ti',  symbol: 'ティ', type: 'katakana', group: 'extended', romaji: 'ti',  meanings: ['ti'],  sampleWord: 'パーティー (paatii - party)' },
-  { id: 'k_di',  symbol: 'ディ', type: 'katakana', group: 'extended', romaji: 'di',  meanings: ['di'],  sampleWord: 'ディナー (dinaa - dinner)' },
-  { id: 'k_fa',  symbol: 'ファ', type: 'katakana', group: 'extended', romaji: 'fa',  meanings: ['fa'],  sampleWord: 'ファックス (fakkusu - fax)' },
-  { id: 'k_fi',  symbol: 'フィ', type: 'katakana', group: 'extended', romaji: 'fi',  meanings: ['fi'],  sampleWord: 'フィルム (firumu - film)' },
-  { id: 'k_fe',  symbol: 'フェ', type: 'katakana', group: 'extended', romaji: 'fe',  meanings: ['fe'],  sampleWord: 'カフェ (kafe - cafe)' },
-  { id: 'k_fo',  symbol: 'フォ', type: 'katakana', group: 'extended', romaji: 'fo',  meanings: ['fo'],  sampleWord: 'フォーク (fooku - fork)' },
-  { id: 'k_wi',  symbol: 'ウィ', type: 'katakana', group: 'extended', romaji: 'wi',  meanings: ['wi'],  sampleWord: 'ウィンドウ (window)' },
-  { id: 'k_we',  symbol: 'ウェ', type: 'katakana', group: 'extended', romaji: 'we',  meanings: ['we'],  sampleWord: 'ウェイトレス (waitress)' },
-  { id: 'k_wo_e',symbol: 'ウォ', type: 'katakana', group: 'extended', romaji: 'wo',  meanings: ['wo'],  sampleWord: 'ウォーター (water)' },
-  { id: 'k_va',  symbol: 'ヴァ', type: 'katakana', group: 'extended', romaji: 'va',  meanings: ['va'],  sampleWord: 'ヴァイオリン (violin)' },
-  { id: 'k_vi',  symbol: 'ヴィ', type: 'katakana', group: 'extended', romaji: 'vi',  meanings: ['vi'],  sampleWord: 'ヴィレッジ (village)' },
-  { id: 'k_ve',  symbol: 'ヴェ', type: 'katakana', group: 'extended', romaji: 've',  meanings: ['ve'],  sampleWord: 'ヴェネツィア (Venezia)' }
-];
-
-
-  /**
- * FlashMe Japan - Comprehensive Beginner Kanji Dataset (JLPT N5 & N4)
- * Contains Kanji symbols, meanings, onyomi, kunyomi, strokes, radicals,
- * components breakdown, memory mnemonics, AND authentic sample sentences.
- */
-
-const KANJI_DATA = [
-  // --- JLPT N5 Fundamental Kanji ---
-  {
-    id: 'kj_n5_01',
-    symbol: '日',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['sun', 'day', 'japan'],
-    onyomi: ['ニチ', 'ジツ'],
-    kunyomi: ['ひ', 'か'],
-    strokes: 4,
-    radical: '日 (sun)',
-    components: ['日 (sun)'],
-    mnemonic: 'A pictogram of the sun with a central beam shining through the middle.',
-    sentence: {
-      japanese: 'きょうは日曜日です。',
-      reading: 'Kyou wa nichiyoubi desu.',
-      english: 'Today is Sunday.'
+/* FlashMe Japan - generated by 'npm run build' from js/. Do not edit by hand. */
+(() => {
+  // js/engine/srs.js
+  var SRSEngine = class {
+    constructor(savedProgress = {}) {
+      this.progress = savedProgress;
     }
-  },
-  {
-    id: 'kj_n5_02',
-    symbol: '月',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['moon', 'month'],
-    onyomi: ['ゲツ', 'ガツ'],
-    kunyomi: ['つき'],
-    strokes: 4,
-    radical: '月 (moon)',
-    components: ['月 (moon)'],
-    mnemonic: 'A crescent moon glowing with two wispy clouds drifting across it.',
-    sentence: {
-      japanese: '今月はとても忙しいです。',
-      reading: 'Kongetsu wa totemo isogashii desu.',
-      english: 'This month is very busy.'
+    getItemStats(itemId) {
+      const existing = this.progress[itemId];
+      if (!existing || typeof existing !== "object" || !(existing.box >= 1 && existing.box <= 5)) {
+        this.progress[itemId] = {
+          box: 1,
+          // 1: New, 2: Learning, 3: Review, 4: Advanced, 5: Mastered
+          totalSeen: 0,
+          correctCount: 0,
+          wrongCount: 0,
+          lastReviewed: null,
+          avgResponseTimeMs: 0
+        };
+      }
+      return this.progress[itemId];
     }
-  },
-  {
-    id: 'kj_n5_03',
-    symbol: '水',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['water'],
-    onyomi: ['スイ'],
-    kunyomi: ['みず'],
-    strokes: 4,
-    radical: '水 (water)',
-    components: ['水 (river stream)'],
-    mnemonic: 'A splashing river current with water droplets popping off both sides.',
-    sentence: {
-      japanese: '毎日、冷たい水を飲みます。',
-      reading: 'Mainichi, tsumetai mizu o nomimasu.',
-      english: 'I drink cold water every day.'
+    recordAnswer(itemId, isCorrect, responseTimeMs = 2e3) {
+      const stats = this.getItemStats(itemId);
+      stats.totalSeen += 1;
+      stats.lastReviewed = Date.now();
+      if (stats.avgResponseTimeMs === 0) {
+        stats.avgResponseTimeMs = responseTimeMs;
+      } else {
+        stats.avgResponseTimeMs = Math.round(stats.avgResponseTimeMs * 0.7 + responseTimeMs * 0.3);
+      }
+      if (isCorrect) {
+        stats.correctCount += 1;
+        if (stats.box < 5) {
+          stats.box += 1;
+        }
+      } else {
+        stats.wrongCount += 1;
+        stats.box = Math.max(1, stats.box - 2);
+      }
+      return stats;
     }
-  },
-  {
-    id: 'kj_n5_04',
-    symbol: '火',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['fire'],
-    onyomi: ['カ'],
-    kunyomi: ['ひ'],
-    strokes: 4,
-    radical: '火 (fire)',
-    components: ['火 (flame)'],
-    mnemonic: 'A roaring campfire popping hot sparks into the night sky.',
-    sentence: {
-      japanese: '火曜日にテストがあります。',
-      reading: 'Kayoubi ni tesuto ga arimasu.',
-      english: 'There is a test on Tuesday.'
+    // Self-grading confidence handler (Again: 1, Hard: 2, Good: 3, Easy: 4)
+    gradeConfidence(itemId, grade) {
+      const stats = this.getItemStats(itemId);
+      stats.totalSeen += 1;
+      stats.lastReviewed = Date.now();
+      if (grade === 1) {
+        stats.wrongCount += 1;
+        stats.box = 1;
+      } else if (grade === 2) {
+        stats.correctCount += 1;
+        stats.box = Math.max(1, stats.box);
+      } else if (grade === 3) {
+        stats.correctCount += 1;
+        stats.box = Math.min(5, stats.box + 1);
+      } else if (grade === 4) {
+        stats.correctCount += 1;
+        stats.box = Math.min(5, stats.box + 2);
+      }
+      return stats;
     }
-  },
-  {
-    id: 'kj_n5_05',
-    symbol: '木',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['tree', 'wood'],
-    onyomi: ['モク', 'ボク'],
-    kunyomi: ['き'],
-    strokes: 4,
-    radical: '木 (tree)',
-    components: ['木 (wood)'],
-    mnemonic: 'A sturdy trunk with deep roots below and wide branches reaching upward.',
-    sentence: {
-      japanese: '公園には大きな木があります。',
-      reading: 'Kouen ni wa ookina ki ga arimasu.',
-      english: 'There is a big tree in the park.'
+    // Returns SRS stage label
+    getBoxLabel(boxNumber) {
+      switch (boxNumber) {
+        case 1:
+          return "New";
+        case 2:
+          return "Learning";
+        case 3:
+          return "Review";
+        case 4:
+          return "Advanced";
+        case 5:
+          return "Mastered";
+        default:
+          return "New";
+      }
     }
-  },
-  {
-    id: 'kj_n5_06',
-    symbol: '金',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['gold', 'money', 'metal'],
-    onyomi: ['キン', 'コン'],
-    kunyomi: ['かね'],
-    strokes: 8,
-    radical: '金 (gold)',
-    components: ['人 (roof)', '王 (king)'],
-    mnemonic: 'A wealthy king storing shiny gold metal nuggets beneath his vault roof.',
-    sentence: {
-      japanese: 'お金を財布に入れます。',
-      reading: 'O-kane o saifu ni iremasu.',
-      english: 'I put money in my wallet.'
+    // Gets SRS box counts breakdown
+    getSRSBreakdown(allItems) {
+      const counts = { New: 0, Learning: 0, Review: 0, Advanced: 0, Mastered: 0 };
+      allItems.forEach((item) => {
+        const stats = this.getItemStats(item.id);
+        const label = this.getBoxLabel(stats.box);
+        counts[label] = (counts[label] || 0) + 1;
+      });
+      return counts;
     }
-  },
-  {
-    id: 'kj_n5_07',
-    symbol: '土',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['soil', 'earth', 'ground'],
-    onyomi: ['ド', 'ト'],
-    kunyomi: ['つち'],
-    strokes: 3,
-    radical: '土 (earth)',
-    components: ['十 (cross)', '一 (ground)'],
-    mnemonic: 'A green plant shoot sprouting out of fertile soil ground.',
-    sentence: {
-      japanese: '土曜日に友達と映画を見ます。',
-      reading: 'Doyoubi ni tomodachi to eiga o mimasu.',
-      english: 'I watch a movie with friends on Saturday.'
+    // Gets top N most missed items
+    getProblemSymbols(allItems, limit = 5) {
+      const scored = allItems.map((item) => {
+        const stats = this.getItemStats(item.id);
+        const acc = stats.totalSeen > 0 ? stats.correctCount / stats.totalSeen : 1;
+        return { item, stats, accuracy: acc };
+      });
+      return scored.filter((x) => x.stats.totalSeen > 0 && x.accuracy < 1).sort((a, b) => a.accuracy - b.accuracy || b.stats.wrongCount - a.stats.wrongCount).slice(0, limit);
     }
-  },
-  {
-    id: 'kj_n5_08',
-    symbol: '人',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['person', 'people'],
-    onyomi: ['ジン', 'ニン'],
-    kunyomi: ['ひと'],
-    strokes: 2,
-    radical: '人 (person)',
-    components: ['人 (person)'],
-    mnemonic: 'A side profile of a human person taking a step forward.',
-    sentence: {
-      japanese: 'あの人は日本語の先生です。',
-      reading: 'Ano hito wa Nihongo no sensei desu.',
-      english: 'That person is a Japanese teacher.'
+    exportData() {
+      return this.progress;
     }
-  },
-  {
-    id: 'kj_n5_09',
-    symbol: '一',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['one'],
-    onyomi: ['イチ', 'イツ'],
-    kunyomi: ['ひとつ', 'ひと'],
-    strokes: 1,
-    radical: '一 (one)',
-    components: ['一 (one)'],
-    mnemonic: 'A single horizontal stroke representing the number one.',
-    sentence: {
-      japanese: 'リンゴをひとつください。',
-      reading: 'Ringo o hitotsu kudasai.',
-      english: 'Please give me one apple.'
-    }
-  },
-  {
-    id: 'kj_n5_10',
-    symbol: '二',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['two'],
-    onyomi: ['ニ'],
-    kunyomi: ['ふたつ', 'ふた'],
-    strokes: 2,
-    radical: '二 (two)',
-    components: ['二 (two)'],
-    mnemonic: 'Two parallel lines representing the number two.',
-    sentence: {
-      japanese: '猫が二匹います。',
-      reading: 'Neko ga nihiki imasu.',
-      english: 'There are two cats.'
-    }
-  },
-  {
-    id: 'kj_n5_11',
-    symbol: '三',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['three'],
-    onyomi: ['サン'],
-    kunyomi: ['みっつ', 'み'],
-    strokes: 3,
-    radical: '一 (one)',
-    components: ['三 (three)'],
-    mnemonic: 'Three horizontal lines representing the number three.',
-    sentence: {
-      japanese: '三分待ちました。',
-      reading: 'Sanfun machimashita.',
-      english: 'I waited for three minutes.'
-    }
-  },
-  {
-    id: 'kj_n5_12',
-    symbol: '四',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['four'],
-    onyomi: ['シ'],
-    kunyomi: ['よっつ', 'よん', 'よ'],
-    strokes: 5,
-    radical: '囗 (enclosure)',
-    components: ['囗 (box)', '八 (divide)'],
-    mnemonic: 'A square window frame divided into four panes.',
-    sentence: {
-      japanese: '四月に新しい学校が始まります。',
-      reading: 'Shigatsu ni atarashii gakkou ga hajimarimasu.',
-      english: 'New school starts in April.'
-    }
-  },
-  {
-    id: 'kj_n5_13',
-    symbol: '五',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['five'],
-    onyomi: ['ゴ'],
-    kunyomi: ['いつつ', 'いつ'],
-    strokes: 4,
-    radical: '二 (two)',
-    components: ['二 (two boundary)'],
-    mnemonic: 'Five fingers forming an interconnected tally mark.',
-    sentence: {
-      japanese: '五時に仕事を終わります。',
-      reading: 'Goji ni shigoto o owarimasu.',
-      english: 'I finish work at five o\'clock.'
-    }
-  },
-  {
-    id: 'kj_n5_14',
-    symbol: '六',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['six'],
-    onyomi: ['ロク'],
-    kunyomi: ['むっつ', 'むい'],
-    strokes: 4,
-    radical: '八 (eight)',
-    components: ['亠 (top)', '八 (legs)'],
-    mnemonic: 'A hat sitting above two legs counting to six.',
-    sentence: {
-      japanese: '六つの部屋があります。',
-      reading: 'Muttsu no heya ga arimasu.',
-      english: 'There are six rooms.'
-    }
-  },
-  {
-    id: 'kj_n5_15',
-    symbol: '七',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['seven'],
-    onyomi: ['シチ'],
-    kunyomi: ['ななつ', 'なな'],
-    strokes: 2,
-    radical: '一 (one)',
-    components: ['七 (seven)'],
-    mnemonic: 'An upside-down number 7 sliced through by a sword.',
-    sentence: {
-      japanese: '朝七時に起きます。',
-      reading: 'Asa shichiji ni okimasu.',
-      english: 'I wake up at seven in the morning.'
-    }
-  },
-  {
-    id: 'kj_n5_16',
-    symbol: '八',
-    type: 'kanji',
-    jlpt: 'N5',
-    meanings: ['eight'],
-    onyomi: ['ハチ'], kunyomi: ['やっつ', 'よう'], strokes: 2, radical: '八 (eight)',
-    components: ['八 (open legs)'],
-    mnemonic: 'An opening gate splitting outwards into eight directions.',
-    sentence: {
-      japanese: '八百屋で野菜を買いました。', reading: 'Yaoya de yasai o kaimashita.', english: 'I bought vegetables at the greengrocer.'
-    }
-  },
-  {
-    id: 'kj_n5_17',
-    symbol: '九',
-    type: 'kanji', jlpt: 'N5', meanings: ['nine'],
-    onyomi: ['キュウ', 'ク'], kunyomi: ['ここのつ'], strokes: 2, radical: '乙 (second)',
-    components: ['九 (hook)'],
-    mnemonic: 'A gymnast twisting their body past 90 degrees to reach 9.',
-    sentence: {
-      japanese: '九月は涼しいです。', reading: 'Kugatsu wa suzushii desu.', english: 'September is cool.'
-    }
-  },
-  {
-    id: 'kj_n5_18',
-    symbol: '十',
-    type: 'kanji', jlpt: 'N5', meanings: ['ten'],
-    onyomi: ['ジュウ', 'ジッ'], kunyomi: ['とお', 'と'], strokes: 2, radical: '十 (ten)',
-    components: ['十 (cross)'],
-    mnemonic: 'A complete cross matching 10 fingers held together.',
-    sentence: {
-      japanese: '十歳の男の子です。', reading: 'Jussai no otoko no ko desu.', english: 'He is a ten-year-old boy.'
-    }
-  },
-  {
-    id: 'kj_n5_19',
-    symbol: '百',
-    type: 'kanji', jlpt: 'N5', meanings: ['hundred'],
-    onyomi: ['ヒャク'], kunyomi: ['もも'], strokes: 6, radical: '白 (white)',
-    components: ['一 (one)', '白 (white)'],
-    mnemonic: 'One white light splitting into 100 colorful rays.',
-    sentence: {
-      japanese: 'この本は百円です。', reading: 'Kono hon wa hyakuen desu.', english: 'This book is 100 yen.'
-    }
-  },
-  {
-    id: 'kj_n5_20',
-    symbol: '千',
-    type: 'kanji', jlpt: 'N5', meanings: ['thousand'],
-    onyomi: ['セン'], kunyomi: ['ち'], strokes: 3, radical: '十 (ten)',
-    components: ['ノ (slash)', '十 (ten)'],
-    mnemonic: 'A cross representing 10 multiplied by a slant of 100 = 1,000.',
-    sentence: {
-      japanese: '千円札を持っています。', reading: 'Sen-en satsu o motte imasu.', english: 'I have a 1,000 yen bill.'
-    }
-  },
-  {
-    id: 'kj_n5_21',
-    symbol: '万',
-    type: 'kanji', jlpt: 'N5', meanings: ['ten thousand'],
-    onyomi: ['マン', 'バン'], kunyomi: ['よろず'], strokes: 3, radical: '一 (one)',
-    components: ['一 (top)', '勹 (wrap)'],
-    mnemonic: 'A huge banner wrapping around ten thousand coins.',
-    sentence: {
-      japanese: '一万円の靴を買いました。', reading: 'Ichiman-en no kutsu o kaimashita.', english: 'I bought 10,000 yen shoes.'
-    }
-  },
-  {
-    id: 'kj_n5_22',
-    symbol: '本',
-    type: 'kanji', jlpt: 'N5', meanings: ['book', 'origin', 'main'],
-    onyomi: ['ホン'], kunyomi: ['もと'], strokes: 5, radical: '木 (tree)',
-    components: ['木 (tree)', '一 (base mark)'],
-    mnemonic: 'A mark placed at the root base of a tree to show its origin/paper source.',
-    sentence: {
-      japanese: '図書館で面白い本を読みました。', reading: 'Toshokan de omoshiroi hon o yomimashita.', english: 'I read an interesting book at the library.'
-    }
-  },
-  {
-    id: 'kj_n5_23',
-    symbol: '大',
-    type: 'kanji', jlpt: 'N5', meanings: ['big', 'large'],
-    onyomi: ['ダイ', 'タイ'], kunyomi: ['おおきい', 'おお'], strokes: 3, radical: '大 (big)',
-    components: ['人 (person)', '一 (arms out)'],
-    mnemonic: 'A person standing with arms outstretched wide to show something BIG.',
-    sentence: {
-      japanese: '大学で経済を勉強しています。', reading: 'Daigaku de keizai o benkyou shite imasu.', english: 'I am studying economics at university.'
-    }
-  },
-  {
-    id: 'kj_n5_24',
-    symbol: '小',
-    type: 'kanji', jlpt: 'N5', meanings: ['small', 'little'],
-    onyomi: ['ショウ'], kunyomi: ['ちいさい', 'こ', 'お'], strokes: 3, radical: '小 (small)',
-    components: ['丨 (center)', '八 (drops)'],
-    mnemonic: 'Small water drops splashing away from a central line.',
-    sentence: {
-      japanese: '小さな鳥が歌っています。', reading: 'Chiisana tori ga utatte imasu.', english: 'A small bird is singing.'
-    }
-  },
-  {
-    id: 'kj_n5_25',
-    symbol: '中',
-    type: 'kanji', jlpt: 'N5', meanings: ['middle', 'inside', 'center'],
-    onyomi: ['チュウ'], kunyomi: ['なか'], strokes: 4, radical: '丨 (line)',
-    components: ['口 (box)', '丨 (line through)'],
-    mnemonic: 'An arrow piercing straight through the middle center of a target box.',
-    sentence: {
-      japanese: '箱の中に写真があります。', reading: 'Hako no naka ni shashin ga arimasu.', english: 'There is a photo inside the box.'
-    }
-  },
-  {
-    id: 'kj_n5_26',
-    symbol: '山',
-    type: 'kanji', jlpt: 'N5', meanings: ['mountain'],
-    onyomi: ['サン'], kunyomi: ['やま'], strokes: 3, radical: '山 (mountain)',
-    components: ['山 (peaks)'],
-    mnemonic: 'Three sharp mountain peaks rising into the sky.',
-    sentence: {
-      japanese: '富士山はとても綺麗です。', reading: 'Fujisan wa totemo kirei desu.', english: 'Mount Fuji is very beautiful.'
-    }
-  },
-  {
-    id: 'kj_n5_27',
-    symbol: '川',
-    type: 'kanji', jlpt: 'N5', meanings: ['river'],
-    onyomi: ['セン'], kunyomi: ['かわ'], strokes: 3, radical: '川 (river)',
-    components: ['川 (river streams)'],
-    mnemonic: 'Three parallel streams of water flowing down a riverbed.',
-    sentence: {
-      japanese: '川で魚を捕まえました。', reading: 'Kawa de sakana o tsukamaemashita.', english: 'I caught fish in the river.'
-    }
-  },
-  {
-    id: 'kj_n5_28',
-    symbol: '天',
-    type: 'kanji', jlpt: 'N5', meanings: ['heaven', 'sky'],
-    onyomi: ['テン'], kunyomi: ['あまつ', 'あめ'], strokes: 4, radical: '大 (big)',
-    components: ['一 (sky level)', '大 (big person)'],
-    mnemonic: 'The vast sky overhead stretching above even the tallest person.',
-    sentence: {
-      japanese: '今日の天気は晴れです。', reading: 'Kyou no tenki wa hare desu.', english: 'Today\'s weather is sunny.'
-    }
-  },
-  {
-    id: 'kj_n5_29',
-    symbol: '気',
-    type: 'kanji', jlpt: 'N5', meanings: ['spirit', 'energy', 'air'],
-    onyomi: ['キ', 'ケ'], kunyomi: ['いき'], strokes: 6, radical: '气 (steam)',
-    components: ['气 (steam)', '乂 (energy spark)'],
-    mnemonic: 'Steam energy swirling upwards from boiling water.',
-    sentence: {
-      japanese: '元気ですか？はい、元気です！', reading: 'Genki desu ka? Hai, genki desu!', english: 'How are you? Yes, I am fine!'
-    }
-  },
-  {
-    id: 'kj_n5_30',
-    symbol: '上',
-    type: 'kanji', jlpt: 'N5', meanings: ['up', 'above', 'on top'],
-    onyomi: ['ジョウ'], kunyomi: ['うえ', 'あげる', 'のぼる'], strokes: 3, radical: '一 (one)',
-    components: ['一 (baseline)', '丨 (vertical branch up)'],
-    mnemonic: 'A line pointing upward above the horizontal ground level.',
-    sentence: {
-      japanese: '机の上にカギがあります。', reading: 'Tsukue no ue ni kagi ga arimasu.', english: 'There is a key on the desk.'
-    }
-  },
-  {
-    id: 'kj_n5_31',
-    symbol: '下',
-    type: 'kanji', jlpt: 'N5', meanings: ['down', 'below', 'under'],
-    onyomi: ['カ', 'ゲ'], kunyomi: ['した', 'さがる', 'ください'], strokes: 3, radical: '一 (one)',
-    components: ['一 (baseline)', '丨 (vertical branch down)'],
-    mnemonic: 'A stroke pointing downward below the baseline.',
-    sentence: {
-      japanese: '木のしたで休みましょう。', reading: 'Ki no shita de yasumimashou.', english: 'Let\'s rest under the tree.'
-    }
-  },
-  {
-    id: 'kj_n5_32',
-    symbol: '左',
-    type: 'kanji', jlpt: 'N5', meanings: ['left'],
-    onyomi: ['サ'], kunyomi: ['ひだり'], strokes: 5, radical: '工 (work)',
-    components: ['ナ (left arm)', '工 (engineering rule)'],
-    mnemonic: 'Holding an engineering tool in your left hand.',
-    sentence: {
-      japanese: '左に曲がってください。', reading: 'Hidari ni magatte kudasai.', english: 'Please turn to the left.'
-    }
-  },
-  {
-    id: 'kj_n5_33',
-    symbol: '右',
-    type: 'kanji', jlpt: 'N5', meanings: ['right'],
-    onyomi: ['ウ', 'ユウ'], kunyomi: ['みぎ'], strokes: 5, radical: '口 (mouth)',
-    components: ['ナ (right arm)', '口 (mouth)'],
-    mnemonic: 'Using your right hand to lift food up to your mouth.',
-    sentence: {
-      japanese: '右手でペンを持ちます。', reading: 'Migi te de pen o mochimasu.', english: 'I hold a pen with my right hand.'
-    }
-  },
-  {
-    id: 'kj_n5_34',
-    symbol: '女',
-    type: 'kanji', jlpt: 'N5', meanings: ['woman', 'female'],
-    onyomi: ['ジョ', 'ニョ'], kunyomi: ['おんな', 'め'], strokes: 3, radical: '女 (woman)',
-    components: ['女 (woman posture)'],
-    mnemonic: 'A dancer curtsying gracefully with crossed arms.',
-    sentence: {
-      japanese: '彼女は親切な人です。', reading: 'Kanojo wa shinsetsu na hito desu.', english: 'She is a kind person.'
-    }
-  },
-  {
-    id: 'kj_n5_35',
-    symbol: '男',
-    type: 'kanji', jlpt: 'N5', meanings: ['man', 'male'],
-    onyomi: ['ダン', 'ナン'], kunyomi: ['おとこ'], strokes: 7, radical: '田 (rice field)',
-    components: ['田 (rice field)', '力 (strength/plow)'],
-    mnemonic: 'Applying physical muscle strength to work in the rice field.',
-    sentence: {
-      japanese: '男の人がサッカーをしています。', reading: 'Otoko no hito ga sakkaa o shite imasu.', english: 'A man is playing soccer.'
-    }
-  },
-  {
-    id: 'kj_n5_36',
-    symbol: '子',
-    type: 'kanji', jlpt: 'N5', meanings: ['child'],
-    onyomi: ['シ', 'ス'], kunyomi: ['こ'], strokes: 3, radical: '子 (child)',
-    components: ['子 (swaddled baby)'],
-    mnemonic: 'A tiny swaddled baby waving its arms around happily.',
-    sentence: {
-      japanese: '子供たちが楽しそうに遊んでいます。', reading: 'Kodomo-tachi ga tanoshisou ni asonde imasu.', english: 'The children are playing happily.'
-    }
-  },
-  {
-    id: 'kj_n5_37',
-    symbol: '学',
-    type: 'kanji', jlpt: 'N5', meanings: ['study', 'learn', 'science'],
-    onyomi: ['ガク'], kunyomi: ['まなぶ'], strokes: 8, radical: '子 (child)',
-    components: ['⺌ (school roof sparks)', '冖 (cover)', '子 (child)'],
-    mnemonic: 'A young child studying beneath the roof of a schoolhouse.',
-    sentence: {
-      japanese: '学校で日本語を学んでいます。', reading: 'Gakkou de Nihongo o manande imasu.', english: 'I am learning Japanese at school.'
-    }
-  },
-  {
-    id: 'kj_n5_38',
-    symbol: '生',
-    type: 'kanji', jlpt: 'N5', meanings: ['life', 'birth', 'student'],
-    onyomi: ['セイ', 'ショウ'], kunyomi: ['いきる', 'うまる', 'なま'], strokes: 5, radical: '生 (life)',
-    components: ['土 (earth)', '丿 (fresh sprout)'],
-    mnemonic: 'A fresh green shoot coming to life out of the earth.',
-    sentence: {
-      japanese: '私は学生です。', reading: 'Watashi wa gakusei desu.', english: 'I am a student.'
-    }
-  },
-  {
-    id: 'kj_n5_39',
-    symbol: '先',
-    type: 'kanji', jlpt: 'N5', meanings: ['before', 'previous', 'ahead'],
-    onyomi: ['セン'], kunyomi: ['さき'], strokes: 6, radical: '儿 (legs)',
-    components: ['牛 (leader horn)', '儿 (walking legs)'],
-    mnemonic: 'A senior guide walking ahead to lead the way.',
-    sentence: {
-      japanese: '先週の金曜日に京都へ行きました。', reading: 'Senshuu no kinyoubi ni Kyouto e ikimashita.', english: 'I went to Kyoto last Friday.'
-    }
-  },
-  {
-    id: 'kj_n5_40',
-    symbol: '年',
-    type: 'kanji', jlpt: 'N5', meanings: ['year', 'age'],
-    onyomi: ['ネン'], kunyomi: ['とし'], strokes: 6, radical: '干 (dry)',
-    components: ['禾 (grain harvest)', '干 (stalk)'],
-    mnemonic: 'Harvesting grain stalks once every annual year.',
-    sentence: {
-      japanese: '来年、日本に旅行したいです。', reading: 'Rainen, Nihon ni ryokou shitai desu.', english: 'I want to travel to Japan next year.'
-    }
-  },
+  };
 
-  // --- JLPT N4 Practical Kanji ---
-  {
-    id: 'kj_n4_01',
-    symbol: '食',
-    type: 'kanji', jlpt: 'N4', meanings: ['eat', 'food'],
-    onyomi: ['ショク', 'ジキ'], kunyomi: ['たべる', 'くう'], strokes: 9, radical: '食 (food)',
-    components: ['人 (person)', '良 (good)'],
-    mnemonic: 'A hungry person gathering at the table to enjoy good food.',
-    sentence: {
-      japanese: '一緒に昼ご飯を食べましょう。', reading: 'Issho ni hirugohan o tabemashou.', english: 'Let\'s eat lunch together.'
-    }
-  },
-  {
-    id: 'kj_n4_02',
-    symbol: '飲',
-    type: 'kanji', jlpt: 'N4', meanings: ['drink'],
-    onyomi: ['イン'], kunyomi: ['のむ'], strokes: 12, radical: '食 (food)',
-    components: ['食 (food)', '欠 (yawn/open mouth)'],
-    mnemonic: 'Opening your mouth wide after eating to drink cool green tea.',
-    sentence: {
-      japanese: '温かいお茶を飲みます。', reading: 'Atatakai ocha o nomimasu.', english: 'I drink warm green tea.'
-    }
-  },
-  {
-    id: 'kj_n4_03',
-    symbol: '見',
-    type: 'kanji', jlpt: 'N4', meanings: ['see', 'look', 'watch'],
-    onyomi: ['ケン'], kunyomi: ['みる', 'みえる'], strokes: 7, radical: '見 (see)',
-    components: ['目 (eye)', '儿 (legs)'],
-    mnemonic: 'A giant eye sitting on walking legs to see everything around.',
-    sentence: {
-      japanese: '昨日、面白い映画を見ました。', reading: 'Kinou, omoshiroi eiga o mimashita.', english: 'Yesterday I watched an interesting movie.'
-    }
-  },
-  {
-    id: 'kj_n4_04',
-    symbol: '聞',
-    type: 'kanji', jlpt: 'N4', meanings: ['hear', 'listen', 'ask'],
-    onyomi: ['ブン', 'モン'], kunyomi: ['きく', 'きこえる'], strokes: 14, radical: '耳 (ear)',
-    components: ['門 (gate)', '耳 (ear)'],
-    mnemonic: 'Pressing your ear against a wooden gate to listen carefully.',
-    sentence: {
-      japanese: '毎朝、音楽を聞きます。', reading: 'Maiasa, ongaku o kikimasu.', english: 'I listen to music every morning.'
-    }
-  },
-  {
-    id: 'kj_n4_05',
-    symbol: '行',
-    type: 'kanji', jlpt: 'N4', meanings: ['go', 'conduct', 'line'],
-    onyomi: ['コウ', 'ギョウ'], kunyomi: ['いく', 'おこなう'], strokes: 6, radical: '行 (go)',
-    components: ['彳 (left step)', '亍 (right step)'],
-    mnemonic: 'Left foot, right foot pacing forward along a walking path.',
-    sentence: {
-      japanese: 'バスで図書室へ行きます。', reading: 'Basu de Toshoshitsu e ikimasu.', english: 'I go to the library by bus.'
-    }
-  },
-  {
-    id: 'kj_n4_06',
-    symbol: '来',
-    type: 'kanji', jlpt: 'N4', meanings: ['come', 'next'],
-    onyomi: ['ライ'], kunyomi: ['くる', 'きたる'], strokes: 7, radical: '木 (tree)',
-    components: ['木 (tree)', '米 (grains)'],
-    mnemonic: 'Bountiful harvest grain arriving as autumn comes around.',
-    sentence: {
-      japanese: '明日、友達が家に来ます。', reading: 'Ashita, tomodachi ga ie ni kimasu.', english: 'Tomorrow, a friend is coming to my house.'
-    }
-  },
-  {
-    id: 'kj_n4_07',
-    symbol: '出',
-    type: 'kanji', jlpt: 'N4', meanings: ['exit', 'leave', 'put out'],
-    onyomi: ['シュツ', 'スイ'], kunyomi: ['でる', 'だす'], strokes: 5, radical: '凵 (container)',
-    components: ['山 (mountain 1)', '山 (mountain 2)'],
-    mnemonic: 'Two mountain peaks growing up and exiting out of the ground.',
-    sentence: {
-      japanese: '八時に家を出ます。', reading: 'Hachiji ni ie o demasu.', english: 'I leave home at eight o\'clock.'
-    }
-  },
-  {
-    id: 'kj_n4_08',
-    symbol: '入',
-    type: 'kanji', jlpt: 'N4', meanings: ['enter', 'insert'],
-    onyomi: ['ニュウ'], kunyomi: ['はいる', 'いれる'], strokes: 2, radical: '入 (enter)',
-    components: ['入 (tent entrance)'],
-    mnemonic: 'Stepping inside through an open tent entrance.',
-    sentence: {
-      japanese: 'お風呂に入ってリラックスします。', reading: 'Ofuro ni hairte rirakkusu shimasu.', english: 'I take a bath and relax.'
-    }
-  },
-  {
-    id: 'kj_n4_09',
-    symbol: '買',
-    type: 'kanji', jlpt: 'N4', meanings: ['buy'],
-    onyomi: ['バイ'], kunyomi: ['かう'], strokes: 12, radical: '貝 (shell)',
-    components: ['四 (net)', '貝 (cowrie money shell)'],
-    mnemonic: 'Catching valuable money shells in a net to buy goods.',
-    sentence: {
-      japanese: 'スーパーで野菜を買いました。', reading: 'Suupaa de yasai o kaimashita.', english: 'I bought vegetables at the supermarket.'
-    }
-  },
-  {
-    id: 'kj_n4_10',
-    symbol: '書',
-    type: 'kanji', jlpt: 'N4', meanings: ['write', 'book'],
-    onyomi: ['ショ'], kunyomi: ['かく'], strokes: 10, radical: '日 (sun)',
-    components: ['聿 (writing brush hand)', '日 (sun/day)'],
-    mnemonic: 'Holding a brush hand to write words down all day.',
-    sentence: {
-      japanese: '日本語で手紙を書きます。', reading: 'Nihongo de tegami o kakimasu.', english: 'I write a letter in Japanese.'
-    }
-  },
-  {
-    id: 'kj_n4_11',
-    symbol: '読',
-    type: 'kanji', jlpt: 'N4', meanings: ['read'],
-    onyomi: ['ドク', 'トク'], kunyomi: ['よむ'], strokes: 14, radical: '言 (speech)',
-    components: ['言 (words/speech)', '売 (sell/exchange)'],
-    mnemonic: 'Speaking words out loud while exchanging stories from a book.',
-    sentence: {
-      japanese: '毎晩、新聞を読みます。', reading: 'Maiban, shinbun o yomimasu.', english: 'I read the newspaper every evening.'
-    }
-  },
-  {
-    id: 'kj_n4_12',
-    symbol: '話',
-    type: 'kanji', jlpt: 'N4', meanings: ['talk', 'speak', 'story'],
-    onyomi: ['ワ'], kunyomi: ['はなす', 'はなし'], strokes: 13, radical: '言 (speech)',
-    components: ['言 (speech)', '舌 (tongue)'],
-    mnemonic: 'Moving your speech tongue inside your mouth to talk.',
-    sentence: {
-      japanese: '電話で先生と話しました。', reading: 'Denwa de sensei to hanashimashita.', english: 'I spoke with the teacher on the phone.'
-    }
-  },
-  {
-    id: 'kj_n4_13',
-    symbol: '新',
-    type: 'kanji', jlpt: 'N4', meanings: ['new', 'fresh'],
-    onyomi: ['シン'], kunyomi: ['あたらしい', 'あらた'], strokes: 13, radical: '斤 (axe)',
-    components: ['立 (standing tree)', '木 (wood)', '斤 (axe)'],
-    mnemonic: 'Cutting a standing tree with a sharp axe to get fresh new wood.',
-    sentence: {
-      japanese: '新しい車を買いたいです。', reading: 'Atarashii kuruma o kaitai desu.', english: 'I want to buy a new car.'
-    }
-  },
-  {
-    id: 'kj_n4_14',
-    symbol: '古',
-    type: 'kanji', jlpt: 'N4', meanings: ['old'],
-    onyomi: ['コ'], kunyomi: ['ふるい'], strokes: 5, radical: '口 (mouth)',
-    components: ['十 (ten)', '口 (mouth)'],
-    mnemonic: 'A ancient story told through ten generations by word of mouth.',
-    sentence: {
-      japanese: 'このお寺はとても古いですか？', reading: 'Kono o-tera wa totemo furui desu ka?', english: 'Is this temple very old?'
-    }
-  },
-  {
-    id: 'kj_n4_15',
-    symbol: '高',
-    type: 'kanji', jlpt: 'N4', meanings: ['high', 'expensive', 'tall'],
-    onyomi: ['コウ'], kunyomi: ['たかい', 'たかまる'], strokes: 10, radical: '高 (tall)',
-    components: ['高 (tall pagoda tower)'],
-    mnemonic: 'A tall wooden pagoda tower soaring high up into the clouds.',
-    sentence: {
-      japanese: '高い山に登りました。', reading: 'Takai yama ni noborimashita.', english: 'I climbed a tall mountain.'
-    }
-  },
-  {
-    id: 'kj_n4_16',
-    symbol: '安',
-    type: 'kanji', jlpt: 'N4', meanings: ['cheap', 'peaceful', 'safe'],
-    onyomi: ['アン'], kunyomi: ['やすい'], strokes: 6, radical: '宀 (roof)',
-    components: ['宀 (roof)', '女 (woman)'],
-    mnemonic: 'Feeling peaceful and safe resting under a solid house roof.',
-    sentence: {
-      japanese: 'この辞書は安いです。', reading: 'Kono jisho wa yasui desu.', english: 'This dictionary is cheap.'
-    }
-  },
-  {
-    id: 'kj_n4_17',
-    symbol: '多',
-    type: 'kanji', jlpt: 'N4', meanings: ['many', 'much'],
-    onyomi: ['タ'], kunyomi: ['おい'], strokes: 6, radical: '夕 (evening)',
-    components: ['夕 (evening moon 1)', '夕 (evening moon 2)'],
-    mnemonic: 'Many evening moons passing across night after night.',
-    sentence: {
-      japanese: '公園に人がたくさんいます。', reading: 'Kouen ni hito ga takusan imasu.', english: 'There are many people in the park.'
-    }
-  },
-  {
-    id: 'kj_n4_18',
-    symbol: '少',
-    type: 'kanji', jlpt: 'N4', meanings: ['few', 'little'],
-    onyomi: ['ショウ'], kunyomi: ['すくない', 'すこし'], strokes: 4, radical: '小 (small)',
-    components: ['小 (small)', 'ノ (slash)'],
-    mnemonic: 'Slashing a small piece to leave only a tiny little amount.',
-    sentence: {
-      japanese: '日本語が少し話せます。', reading: 'Nihongo ga sukoshi hanasemasu.', english: 'I can speak a little Japanese.'
-    }
-  },
-  {
-    id: 'kj_n4_19',
-    symbol: '長',
-    type: 'kanji', jlpt: 'N4', meanings: ['long', 'leader'],
-    onyomi: ['チョウ'], kunyomi: ['ながい'], strokes: 8, radical: '長 (long)',
-    components: ['長 (leader hair)'],
-    mnemonic: 'A tribal leader with flowing long hair walking tall.',
-    sentence: {
-      japanese: '川の長さはどれくらいですか？', reading: 'Kawa no nagasa wa dore kurai desu ka?', english: 'How long is the river?'
-    }
-  },
-  {
-    id: 'kj_n4_20',
-    symbol: '友',
-    type: 'kanji', jlpt: 'N4', meanings: ['friend'],
-    onyomi: ['ユウ'], kunyomi: ['とも'], strokes: 4, radical: '又 (again)',
-    components: ['十 (cross hands)', '又 (right hand)'],
-    mnemonic: 'Two friends extending right hands to clasp in a warm handshake.',
-    sentence: {
-      japanese: '親友と一緒にカフェへ行きました。', reading: 'Shin\'yuu to issho ni kafe e ikimashita.', english: 'I went to a cafe with my best friend.'
-    }
+  // js/data/achievements.js
+  var ACHIEVEMENTS = [
+    // --- Category 1: Cards & Milestones (1-10) ---
+    { id: "first_card", icon: "\u{1F331}", title: "First Step", category: "Milestones", description: "Answer your first flashcard correctly." },
+    { id: "cards_10", icon: "\u{1F949}", title: "Getting Started", category: "Milestones", description: "Answer 10 total cards correctly." },
+    { id: "cards_25", icon: "\u{1F948}", title: "Quarter Century", category: "Milestones", description: "Answer 25 total cards correctly." },
+    { id: "cards_50", icon: "\u{1F947}", title: "Half Century", category: "Milestones", description: "Answer 50 total cards correctly." },
+    { id: "cards_100", icon: "\u{1F4AF}", title: "Century Club", category: "Milestones", description: "Answer 100 total cards correctly." },
+    { id: "cards_250", icon: "\u{1F3C5}", title: "Quarter Thousand", category: "Milestones", description: "Answer 250 total cards correctly." },
+    { id: "cards_500", icon: "\u{1F31F}", title: "Dedicated Scholar", category: "Milestones", description: "Answer 500 total cards correctly." },
+    { id: "cards_1000", icon: "\u{1F451}", title: "Grandmaster Scholar", category: "Milestones", description: "Answer 1,000 total cards correctly." },
+    { id: "cards_2500", icon: "\u{1F3DB}\uFE0F", title: "Legendary Mind", category: "Milestones", description: "Answer 2,500 total cards correctly." },
+    { id: "cards_5000", icon: "\u2728", title: "Omniscient", category: "Milestones", description: "Answer 5,000 total cards correctly." },
+    // --- Category 2: Level & XP Ranks (11-17) ---
+    { id: "level_2", icon: "\u{1F331}", title: "Novice Rank", category: "Level & XP", description: "Reach Level 2 rank." },
+    { id: "level_4", icon: "\u2694\uFE0F", title: "Bushi Warrior", category: "Level & XP", description: "Reach Level 4 (Bushi) rank." },
+    { id: "level_6", icon: "\u{1F94B}", title: "Tatsujin Master", category: "Level & XP", description: "Reach Level 6 (Tatsujin) rank." },
+    { id: "level_8", icon: "\u{1F9D9}\u200D\u2642\uFE0F", title: "Sennin Sage", category: "Level & XP", description: "Reach Level 8 (Sennin Sage) rank." },
+    { id: "level_10", icon: "\u{1F409}", title: "Kanji King", category: "Level & XP", description: "Reach Level 10 (Kanji King) rank." },
+    { id: "xp_1000", icon: "\u{1F4AB}", title: "XP Collector", category: "Level & XP", description: "Earn 1,000 total XP." },
+    { id: "xp_3500", icon: "\u{1F30C}", title: "XP Master", category: "Level & XP", description: "Earn 3,500 total XP." },
+    // --- Category 3: Combos & Streaks (18-25) ---
+    { id: "streak_3", icon: "\u{1F539}", title: "Spark", category: "Combos & Streaks", description: "Reach a 3-card correct combo streak." },
+    { id: "streak_5", icon: "\u{1F525}", title: "On Fire", category: "Combos & Streaks", description: "Reach a 5-card correct combo streak." },
+    { id: "streak_10", icon: "\u26A1", title: "Lightning Streak", category: "Combos & Streaks", description: "Reach a 10-card correct combo streak." },
+    { id: "streak_15", icon: "\u{1F4A5}", title: "Unstoppable", category: "Combos & Streaks", description: "Reach a 15-card correct combo streak." },
+    { id: "streak_20", icon: "\u{1F52E}", title: "Combo Master", category: "Combos & Streaks", description: "Reach a 20-card correct combo streak." },
+    { id: "streak_30", icon: "\u{1F300}", title: "Zen Flow", category: "Combos & Streaks", description: "Reach a 30-card correct combo streak." },
+    { id: "streak_50", icon: "\u2604\uFE0F", title: "Untouchable", category: "Combos & Streaks", description: "Reach a 50-card correct combo streak." },
+    { id: "streak_100", icon: "\u{1F320}", title: "Flawless God", category: "Combos & Streaks", description: "Reach a 100-card correct combo streak." },
+    // --- Category 4: Daily Dedication & Routine (26-32) ---
+    { id: "daily_3", icon: "\u{1F4C5}", title: "3-Day Streak", category: "Daily Routine", description: "Maintain a 3-day daily study streak." },
+    { id: "daily_7", icon: "\u{1F5D3}\uFE0F", title: "Week Warrior", category: "Daily Routine", description: "Maintain a 7-day daily study streak." },
+    { id: "daily_14", icon: "\u231B", title: "Fortnight Focus", category: "Daily Routine", description: "Maintain a 14-day daily study streak." },
+    { id: "daily_30", icon: "\u{1F3C6}", title: "Monthly Devotion", category: "Daily Routine", description: "Maintain a 30-day daily study streak." },
+    { id: "daily_goal_1", icon: "\u{1F3AF}", title: "Goal Getter", category: "Daily Routine", description: "Complete your daily card goal once." },
+    { id: "daily_goal_5", icon: "\u{1F3AF}", title: "Goal Machine", category: "Daily Routine", description: "Complete your daily card goal 5 times." },
+    { id: "daily_goal_10", icon: "\u{1F9F1}", title: "Unshakeable Routine", category: "Daily Routine", description: "Complete your daily card goal 10 times." },
+    // --- Category 5: Speed & Reflexes (33-38) ---
+    { id: "speed_demon", icon: "\u23F1\uFE0F", title: "Speed Demon", category: "Speed & Reflexes", description: "Answer a card in under 1.5 seconds." },
+    { id: "speed_sub1", icon: "\u26A1", title: "Sub-Second Reflex", category: "Speed & Reflexes", description: "Answer a card in under 1.0 second." },
+    { id: "lightning_fast", icon: "\u{1F680}", title: "Lightning Reflex", category: "Speed & Reflexes", description: "Answer 5 consecutive cards under 1.5 seconds each." },
+    { id: "sonic_brain", icon: "\u{1F9E0}", title: "Sonic Brain", category: "Speed & Reflexes", description: "Answer 10 consecutive cards under 1.2 seconds each." },
+    { id: "muscle_memory", icon: "\u{1F9BE}", title: "Muscle Memory", category: "Speed & Reflexes", description: "Answer 5 cards under 0.8 seconds each." },
+    { id: "perfectionist", icon: "\u{1F3AF}", title: "Flawless Session", category: "Speed & Reflexes", description: "Complete 20 cards in a row with 100% accuracy." },
+    // --- Category 6: Hiragana & Katakana Mastery (39-44) ---
+    { id: "hiragana_novice", icon: "\u{1F338}", title: "Hiragana Beginner", category: "Kana Mastery", description: "Answer 10 different Hiragana cards." },
+    { id: "hiragana_hero", icon: "\u{1F338}", title: "Hiragana Hero", category: "Kana Mastery", description: "Answer 40 different Hiragana cards." },
+    { id: "hiragana_master", icon: "\u{1F338}", title: "Hiragana Sensei", category: "Kana Mastery", description: "Promote 30 Hiragana characters to SRS Box 3+." },
+    { id: "katakana_novice", icon: "\u{1F3EF}", title: "Katakana Beginner", category: "Kana Mastery", description: "Answer 10 different Katakana cards." },
+    { id: "katakana_king", icon: "\u{1F3EF}", title: "Katakana King", category: "Kana Mastery", description: "Answer 40 different Katakana cards." },
+    { id: "katakana_master", icon: "\u{1F3EF}", title: "Katakana Sensei", category: "Kana Mastery", description: "Promote 30 Katakana characters to SRS Box 3+." },
+    // --- Category 7: Kanji & Context Sentences (45-48) ---
+    { id: "kanji_explorer", icon: "\u26E9\uFE0F", title: "Kanji Explorer", category: "Kanji Mastery", description: "Answer 10 different Kanji cards." },
+    { id: "kanji_scholar", icon: "\u26E9\uFE0F", title: "Kanji Scholar", category: "Kanji Mastery", description: "Answer 25 different Kanji cards." },
+    { id: "kanji_n5_master", icon: "\u26E9\uFE0F", title: "JLPT N5 Master", category: "Kanji Mastery", description: "Promote 20 N5 Kanji to SRS Box 3+." },
+    { id: "sentence_listener", icon: "\u{1F3A7}", title: "Context Listener", category: "Kanji Mastery", description: "Listen to 15 Japanese context sentences." },
+    // --- Category 8: SRS & Codex Exploration (49-50) ---
+    { id: "box5_first", icon: "\u2B50", title: "First Mastered", category: "SRS Mastery", description: "Promote your first character to SRS Box 5 (Mastered)." },
+    { id: "box5_10", icon: "\u{1F31F}", title: "Ten Masterpieces", category: "SRS Mastery", description: "Promote 10 characters to SRS Box 5 (Mastered)." }
+  ];
+
+  // js/engine/gamification.js
+  var LEVEL_TITLES = [
+    { level: 1, title: "\u898B\u7FD2\u3044 (Apprentice)", xpRequired: 0 },
+    { level: 2, title: "\u521D\u7D1A\u8005 (Novice)", xpRequired: 100 },
+    { level: 3, title: "\u4FEE\u884C\u8005 (Student)", xpRequired: 250 },
+    { level: 4, title: "\u6B66\u58EB (Bushi / Warrior)", xpRequired: 500 },
+    { level: 5, title: "\u5263\u8C6A (Kengou / Swordsman)", xpRequired: 850 },
+    { level: 6, title: "\u9054\u4EBA (Tatsujin / Master)", xpRequired: 1300 },
+    { level: 7, title: "\u5E2B\u7BC4 (Shihan / Teacher)", xpRequired: 1900 },
+    { level: 8, title: "\u4ED9\u4EBA (Sennin / Sage)", xpRequired: 2600 },
+    { level: 9, title: "\u540D\u4EBA (Meijin / Luminary)", xpRequired: 3500 },
+    { level: 10, title: "\u6F22\u5B57\u738B (Kanji King)", xpRequired: 5e3 }
+  ];
+  function localDateKey(d = /* @__PURE__ */ new Date()) {
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   }
-];
-
-
-  /**
- * FlashMe Japan - 50 Exhaustive Gamification Achievement Definitions
- */
-
-const ACHIEVEMENTS = [
-  // --- Category 1: Cards & Milestones (1-10) ---
-  { id: 'first_card', icon: '🌱', title: 'First Step', category: 'Milestones', description: 'Answer your first flashcard correctly.' },
-  { id: 'cards_10', icon: '🥉', title: 'Getting Started', category: 'Milestones', description: 'Answer 10 total cards correctly.' },
-  { id: 'cards_25', icon: '🥈', title: 'Quarter Century', category: 'Milestones', description: 'Answer 25 total cards correctly.' },
-  { id: 'cards_50', icon: '🥇', title: 'Half Century', category: 'Milestones', description: 'Answer 50 total cards correctly.' },
-  { id: 'cards_100', icon: '💯', title: 'Century Club', category: 'Milestones', description: 'Answer 100 total cards correctly.' },
-  { id: 'cards_250', icon: '🏅', title: 'Quarter Thousand', category: 'Milestones', description: 'Answer 250 total cards correctly.' },
-  { id: 'cards_500', icon: '🌟', title: 'Dedicated Scholar', category: 'Milestones', description: 'Answer 500 total cards correctly.' },
-  { id: 'cards_1000', icon: '👑', title: 'Grandmaster Scholar', category: 'Milestones', description: 'Answer 1,000 total cards correctly.' },
-  { id: 'cards_2500', icon: '🏛️', title: 'Legendary Mind', category: 'Milestones', description: 'Answer 2,500 total cards correctly.' },
-  { id: 'cards_5000', icon: '✨', title: 'Omniscient', category: 'Milestones', description: 'Answer 5,000 total cards correctly.' },
-
-  // --- Category 2: Level & XP Ranks (11-17) ---
-  { id: 'level_2', icon: '🌱', title: 'Novice Rank', category: 'Level & XP', description: 'Reach Level 2 rank.' },
-  { id: 'level_4', icon: '⚔️', title: 'Bushi Warrior', category: 'Level & XP', description: 'Reach Level 4 (Bushi) rank.' },
-  { id: 'level_6', icon: '🥋', title: 'Tatsujin Master', category: 'Level & XP', description: 'Reach Level 6 (Tatsujin) rank.' },
-  { id: 'level_8', icon: '🧙‍♂️', title: 'Sennin Sage', category: 'Level & XP', description: 'Reach Level 8 (Sennin Sage) rank.' },
-  { id: 'level_10', icon: '🐉', title: 'Kanji King', category: 'Level & XP', description: 'Reach Level 10 (Kanji King) rank.' },
-  { id: 'xp_1000', icon: '💫', title: 'XP Collector', category: 'Level & XP', description: 'Earn 1,000 total XP.' },
-  { id: 'xp_3500', icon: '🌌', title: 'XP Master', category: 'Level & XP', description: 'Earn 3,500 total XP.' },
-
-  // --- Category 3: Combos & Streaks (18-25) ---
-  { id: 'streak_3', icon: '🔹', title: 'Spark', category: 'Combos & Streaks', description: 'Reach a 3-card correct combo streak.' },
-  { id: 'streak_5', icon: '🔥', title: 'On Fire', category: 'Combos & Streaks', description: 'Reach a 5-card correct combo streak.' },
-  { id: 'streak_10', icon: '⚡', title: 'Lightning Streak', category: 'Combos & Streaks', description: 'Reach a 10-card correct combo streak.' },
-  { id: 'streak_15', icon: '💥', title: 'Unstoppable', category: 'Combos & Streaks', description: 'Reach a 15-card correct combo streak.' },
-  { id: 'streak_20', icon: '🔮', title: 'Combo Master', category: 'Combos & Streaks', description: 'Reach a 20-card correct combo streak.' },
-  { id: 'streak_30', icon: '🌀', title: 'Zen Flow', category: 'Combos & Streaks', description: 'Reach a 30-card correct combo streak.' },
-  { id: 'streak_50', icon: '☄️', title: 'Untouchable', category: 'Combos & Streaks', description: 'Reach a 50-card correct combo streak.' },
-  { id: 'streak_100', icon: '🌠', title: 'Flawless God', category: 'Combos & Streaks', description: 'Reach a 100-card correct combo streak.' },
-
-  // --- Category 4: Daily Dedication & Routine (26-32) ---
-  { id: 'daily_3', icon: '📅', title: '3-Day Streak', category: 'Daily Routine', description: 'Maintain a 3-day daily study streak.' },
-  { id: 'daily_7', icon: '🗓️', title: 'Week Warrior', category: 'Daily Routine', description: 'Maintain a 7-day daily study streak.' },
-  { id: 'daily_14', icon: '⌛', title: 'Fortnight Focus', category: 'Daily Routine', description: 'Maintain a 14-day daily study streak.' },
-  { id: 'daily_30', icon: '🏆', title: 'Monthly Devotion', category: 'Daily Routine', description: 'Maintain a 30-day daily study streak.' },
-  { id: 'daily_goal_1', icon: '🎯', title: 'Goal Getter', category: 'Daily Routine', description: 'Complete your daily card goal once.' },
-  { id: 'daily_goal_5', icon: '🎯', title: 'Goal Machine', category: 'Daily Routine', description: 'Complete your daily card goal 5 times.' },
-  { id: 'daily_goal_10', icon: '🧱', title: 'Unshakeable Routine', category: 'Daily Routine', description: 'Complete your daily card goal 10 times.' },
-
-  // --- Category 5: Speed & Reflexes (33-38) ---
-  { id: 'speed_demon', icon: '⏱️', title: 'Speed Demon', category: 'Speed & Reflexes', description: 'Answer a card in under 1.5 seconds.' },
-  { id: 'speed_sub1', icon: '⚡', title: 'Sub-Second Reflex', category: 'Speed & Reflexes', description: 'Answer a card in under 1.0 second.' },
-  { id: 'lightning_fast', icon: '🚀', title: 'Lightning Reflex', category: 'Speed & Reflexes', description: 'Answer 5 consecutive cards under 1.5 seconds each.' },
-  { id: 'sonic_brain', icon: '🧠', title: 'Sonic Brain', category: 'Speed & Reflexes', description: 'Answer 10 consecutive cards under 1.2 seconds each.' },
-  { id: 'muscle_memory', icon: '🦾', title: 'Muscle Memory', category: 'Speed & Reflexes', description: 'Answer 5 cards under 0.8 seconds each.' },
-  { id: 'perfectionist', icon: '🎯', title: 'Flawless Session', category: 'Speed & Reflexes', description: 'Complete 20 cards in a row with 100% accuracy.' },
-
-  // --- Category 6: Hiragana & Katakana Mastery (39-44) ---
-  { id: 'hiragana_novice', icon: '🌸', title: 'Hiragana Beginner', category: 'Kana Mastery', description: 'Answer 10 different Hiragana cards.' },
-  { id: 'hiragana_hero', icon: '🌸', title: 'Hiragana Hero', category: 'Kana Mastery', description: 'Answer 40 different Hiragana cards.' },
-  { id: 'hiragana_master', icon: '🌸', title: 'Hiragana Sensei', category: 'Kana Mastery', description: 'Promote 30 Hiragana characters to SRS Box 3+.' },
-  { id: 'katakana_novice', icon: '🏯', title: 'Katakana Beginner', category: 'Kana Mastery', description: 'Answer 10 different Katakana cards.' },
-  { id: 'katakana_king', icon: '🏯', title: 'Katakana King', category: 'Kana Mastery', description: 'Answer 40 different Katakana cards.' },
-  { id: 'katakana_master', icon: '🏯', title: 'Katakana Sensei', category: 'Kana Mastery', description: 'Promote 30 Katakana characters to SRS Box 3+.' },
-
-  // --- Category 7: Kanji & Context Sentences (45-48) ---
-  { id: 'kanji_explorer', icon: '⛩️', title: 'Kanji Explorer', category: 'Kanji Mastery', description: 'Answer 10 different Kanji cards.' },
-  { id: 'kanji_scholar', icon: '⛩️', title: 'Kanji Scholar', category: 'Kanji Mastery', description: 'Answer 25 different Kanji cards.' },
-  { id: 'kanji_n5_master', icon: '⛩️', title: 'JLPT N5 Master', category: 'Kanji Mastery', description: 'Promote 20 N5 Kanji to SRS Box 3+.' },
-  { id: 'sentence_listener', icon: '🎧', title: 'Context Listener', category: 'Kanji Mastery', description: 'Listen to 15 Japanese context sentences.' },
-
-  // --- Category 8: SRS & Codex Exploration (49-50) ---
-  { id: 'box5_first', icon: '⭐', title: 'First Mastered', category: 'SRS Mastery', description: 'Promote your first character to SRS Box 5 (Mastered).' },
-  { id: 'box5_10', icon: '🌟', title: 'Ten Masterpieces', category: 'SRS Mastery', description: 'Promote 10 characters to SRS Box 5 (Mastered).' }
-];
-
-
-  // --- UTILS & ENGINES ---
-  /**
- * FlashMe Japan - Live Romaji-to-Kana IME & Fuzzy Input Matcher
- * Handles instant typing conversion and answer verification across Romaji, Hiragana, Katakana & English meanings.
- */
-
-// Full Romaji to Hiragana conversion lookup table
-const ROMAJI_TO_HIRAGANA = {
-  'kya':'きゃ','kyu':'きゅ','kyo':'きょ','sha':'しゃ','shu':'しゅ','sho':'しょ',
-  'cha':'ちゃ','chu':'ちゅ','cho':'ちょ','nya':'にゃ','nyu':'にゅ','nyo':'にょ',
-  'hya':'ひゃ','hyu':'ひゅ','hyo':'ひょ','mya':'みゃ','myu':'みゅ','myo':'みょ',
-  'rya':'りゃ','ryu':'りゅ','ryo':'りょ','gya':'ぎゃ','gyu':'ぎゅ','gyo':'ぎょ',
-  'ja':'じゃ','ju':'じゅ','jo':'じょ','bya':'びゃ','byu':'びゅ','byo':'びょ',
-  'pya':'ぴゃ','pyu':'ぴゅ','pyo':'ぴょ',
-  'ka':'か','ki':'き','ku':'く','ke':'け','ko':'こ',
-  'sa':'さ','shi':'し','si':'し','su':'す','se':'せ','so':'そ',
-  'ta':'た','chi':'ち','ti':'ち','tsu':'つ','tu':'つ','te':'て','to':'と',
-  'na':'な','ni':'に','nu':'ぬ','ne':'ね','no':'の',
-  'ha':'は','hi':'ひ','fu':'ふ','hu':'ふ','he':'へ','ho':'ほ',
-  'ma':'ま','mi':'み','mu':'む','me':'め','mo':'も',
-  'ya':'や','yu':'ゆ','yo':'よ',
-  'ra':'ら','ri':'り','ru':'る','re':'れ','ro':'ろ',
-  'wa':'わ','wo':'を','nn':'ん',"n'":'ん',
-  'ga':'が','gi':'ぎ','gu':'ぐ','ge':'げ','go':'ご',
-  'za':'ざ','ji':'じ','zi':'じ','zu':'ず','ze':'ぜ','zo':'ぞ',
-  'da':'だ','di':'ぢ','du':'づ','de':'で','do':'ど',
-  'ba':'ば','bi':'び','bu':'ぶ','be':'べ','bo':'ぼ',
-  'pa':'ぱ','pi':'ぴ','pu':'ぷ','pe':'ぺ','po':'ぽ',
-  'a':'あ','i':'い','u':'う','e':'え','o':'お','n':'ん'
-};
-
-/**
- * Converts romaji input text into Hiragana dynamically
- */
-function romajiToHiragana(text) {
-  let str = text.toLowerCase();
-  let result = '';
-  let i = 0;
-  
-  while (i < str.length) {
-    let matched = false;
-
-    // Check double consonants (sokuton - small tsu)
-    if (i < str.length - 1 && str[i] === str[i+1] && /[bcdfghjklmnpqrstvwxyz]/.test(str[i]) && str[i] !== 'n') {
-      result += 'っ';
-      i++;
-      continue;
+  var asArray = (v) => Array.isArray(v) ? v : [];
+  var asNumber = (v, fallback) => Number.isFinite(v) ? v : fallback;
+  var GamificationEngine = class {
+    constructor(savedData = {}) {
+      this.xp = asNumber(savedData.xp, 0);
+      this.level = asNumber(savedData.level, 1);
+      this.combo = asNumber(savedData.combo, 0);
+      this.maxCombo = asNumber(savedData.maxCombo, 0);
+      this.dailyStreak = asNumber(savedData.dailyStreak, 1);
+      this.lastStudyDate = /^\d{4}-\d{2}-\d{2}$/.test(savedData.lastStudyDate) ? savedData.lastStudyDate : null;
+      this.dailyCardTarget = asNumber(savedData.dailyCardTarget, 30);
+      this.dailyCardsDone = asNumber(savedData.dailyCardsDone, 0);
+      this.dailyGoalsCompletedCount = asNumber(savedData.dailyGoalsCompletedCount, 0);
+      this.unlockedAchievements = asArray(savedData.unlockedAchievements);
+      this.totalCorrect = asNumber(savedData.totalCorrect, 0);
+      this.totalCardsReviewed = asNumber(savedData.totalCardsReviewed, 0);
+      this.fastStreak = asNumber(savedData.fastStreak, 0);
+      this.reviewedHiraganaIds = new Set(asArray(savedData.reviewedHiraganaIds));
+      this.reviewedKatakanaIds = new Set(asArray(savedData.reviewedKatakanaIds));
+      this.reviewedKanjiIds = new Set(asArray(savedData.reviewedKanjiIds));
+      this.sentencesHeardCount = asNumber(savedData.sentencesHeardCount, 0);
+      this.checkDailyStreak();
     }
-
-    // Try matching 3 chars, then 2 chars, then 1 char
-    for (let len = 3; len >= 1; len--) {
-      if (i + len <= str.length) {
-        let chunk = str.substring(i, i + len);
-        if (ROMAJI_TO_HIRAGANA[chunk]) {
-          result += ROMAJI_TO_HIRAGANA[chunk];
-          i += len;
-          matched = true;
+    checkDailyStreak() {
+      const today = localDateKey();
+      if (!this.lastStudyDate) {
+        this.lastStudyDate = today;
+        return;
+      }
+      const last = /* @__PURE__ */ new Date(this.lastStudyDate + "T00:00:00");
+      const curr = /* @__PURE__ */ new Date(today + "T00:00:00");
+      const diffDays = Math.round((curr - last) / (1e3 * 60 * 60 * 24));
+      if (diffDays === 1) {
+      } else if (diffDays > 1) {
+        this.dailyStreak = 1;
+      }
+      if (diffDays > 0) {
+        this.dailyCardsDone = 0;
+      }
+    }
+    recordAnswerResult(isCorrect, responseTimeMs = 2e3, item = null, srsEngine = null) {
+      const today = localDateKey();
+      if (this.lastStudyDate !== today) {
+        const last = new Date(this.lastStudyDate || today);
+        const curr = new Date(today);
+        const diffDays = Math.floor((curr - last) / (1e3 * 60 * 60 * 24));
+        if (diffDays === 1) {
+          this.dailyStreak += 1;
+        }
+        this.lastStudyDate = today;
+        this.dailyCardsDone = 0;
+      }
+      this.totalCardsReviewed += 1;
+      this.dailyCardsDone += 1;
+      if (this.dailyCardsDone === this.dailyCardTarget) {
+        this.dailyGoalsCompletedCount += 1;
+      }
+      let xpGained = 0;
+      let leveledUp = false;
+      let newlyUnlockedBadges = [];
+      if (isCorrect) {
+        this.totalCorrect += 1;
+        this.combo += 1;
+        if (this.combo > this.maxCombo) {
+          this.maxCombo = this.combo;
+        }
+        if (responseTimeMs <= 1500) {
+          this.fastStreak += 1;
+        } else {
+          this.fastStreak = 0;
+        }
+        if (item) {
+          if (item.type === "hiragana") this.reviewedHiraganaIds.add(item.id);
+          if (item.type === "katakana") this.reviewedKatakanaIds.add(item.id);
+          if (item.type === "kanji") this.reviewedKanjiIds.add(item.id);
+        }
+        xpGained = 10;
+        if (responseTimeMs <= 1500) {
+          xpGained += 5;
+        }
+        if (this.combo >= 20) {
+          xpGained = Math.round(xpGained * 2);
+        } else if (this.combo >= 10) {
+          xpGained = Math.round(xpGained * 1.5);
+        } else if (this.combo >= 5) {
+          xpGained = Math.round(xpGained * 1.2);
+        }
+        this.xp += xpGained;
+        leveledUp = this.evaluateLevel();
+        newlyUnlockedBadges = this.checkAchievements(responseTimeMs, item, srsEngine);
+      } else {
+        this.combo = 0;
+        this.fastStreak = 0;
+      }
+      return {
+        isCorrect,
+        xpGained,
+        combo: this.combo,
+        leveledUp,
+        level: this.level,
+        levelTitle: this.getLevelInfo().title,
+        newlyUnlockedBadges
+      };
+    }
+    getLevelInfo() {
+      let current = LEVEL_TITLES[0];
+      for (let i = LEVEL_TITLES.length - 1; i >= 0; i--) {
+        if (this.xp >= LEVEL_TITLES[i].xpRequired) {
+          current = LEVEL_TITLES[i];
           break;
         }
       }
+      return current;
     }
-
-    if (!matched) {
-      result += str[i];
-      i++;
+    getNextLevelInfo() {
+      const current = this.getLevelInfo();
+      const currIndex = LEVEL_TITLES.findIndex((l) => l.level === current.level);
+      if (currIndex < LEVEL_TITLES.length - 1) {
+        return LEVEL_TITLES[currIndex + 1];
+      }
+      return current;
     }
-  }
-
-  return result;
-}
-
-/**
- * Normalizes input string (lowercasing, trimming, removing extra spaces)
- */
-function normalizeInput(input) {
-  if (!input) return '';
-  return input
-    .trim()
-    .toLowerCase()
-    .replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, '')
-    .replace(/\s+/g, ' ');
-}
-
-/**
- * Verifies if user input matches a flashcard target item
- */
-function validateAnswer(userInput, item, testMode = 'reading') {
-  const normUser = normalizeInput(userInput);
-  if (!normUser) return false;
-
-  // 1. Direct Romaji Match
-  if (item.romaji && normUser === item.romaji.toLowerCase()) {
-    return true;
-  }
-
-  // 2. Direct Meanings Match
-  if (item.meanings && item.meanings.some(m => normUser === m.toLowerCase())) {
-    return true;
-  }
-
-  // 3. Direct Symbol Match
-  if (normUser === item.symbol) {
-    return true;
-  }
-
-  // 4. Onyomi / Kunyomi Match for Kanji
-  if (item.onyomi && item.onyomi.some(o => normUser === o.toLowerCase() || romajiToHiragana(normUser) === romajiToHiragana(o))) {
-    return true;
-  }
-  if (item.kunyomi && item.kunyomi.some(k => normUser === k.toLowerCase() || romajiToHiragana(normUser) === k)) {
-    return true;
-  }
-
-  // 5. Romaji -> Kana matches symbol or item readings
-  const convertedUserKana = romajiToHiragana(normUser);
-  if (convertedUserKana === item.symbol) {
-    return true;
-  }
-  if (item.kunyomi && item.kunyomi.includes(convertedUserKana)) {
-    return true;
-  }
-
-  return false;
-}
-
-
-  /**
- * FlashMe Japan - Spaced Repetition System (Leitner SRS Engine)
- * Manages card boxes (1-5), review scheduling, and item mastery stats.
- */
-
-class SRSEngine {
-  constructor(savedProgress = {}) {
-    // Progress map: { item_id: { box: 1..5, totalSeen: 0, correctCount: 0, wrongCount: 0, lastReviewed: timestamp, avgResponseTimeMs: 0 } }
-    this.progress = savedProgress;
-  }
-
-  getItemStats(itemId) {
-    if (!this.progress[itemId]) {
-      this.progress[itemId] = {
-        box: 1, // 1: New, 2: Learning, 3: Review, 4: Advanced, 5: Mastered
-        totalSeen: 0,
-        correctCount: 0,
-        wrongCount: 0,
-        lastReviewed: null,
-        avgResponseTimeMs: 0
+    evaluateLevel() {
+      const currentInfo = this.getLevelInfo();
+      if (currentInfo.level > this.level) {
+        this.level = currentInfo.level;
+        return true;
+      }
+      return false;
+    }
+    checkAchievements(responseTimeMs, item, srsEngine) {
+      const newlyUnlocked = [];
+      const checkAndUnlock = (achId) => {
+        if (!this.unlockedAchievements.includes(achId)) {
+          this.unlockedAchievements.push(achId);
+          const badge = ACHIEVEMENTS.find((a) => a.id === achId);
+          if (badge) newlyUnlocked.push(badge);
+        }
+      };
+      if (this.totalCorrect >= 1) checkAndUnlock("first_card");
+      if (this.totalCorrect >= 10) checkAndUnlock("cards_10");
+      if (this.totalCorrect >= 25) checkAndUnlock("cards_25");
+      if (this.totalCorrect >= 50) checkAndUnlock("cards_50");
+      if (this.totalCorrect >= 100) checkAndUnlock("cards_100");
+      if (this.totalCorrect >= 250) checkAndUnlock("cards_250");
+      if (this.totalCorrect >= 500) checkAndUnlock("cards_500");
+      if (this.totalCorrect >= 1e3) checkAndUnlock("cards_1000");
+      if (this.totalCorrect >= 2500) checkAndUnlock("cards_2500");
+      if (this.totalCorrect >= 5e3) checkAndUnlock("cards_5000");
+      if (this.level >= 2) checkAndUnlock("level_2");
+      if (this.level >= 4) checkAndUnlock("level_4");
+      if (this.level >= 6) checkAndUnlock("level_6");
+      if (this.level >= 8) checkAndUnlock("level_8");
+      if (this.level >= 10) checkAndUnlock("level_10");
+      if (this.xp >= 1e3) checkAndUnlock("xp_1000");
+      if (this.xp >= 3500) checkAndUnlock("xp_3500");
+      if (this.combo >= 3) checkAndUnlock("streak_3");
+      if (this.combo >= 5) checkAndUnlock("streak_5");
+      if (this.combo >= 10) checkAndUnlock("streak_10");
+      if (this.combo >= 15) checkAndUnlock("streak_15");
+      if (this.combo >= 20) checkAndUnlock("streak_20");
+      if (this.combo >= 30) checkAndUnlock("streak_30");
+      if (this.combo >= 50) checkAndUnlock("streak_50");
+      if (this.combo >= 100) checkAndUnlock("streak_100");
+      if (this.dailyStreak >= 3) checkAndUnlock("daily_3");
+      if (this.dailyStreak >= 7) checkAndUnlock("daily_7");
+      if (this.dailyStreak >= 14) checkAndUnlock("daily_14");
+      if (this.dailyStreak >= 30) checkAndUnlock("daily_30");
+      if (this.dailyCardsDone >= this.dailyCardTarget) checkAndUnlock("daily_goal_1");
+      if (this.dailyGoalsCompletedCount >= 5) checkAndUnlock("daily_goal_5");
+      if (this.dailyGoalsCompletedCount >= 10) checkAndUnlock("daily_goal_10");
+      if (responseTimeMs <= 1500) checkAndUnlock("speed_demon");
+      if (responseTimeMs <= 1e3) checkAndUnlock("speed_sub1");
+      if (this.fastStreak >= 5) checkAndUnlock("lightning_fast");
+      if (this.fastStreak >= 10 && responseTimeMs <= 1200) checkAndUnlock("sonic_brain");
+      if (this.fastStreak >= 5 && responseTimeMs <= 800) checkAndUnlock("muscle_memory");
+      if (this.combo >= 20) checkAndUnlock("perfectionist");
+      if (this.reviewedHiraganaIds.size >= 10) checkAndUnlock("hiragana_novice");
+      if (this.reviewedHiraganaIds.size >= 40) checkAndUnlock("hiragana_hero");
+      if (this.reviewedKatakanaIds.size >= 10) checkAndUnlock("katakana_novice");
+      if (this.reviewedKatakanaIds.size >= 40) checkAndUnlock("katakana_king");
+      if (this.reviewedKanjiIds.size >= 10) checkAndUnlock("kanji_explorer");
+      if (this.reviewedKanjiIds.size >= 25) checkAndUnlock("kanji_scholar");
+      if (srsEngine && this.game) {
+        const srsBreakdown = srsEngine.getSRSBreakdown(this.allItems || []);
+        if (srsBreakdown.Mastered >= 1) checkAndUnlock("box5_first");
+        if (srsBreakdown.Mastered >= 10) checkAndUnlock("box5_10");
+      }
+      return newlyUnlocked;
+    }
+    exportData() {
+      return {
+        xp: this.xp,
+        level: this.level,
+        combo: this.combo,
+        maxCombo: this.maxCombo,
+        dailyStreak: this.dailyStreak,
+        lastStudyDate: this.lastStudyDate,
+        dailyCardTarget: this.dailyCardTarget,
+        dailyCardsDone: this.dailyCardsDone,
+        dailyGoalsCompletedCount: this.dailyGoalsCompletedCount,
+        unlockedAchievements: this.unlockedAchievements,
+        totalCorrect: this.totalCorrect,
+        totalCardsReviewed: this.totalCardsReviewed,
+        reviewedHiraganaIds: Array.from(this.reviewedHiraganaIds),
+        reviewedKatakanaIds: Array.from(this.reviewedKatakanaIds),
+        reviewedKanjiIds: Array.from(this.reviewedKanjiIds),
+        sentencesHeardCount: this.sentencesHeardCount
       };
     }
-    return this.progress[itemId];
-  }
+  };
 
-  recordAnswer(itemId, isCorrect, responseTimeMs = 2000) {
-    const stats = this.getItemStats(itemId);
-    stats.totalSeen += 1;
-    stats.lastReviewed = Date.now();
+  // js/data/hiragana.js
+  var HIRAGANA_DATA = [
+    // --- Basic Gojūon (46) ---
+    { id: "h_a", symbol: "\u3042", type: "hiragana", group: "basic", romaji: "a", meanings: ["a"], sampleWord: "\u3042\u3055 (asa - morning)" },
+    { id: "h_i", symbol: "\u3044", type: "hiragana", group: "basic", romaji: "i", meanings: ["i"], sampleWord: "\u3044\u306C (inu - dog)" },
+    { id: "h_u", symbol: "\u3046", type: "hiragana", group: "basic", romaji: "u", meanings: ["u"], sampleWord: "\u6D77 (umi - sea)" },
+    { id: "h_e", symbol: "\u3048", type: "hiragana", group: "basic", romaji: "e", meanings: ["e"], sampleWord: "\u99C5 (eki - station)" },
+    { id: "h_o", symbol: "\u304A", type: "hiragana", group: "basic", romaji: "o", meanings: ["o"], sampleWord: "\u304A\u8336 (ocha - tea)" },
+    { id: "h_ka", symbol: "\u304B", type: "hiragana", group: "basic", romaji: "ka", meanings: ["ka"], sampleWord: "\u5DDD (kawa - river)" },
+    { id: "h_ki", symbol: "\u304D", type: "hiragana", group: "basic", romaji: "ki", meanings: ["ki"], sampleWord: "\u6728 (ki - tree)" },
+    { id: "h_ku", symbol: "\u304F", type: "hiragana", group: "basic", romaji: "ku", meanings: ["ku"], sampleWord: "\u8ECA (kuruma - car)" },
+    { id: "h_ke", symbol: "\u3051", type: "hiragana", group: "basic", romaji: "ke", meanings: ["ke"], sampleWord: "\u6C60 (ike - pond)" },
+    { id: "h_ko", symbol: "\u3053", type: "hiragana", group: "basic", romaji: "ko", meanings: ["ko"], sampleWord: "\u5B50\u4F9B (kodomo - child)" },
+    { id: "h_sa", symbol: "\u3055", type: "hiragana", group: "basic", romaji: "sa", meanings: ["sa"], sampleWord: "\u9B5A (sakana - fish)" },
+    { id: "h_shi", symbol: "\u3057", type: "hiragana", group: "basic", romaji: "shi", meanings: ["shi", "si"], sampleWord: "\u767D (shiro - white)" },
+    { id: "h_su", symbol: "\u3059", type: "hiragana", group: "basic", romaji: "su", meanings: ["su"], sampleWord: "\u5BFF\u53F8 (sushi - sushi)" },
+    { id: "h_se", symbol: "\u305B", type: "hiragana", group: "basic", romaji: "se", meanings: ["se"], sampleWord: "\u4E16\u754C (sekai - world)" },
+    { id: "h_so", symbol: "\u305D", type: "hiragana", group: "basic", romaji: "so", meanings: ["so"], sampleWord: "\u7A7A (sora - sky)" },
+    { id: "h_ta", symbol: "\u305F", type: "hiragana", group: "basic", romaji: "ta", meanings: ["ta"], sampleWord: "\u5375 (tamago - egg)" },
+    { id: "h_chi", symbol: "\u3061", type: "hiragana", group: "basic", romaji: "chi", meanings: ["chi", "ti"], sampleWord: "\u5730\u4E0B\u9244 (chikatetsu - subway)" },
+    { id: "h_tsu", symbol: "\u3064", type: "hiragana", group: "basic", romaji: "tsu", meanings: ["tsu", "tu"], sampleWord: "\u673A (tsukue - desk)" },
+    { id: "h_te", symbol: "\u3066", type: "hiragana", group: "basic", romaji: "te", meanings: ["te"], sampleWord: "\u624B (te - hand)" },
+    { id: "h_to", symbol: "\u3068", type: "hiragana", group: "basic", romaji: "to", meanings: ["to"], sampleWord: "\u53CB\u9054 (tomodachi - friend)" },
+    { id: "h_na", symbol: "\u306A", type: "hiragana", group: "basic", romaji: "na", meanings: ["na"], sampleWord: "\u590F (natsu - summer)" },
+    { id: "h_ni", symbol: "\u306B", type: "hiragana", group: "basic", romaji: "ni", meanings: ["ni"], sampleWord: "\u65E5\u672C (nihon - Japan)" },
+    { id: "h_nu", symbol: "\u306C", type: "hiragana", group: "basic", romaji: "nu", meanings: ["nu"], sampleWord: "\u72AC (inu - dog)" },
+    { id: "h_ne", symbol: "\u306D", type: "hiragana", group: "basic", romaji: "ne", meanings: ["ne"], sampleWord: "\u732B (neko - cat)" },
+    { id: "h_no", symbol: "\u306E", type: "hiragana", group: "basic", romaji: "no", meanings: ["no"], sampleWord: "\u98F2\u307F\u7269 (nomimono - drink)" },
+    { id: "h_ha", symbol: "\u306F", type: "hiragana", group: "basic", romaji: "ha", meanings: ["ha", "wa"], sampleWord: "\u82B1 (hana - flower)" },
+    { id: "h_hi", symbol: "\u3072", type: "hiragana", group: "basic", romaji: "hi", meanings: ["hi"], sampleWord: "\u5149 (hikari - light)" },
+    { id: "h_fu", symbol: "\u3075", type: "hiragana", group: "basic", romaji: "fu", meanings: ["fu", "hu"], sampleWord: "\u51AC (fuyu - winter)" },
+    { id: "h_he", symbol: "\u3078", type: "hiragana", group: "basic", romaji: "he", meanings: ["he", "e"], sampleWord: "\u90E8\u5C4B (heya - room)" },
+    { id: "h_ho", symbol: "\u307B", type: "hiragana", group: "basic", romaji: "ho", meanings: ["ho"], sampleWord: "\u661F (hoshi - star)" },
+    { id: "h_ma", symbol: "\u307E", type: "hiragana", group: "basic", romaji: "ma", meanings: ["ma"], sampleWord: "\u753A (machi - town)" },
+    { id: "h_mi", symbol: "\u307F", type: "hiragana", group: "basic", romaji: "mi", meanings: ["mi"], sampleWord: "\u6C34 (mizu - water)" },
+    { id: "h_mu", symbol: "\u3080", type: "hiragana", group: "basic", romaji: "mu", meanings: ["mu"], sampleWord: "\u866B (mushi - insect)" },
+    { id: "h_me", symbol: "\u3081", type: "hiragana", group: "basic", romaji: "me", meanings: ["me"], sampleWord: "\u76EE (me - eye)" },
+    { id: "h_mo", symbol: "\u3082", type: "hiragana", group: "basic", romaji: "mo", meanings: ["mo"], sampleWord: "\u68EE (mori - forest)" },
+    { id: "h_ya", symbol: "\u3084", type: "hiragana", group: "basic", romaji: "ya", meanings: ["ya"], sampleWord: "\u5C71 (yama - mountain)" },
+    { id: "h_yu", symbol: "\u3086", type: "hiragana", group: "basic", romaji: "yu", meanings: ["yu"], sampleWord: "\u96EA (yuki - snow)" },
+    { id: "h_yo", symbol: "\u3088", type: "hiragana", group: "basic", romaji: "yo", meanings: ["yo"], sampleWord: "\u591C (yoru - night)" },
+    { id: "h_ra", symbol: "\u3089", type: "hiragana", group: "basic", romaji: "ra", meanings: ["ra"], sampleWord: "\u685C (sakura - cherry blossom)" },
+    { id: "h_ri", symbol: "\u308A", type: "hiragana", group: "basic", romaji: "ri", meanings: ["ri"], sampleWord: "\u30EA\u30F3\u30B4 (ringo - apple)" },
+    { id: "h_ru", symbol: "\u308B", type: "hiragana", group: "basic", romaji: "ru", meanings: ["ru"], sampleWord: "\u90E8\u5C4B\u306B\u5C45\u308B (iru - to be)" },
+    { id: "h_re", symbol: "\u308C", type: "hiragana", group: "basic", romaji: "re", meanings: ["re"], sampleWord: "\u6B74\u53F2 (rekishi - history)" },
+    { id: "h_ro", symbol: "\u308D", type: "hiragana", group: "basic", romaji: "ro", meanings: ["ro"], sampleWord: "\u767D (shiro - white)" },
+    { id: "h_wa", symbol: "\u308F", type: "hiragana", group: "basic", romaji: "wa", meanings: ["wa"], sampleWord: "\u79C1 (watashi - I, me)" },
+    { id: "h_wo", symbol: "\u3092", type: "hiragana", group: "basic", romaji: "wo", meanings: ["wo", "o"], sampleWord: "\u672C\u3092\u8AAD\u3080 (o - particle)" },
+    { id: "h_n", symbol: "\u3093", type: "hiragana", group: "basic", romaji: "n", meanings: ["n", "nn"], sampleWord: "\u672C (hon - book)" },
+    // --- Dakuon & Handakuon (25) ---
+    { id: "h_ga", symbol: "\u304C", type: "hiragana", group: "dakuon", romaji: "ga", meanings: ["ga"], sampleWord: "\u5B66\u6821 (gakkou - school)" },
+    { id: "h_gi", symbol: "\u304E", type: "hiragana", group: "dakuon", romaji: "gi", meanings: ["gi"], sampleWord: "\u9280\u884C (ginkou - bank)" },
+    { id: "h_gu", symbol: "\u3050", type: "hiragana", group: "dakuon", romaji: "gu", meanings: ["gu"], sampleWord: "\u5BB6\u5177 (kagu - furniture)" },
+    { id: "h_ge", symbol: "\u3052", type: "hiragana", group: "dakuon", romaji: "ge", meanings: ["ge"], sampleWord: "\u6708\u66DC\u65E5 (getsuyoubi - Monday)" },
+    { id: "h_go", symbol: "\u3054", type: "hiragana", group: "dakuon", romaji: "go", meanings: ["go"], sampleWord: "\u3054\u98EF (gohan - rice/meal)" },
+    { id: "h_za", symbol: "\u3056", type: "hiragana", group: "dakuon", romaji: "za", meanings: ["za"], sampleWord: "\u96D1\u8A8C (zasshi - magazine)" },
+    { id: "h_ji", symbol: "\u3058", type: "hiragana", group: "dakuon", romaji: "ji", meanings: ["ji", "zi"], sampleWord: "\u6642\u9593 (jikan - time)" },
+    { id: "h_zu", symbol: "\u305A", type: "hiragana", group: "dakuon", romaji: "zu", meanings: ["zu"], sampleWord: "\u5730\u56F3 (chizu - map)" },
+    { id: "h_ze", symbol: "\u305C", type: "hiragana", group: "dakuon", romaji: "ze", meanings: ["ze"], sampleWord: "\u5168\u90E8 (zenbu - all)" },
+    { id: "h_zo", symbol: "\u305E", type: "hiragana", group: "dakuon", romaji: "zo", meanings: ["zo"], sampleWord: "\u8C61 (zou - elephant)" },
+    { id: "h_da", symbol: "\u3060", type: "hiragana", group: "dakuon", romaji: "da", meanings: ["da"], sampleWord: "\u5927\u5B66 (daigaku - university)" },
+    { id: "h_dji", symbol: "\u3062", type: "hiragana", group: "dakuon", romaji: "ji", meanings: ["ji", "dji"], sampleWord: "\u9F3B\u8840 (hanaji - nosebleed)" },
+    { id: "h_dzu", symbol: "\u3065", type: "hiragana", group: "dakuon", romaji: "zu", meanings: ["zu", "dzu"], sampleWord: "\u3064\u3065\u304F (tsuzuku - to continue)" },
+    { id: "h_de", symbol: "\u3067", type: "hiragana", group: "dakuon", romaji: "de", meanings: ["de"], sampleWord: "\u96FB\u8ECA (densha - train)" },
+    { id: "h_do", symbol: "\u3069", type: "hiragana", group: "dakuon", romaji: "do", meanings: ["do"], sampleWord: "\u52D5\u7269 (doubutsu - animal)" },
+    { id: "h_ba", symbol: "\u3070", type: "hiragana", group: "dakuon", romaji: "ba", meanings: ["ba"], sampleWord: "\u5834\u6240 (basho - place)" },
+    { id: "h_bi", symbol: "\u3073", type: "hiragana", group: "dakuon", romaji: "bi", meanings: ["bi"], sampleWord: "\u7F8E\u8853\u9928 (bijutsukan - museum)" },
+    { id: "h_bu", symbol: "\u3076", type: "hiragana", group: "dakuon", romaji: "bu", meanings: ["bu"], sampleWord: "\u8C5A\u8089 (butaniku - pork)" },
+    { id: "h_be", symbol: "\u3079", type: "hiragana", group: "dakuon", romaji: "be", meanings: ["be"], sampleWord: "\u52C9\u5F37 (benkyou - study)" },
+    { id: "h_bo", symbol: "\u307C", type: "hiragana", group: "dakuon", romaji: "bo", meanings: ["bo"], sampleWord: "\u5E3D\u5B50 (boushi - hat)" },
+    { id: "h_pa", symbol: "\u3071", type: "hiragana", group: "dakuon", romaji: "pa", meanings: ["pa"], sampleWord: "\u30D1\u30F3 (pan - bread)" },
+    { id: "h_pi", symbol: "\u3074", type: "hiragana", group: "dakuon", romaji: "pi", meanings: ["pi"], sampleWord: "\u30D4\u30AB\u30D4\u30AB (pikapika - shiny)" },
+    { id: "h_pu", symbol: "\u3077", type: "hiragana", group: "dakuon", romaji: "pu", meanings: ["pu"], sampleWord: "\u30D7\u30FC\u30EB (puuru - pool)" },
+    { id: "h_pe", symbol: "\u307A", type: "hiragana", group: "dakuon", romaji: "pe", meanings: ["pe"], sampleWord: "\u30DA\u30F3 (pen - pen)" },
+    { id: "h_po", symbol: "\u307D", type: "hiragana", group: "dakuon", romaji: "po", meanings: ["po"], sampleWord: "\u30DD\u30B1\u30C3\u30C8 (poketto - pocket)" },
+    // --- Yōon Digraphs (36) ---
+    { id: "h_kya", symbol: "\u304D\u3083", type: "hiragana", group: "yoon", romaji: "kya", meanings: ["kya"], sampleWord: "\u30AD\u30E3\u30D9\u30C4 (kyabetsu - cabbage)" },
+    { id: "h_kyu", symbol: "\u304D\u3085", type: "hiragana", group: "yoon", romaji: "kyu", meanings: ["kyu"], sampleWord: "\u91CE\u7403 (yakyuu - baseball)" },
+    { id: "h_kyo", symbol: "\u304D\u3087", type: "hiragana", group: "yoon", romaji: "kyo", meanings: ["kyo"], sampleWord: "\u4ECA\u65E5 (kyou - today)" },
+    { id: "h_sha", symbol: "\u3057\u3083", type: "hiragana", group: "yoon", romaji: "sha", meanings: ["sha"], sampleWord: "\u5199\u771F (shashin - photo)" },
+    { id: "h_shu", symbol: "\u3057\u3085", type: "hiragana", group: "yoon", romaji: "shu", meanings: ["shu"], sampleWord: "\u5BBF\u984C (shukudai - homework)" },
+    { id: "h_sho", symbol: "\u3057\u3087", type: "hiragana", group: "yoon", romaji: "sho", meanings: ["sho"], sampleWord: "\u98DF\u5802 (shokudou - cafeteria)" },
+    { id: "h_cha", symbol: "\u3061\u3083", type: "hiragana", group: "yoon", romaji: "cha", meanings: ["cha"], sampleWord: "\u304A\u8336 (ocha - tea)" },
+    { id: "h_chu", symbol: "\u3061\u3085", type: "hiragana", group: "yoon", romaji: "chu", meanings: ["chu"], sampleWord: "\u4E2D\u56FD (chuugoku - China)" },
+    { id: "h_cho", symbol: "\u3061\u3087", type: "hiragana", group: "yoon", romaji: "cho", meanings: ["cho"], sampleWord: "\u99D0\u8ECA\u5834 (chuusha-jou - parking)" },
+    { id: "h_nya", symbol: "\u306B\u3083", type: "hiragana", group: "yoon", romaji: "nya", meanings: ["nya"], sampleWord: "\u3053\u3093\u306B\u3083\u304F (konnyaku)" },
+    { id: "h_nyu", symbol: "\u306B\u3085", type: "hiragana", group: "yoon", romaji: "nyu", meanings: ["nyu"], sampleWord: "\u725B\u4E73 (gyuunyuu - milk)" },
+    { id: "h_nyo", symbol: "\u306B\u3087", type: "hiragana", group: "yoon", romaji: "nyo", meanings: ["nyo"], sampleWord: "\u5973\u623F (nyoubou - wife)" },
+    { id: "h_hya", symbol: "\u3072\u3083", type: "hiragana", group: "yoon", romaji: "hya", meanings: ["hya"], sampleWord: "\u767E (hyaku - 100)" },
+    { id: "h_hyu", symbol: "\u3072\u3085", type: "hiragana", group: "yoon", romaji: "hyu", meanings: ["hyu"], sampleWord: "\u65E5\u4F11 (hyuu)" },
+    { id: "h_hyo", symbol: "\u3072\u3087", type: "hiragana", group: "yoon", romaji: "hyo", meanings: ["hyo"], sampleWord: "\u8868 (hyou - chart/table)" },
+    { id: "h_mya", symbol: "\u307F\u3083", type: "hiragana", group: "yoon", romaji: "mya", meanings: ["mya"], sampleWord: "\u8108 (myaku - pulse)" },
+    { id: "h_myu", symbol: "\u307F\u3085", type: "hiragana", group: "yoon", romaji: "myu", meanings: ["myu"], sampleWord: "\u30DF\u30E5\u30FC\u30C8 (myuuto - mute)" },
+    { id: "h_myo", symbol: "\u307F\u3087", type: "hiragana", group: "yoon", romaji: "myo", meanings: ["myo"], sampleWord: "\u82D7\u5B57 (myouji - surname)" },
+    { id: "h_rya", symbol: "\u308A\u3083", type: "hiragana", group: "yoon", romaji: "rya", meanings: ["rya"], sampleWord: "\u7565\u3059 (ryakusu - abbreviate)" },
+    { id: "h_ryu", symbol: "\u308A\u3085", type: "hiragana", group: "yoon", romaji: "ryu", meanings: ["ryu"], sampleWord: "\u7559\u5B66 (ryuugaku - study abroad)" },
+    { id: "h_ryo", symbol: "\u308A\u3087", type: "hiragana", group: "yoon", romaji: "ryo", meanings: ["ryo"], sampleWord: "\u65C5\u884C (ryokou - travel)" },
+    { id: "h_gya", symbol: "\u304E\u3083", type: "hiragana", group: "yoon", romaji: "gya", meanings: ["gya"], sampleWord: "\u9006 (gyaku - reverse)" },
+    { id: "h_gyu", symbol: "\u304E\u3085", type: "hiragana", group: "yoon", romaji: "gyu", meanings: ["gyu"], sampleWord: "\u725B\u8089 (gyuuniku - beef)" },
+    { id: "h_gyo", symbol: "\u304E\u3087", type: "hiragana", group: "yoon", romaji: "gyo", meanings: ["gyo"], sampleWord: "\u91D1\u9B5A (kingyo - goldfish)" },
+    { id: "h_ja", symbol: "\u3058\u3083", type: "hiragana", group: "yoon", romaji: "ja", meanings: ["ja", "zya"], sampleWord: "\u3058\u3083\u3042 (jaa - well then)" },
+    { id: "h_ju", symbol: "\u3058\u3085", type: "hiragana", group: "yoon", romaji: "ju", meanings: ["ju", "zyu"], sampleWord: "\u6388\u696D (jugyou - class)" },
+    { id: "h_jo", symbol: "\u3058\u3087", type: "hiragana", group: "yoon", romaji: "jo", meanings: ["jo", "zyo"], sampleWord: "\u5973\u6027 (josei - woman)" },
+    { id: "h_bya", symbol: "\u3073\u3083", type: "hiragana", group: "yoon", romaji: "bya", meanings: ["bya"], sampleWord: "\u4E09\u767E (sanbyaku - 300)" },
+    { id: "h_byu", symbol: "\u3073\u3085", type: "hiragana", group: "yoon", romaji: "byu", meanings: ["byu"], sampleWord: "\u30A4\u30F3\u30BF\u30D3\u30E5\u30FC (interview)" },
+    { id: "h_byo", symbol: "\u3073\u3087", type: "hiragana", group: "yoon", romaji: "byo", meanings: ["byo"], sampleWord: "\u75C5\u9662 (byouin - hospital)" },
+    { id: "h_pya", symbol: "\u3074\u3083", type: "hiragana", group: "yoon", romaji: "pya", meanings: ["pya"], sampleWord: "\u516D\u767E (roppyaku - 600)" },
+    { id: "h_pyu", symbol: "\u3074\u3085", type: "hiragana", group: "yoon", romaji: "pyu", meanings: ["pyu"], sampleWord: "\u30D4\u30E5\u30FC\u30DE (puma)" },
+    { id: "h_pyo", symbol: "\u3074\u3087", type: "hiragana", group: "yoon", romaji: "pyo", meanings: ["pyo"], sampleWord: "\u3074\u3087\u3093\u3074\u3087\u3093 (hopping)" }
+  ];
 
-    // Update rolling average response time
-    if (stats.avgResponseTimeMs === 0) {
-      stats.avgResponseTimeMs = responseTimeMs;
-    } else {
-      stats.avgResponseTimeMs = Math.round((stats.avgResponseTimeMs * 0.7) + (responseTimeMs * 0.3));
-    }
+  // js/data/katakana.js
+  var KATAKANA_DATA = [
+    // --- Basic Gojūon (46) ---
+    { id: "k_a", symbol: "\u30A2", type: "katakana", group: "basic", romaji: "a", meanings: ["a"], sampleWord: "\u30A2\u30A4\u30B9 (aisu - ice cream)" },
+    { id: "k_i", symbol: "\u30A4", type: "katakana", group: "basic", romaji: "i", meanings: ["i"], sampleWord: "\u30A4\u30F3\u30AF (inku - ink)" },
+    { id: "k_u", symbol: "\u30A6", type: "katakana", group: "basic", romaji: "u", meanings: ["u"], sampleWord: "\u30A6\u30A7\u30D6 (webu - web)" },
+    { id: "k_e", symbol: "\u30A8", type: "katakana", group: "basic", romaji: "e", meanings: ["e"], sampleWord: "\u30A8\u30A2\u30B3\u30F3 (eakon - air conditioner)" },
+    { id: "k_o", symbol: "\u30AA", type: "katakana", group: "basic", romaji: "o", meanings: ["o"], sampleWord: "\u30AA\u30EC\u30F3\u30B8 (orenji - orange)" },
+    { id: "k_ka", symbol: "\u30AB", type: "katakana", group: "basic", romaji: "ka", meanings: ["ka"], sampleWord: "\u30AB\u30E1\u30E9 (kamera - camera)" },
+    { id: "k_ki", symbol: "\u30AD", type: "katakana", group: "basic", romaji: "ki", meanings: ["ki"], sampleWord: "\u30AD\u30E3\u30F3\u30D7 (kyampu - camp)" },
+    { id: "k_ku", symbol: "\u30AF", type: "katakana", group: "basic", romaji: "ku", meanings: ["ku"], sampleWord: "\u30AF\u30E9\u30B9 (kurasu - class)" },
+    { id: "k_ke", symbol: "\u30B1", type: "katakana", group: "basic", romaji: "ke", meanings: ["ke"], sampleWord: "\u30B1\u30FC\u30AD (keeki - cake)" },
+    { id: "k_ko", symbol: "\u30B3", type: "katakana", group: "basic", romaji: "ko", meanings: ["ko"], sampleWord: "\u30B3\u30FC\u30D2\u30FC (koohii - coffee)" },
+    { id: "k_sa", symbol: "\u30B5", type: "katakana", group: "basic", romaji: "sa", meanings: ["sa"], sampleWord: "\u30B5\u30E9\u30C0 (sarada - salad)" },
+    { id: "k_shi", symbol: "\u30B7", type: "katakana", group: "basic", romaji: "shi", meanings: ["shi", "si"], sampleWord: "\u30B7\u30E3\u30C4 (shatsu - shirt)" },
+    { id: "k_su", symbol: "\u30B9", type: "katakana", group: "basic", romaji: "su", meanings: ["su"], sampleWord: "\u30B9\u30DD\u30FC\u30C4 (supootsu - sports)" },
+    { id: "k_se", symbol: "\u30BB", type: "katakana", group: "basic", romaji: "se", meanings: ["se"], sampleWord: "\u30BB\u30FC\u30BF\u30FC (seetaa - sweater)" },
+    { id: "k_so", symbol: "\u30BD", type: "katakana", group: "basic", romaji: "so", meanings: ["so"], sampleWord: "\u30BD\u30D5\u30A1 (sofa - sofa)" },
+    { id: "k_ta", symbol: "\u30BF", type: "katakana", group: "basic", romaji: "ta", meanings: ["ta"], sampleWord: "\u30BF\u30AF\u30B7\u30FC (takushii - taxi)" },
+    { id: "k_chi", symbol: "\u30C1", type: "katakana", group: "basic", romaji: "chi", meanings: ["chi", "ti"], sampleWord: "\u30C1\u30B1\u30C3\u30C8 (chiketto - ticket)" },
+    { id: "k_tsu", symbol: "\u30C4", type: "katakana", group: "basic", romaji: "tsu", meanings: ["tsu", "tu"], sampleWord: "\u30C4\u30A2\u30FC (tsuaa - tour)" },
+    { id: "k_te", symbol: "\u30C6", type: "katakana", group: "basic", romaji: "te", meanings: ["te"], sampleWord: "\u30C6\u30B9\u30C8 (tesuto - test)" },
+    { id: "k_to", symbol: "\u30C8", type: "katakana", group: "basic", romaji: "to", meanings: ["to"], sampleWord: "\u30C8\u30DE\u30C8 (tomato - tomato)" },
+    { id: "k_na", symbol: "\u30CA", type: "katakana", group: "basic", romaji: "na", meanings: ["na"], sampleWord: "\u30CA\u30A4\u30D5 (naifu - knife)" },
+    { id: "k_ni", symbol: "\u30CB", type: "katakana", group: "basic", romaji: "ni", meanings: ["ni"], sampleWord: "\u30CB\u30E5\u30FC\u30B9 (nyuusu - news)" },
+    { id: "k_nu", symbol: "\u30CC", type: "katakana", group: "basic", romaji: "nu", meanings: ["nu"], sampleWord: "\u30CC\u30FC\u30C9\u30EB (nuudoru - noodle)" },
+    { id: "k_ne", symbol: "\u30CD", type: "katakana", group: "basic", romaji: "ne", meanings: ["ne"], sampleWord: "\u30CD\u30AF\u30BF\u30A4 (nekutai - tie)" },
+    { id: "k_no", symbol: "\u30CE", type: "katakana", group: "basic", romaji: "no", meanings: ["no"], sampleWord: "\u30CE\u30FC\u30C8 (nooto - notebook)" },
+    { id: "k_ha", symbol: "\u30CF", type: "katakana", group: "basic", romaji: "ha", meanings: ["ha"], sampleWord: "\u30CF\u30F3\u30D0\u30FC\u30AC\u30FC (hanbaagaa)" },
+    { id: "k_hi", symbol: "\u30D2", type: "katakana", group: "basic", romaji: "hi", meanings: ["hi"], sampleWord: "\u30D2\u30FC\u30ED\u30FC (hiiroo - hero)" },
+    { id: "k_fu", symbol: "\u30D5", type: "katakana", group: "basic", romaji: "fu", meanings: ["fu", "hu"], sampleWord: "\u30D5\u30A9\u30FC\u30AF (fooku - fork)" },
+    { id: "k_he", symbol: "\u30D8", type: "katakana", group: "basic", romaji: "he", meanings: ["he"], sampleWord: "\u30D8\u30EA\u30B3\u30D7\u30BF\u30FC (herikoputaa)" },
+    { id: "k_ho", symbol: "\u30DB", type: "katakana", group: "basic", romaji: "ho", meanings: ["ho"], sampleWord: "\u30DB\u30C6\u30EB (hoteru - hotel)" },
+    { id: "k_ma", symbol: "\u30DE", type: "katakana", group: "basic", romaji: "ma", meanings: ["ma"], sampleWord: "\u30DE\u30A4\u30AF (maiku - microphone)" },
+    { id: "k_mi", symbol: "\u30DF", type: "katakana", group: "basic", romaji: "mi", meanings: ["mi"], sampleWord: "\u30DF\u30EB\u30AF (miruku - milk)" },
+    { id: "k_mu", symbol: "\u30E0", type: "katakana", group: "basic", romaji: "mu", meanings: ["mu"], sampleWord: "\u30E0\u30FC\u30D3\u30FC (muubii - movie)" },
+    { id: "k_me", symbol: "\u30E1", type: "katakana", group: "basic", romaji: "me", meanings: ["me"], sampleWord: "\u30E1\u30CB\u30E5\u30FC (menyuu - menu)" },
+    { id: "k_mo", symbol: "\u30E2", type: "katakana", group: "basic", romaji: "mo", meanings: ["mo"], sampleWord: "\u30E2\u30C7\u30EB (moderu - model)" },
+    { id: "k_ya", symbol: "\u30E4", type: "katakana", group: "basic", romaji: "ya", meanings: ["ya"], sampleWord: "\u91CE\u7403 (yakyuu - baseball)" },
+    { id: "k_yu", symbol: "\u30E6", type: "katakana", group: "basic", romaji: "yu", meanings: ["yu"], sampleWord: "\u30E6\u30CB\u30D5\u30A9\u30FC\u30E0 (yunifoomu)" },
+    { id: "k_yo", symbol: "\u30E8", type: "katakana", group: "basic", romaji: "yo", meanings: ["yo"], sampleWord: "\u30E8\u30FC\u30B0\u30EB\u30C8 (yooguruto)" },
+    { id: "k_ra", symbol: "\u30E9", type: "katakana", group: "basic", romaji: "ra", meanings: ["ra"], sampleWord: "\u30E9\u30B8\u30AA (rajio - radio)" },
+    { id: "k_ri", symbol: "\u30EA", type: "katakana", group: "basic", romaji: "ri", meanings: ["ri"], sampleWord: "\u30EA\u30F3\u30B4 (ringo - apple)" },
+    { id: "k_ru", symbol: "\u30EB", type: "katakana", group: "basic", romaji: "ru", meanings: ["ru"], sampleWord: "\u30EB\u30FC\u30EB (ruuru - rule)" },
+    { id: "k_re", symbol: "\u30EC", type: "katakana", group: "basic", romaji: "re", meanings: ["re"], sampleWord: "\u30EC\u30B9\u30C8\u30E9\u30F3 (resutoran)" },
+    { id: "k_ro", symbol: "\u30ED", type: "katakana", group: "basic", romaji: "ro", meanings: ["ro"], sampleWord: "\u30ED\u30DC\u30C3\u30C8 (robotto - robot)" },
+    { id: "k_wa", symbol: "\u30EF", type: "katakana", group: "basic", romaji: "wa", meanings: ["wa"], sampleWord: "\u30EF\u30A4\u30F3 (wain - wine)" },
+    { id: "k_wo", symbol: "\u30F2", type: "katakana", group: "basic", romaji: "wo", meanings: ["wo", "o"], sampleWord: "\u30F2 (rarely used katakana wo)" },
+    { id: "k_n", symbol: "\u30F3", type: "katakana", group: "basic", romaji: "n", meanings: ["n", "nn"], sampleWord: "\u30B3\u30A4\u30F3 (koin - coin)" },
+    // --- Dakuon & Handakuon (25) ---
+    { id: "k_ga", symbol: "\u30AC", type: "katakana", group: "dakuon", romaji: "ga", meanings: ["ga"], sampleWord: "\u30AC\u30E9\u30B9 (garasu - glass)" },
+    { id: "k_gi", symbol: "\u30AE", type: "katakana", group: "dakuon", romaji: "gi", meanings: ["gi"], sampleWord: "\u30AE\u30BF\u30FC (gitaa - guitar)" },
+    { id: "k_gu", symbol: "\u30B0", type: "katakana", group: "dakuon", romaji: "gu", meanings: ["gu"], sampleWord: "\u30B0\u30EB\u30FC\u30D7 (guruupu - group)" },
+    { id: "k_ge", symbol: "\u30B2", type: "katakana", group: "dakuon", romaji: "ge", meanings: ["ge"], sampleWord: "\u30B2\u30FC\u30E0 (geemu - game)" },
+    { id: "k_go", symbol: "\u30B4", type: "katakana", group: "dakuon", romaji: "go", meanings: ["go"], sampleWord: "\u30B4\u30EB\u30D5 (gorufu - golf)" },
+    { id: "k_za", symbol: "\u30B6", type: "katakana", group: "dakuon", romaji: "za", meanings: ["za"], sampleWord: "\u30C7\u30B6\u30A4\u30F3 (dezain - design)" },
+    { id: "k_ji", symbol: "\u30B8", type: "katakana", group: "dakuon", romaji: "ji", meanings: ["ji", "zi"], sampleWord: "\u30B8\u30E5\u30FC\u30B9 (juusu - juice)" },
+    { id: "k_zu", symbol: "\u30BA", type: "katakana", group: "dakuon", romaji: "zu", meanings: ["zu"], sampleWord: "\u30B5\u30A4\u30BA (saizu - size)" },
+    { id: "k_ze", symbol: "\u30BC", type: "katakana", group: "dakuon", romaji: "ze", meanings: ["ze"], sampleWord: "\u30BC\u30ED (zero - zero)" },
+    { id: "k_zo", symbol: "\u30BE", type: "katakana", group: "dakuon", romaji: "zo", meanings: ["zo"], sampleWord: "\u30BE\u30FC\u30F3 (zoon - zone)" },
+    { id: "k_da", symbol: "\u30C0", type: "katakana", group: "dakuon", romaji: "da", meanings: ["da"], sampleWord: "\u30C0\u30F3\u30B9 (dansu - dance)" },
+    { id: "k_dji", symbol: "\u30C2", type: "katakana", group: "dakuon", romaji: "ji", meanings: ["ji", "dji"], sampleWord: "\u30C2 (rarely used katakana)" },
+    { id: "k_dzu", symbol: "\u30C5", type: "katakana", group: "dakuon", romaji: "zu", meanings: ["zu", "dzu"], sampleWord: "\u30C5 (rarely used katakana)" },
+    { id: "k_de", symbol: "\u30C7", type: "katakana", group: "dakuon", romaji: "de", meanings: ["de"], sampleWord: "\u30C7\u30D1\u30FC\u30C8 (depaato - department store)" },
+    { id: "k_do", symbol: "\u30C9", type: "katakana", group: "dakuon", romaji: "do", meanings: ["do"], sampleWord: "\u30C9\u30A2 (doa - door)" },
+    { id: "k_ba", symbol: "\u30D0", type: "katakana", group: "dakuon", romaji: "ba", meanings: ["ba"], sampleWord: "\u30D0\u30B9 (basu - bus)" },
+    { id: "k_bi", symbol: "\u30D3", type: "katakana", group: "dakuon", romaji: "bi", meanings: ["bi"], sampleWord: "\u30D3\u30EB (biru - building)" },
+    { id: "k_bu", symbol: "\u30D6", type: "katakana", group: "dakuon", romaji: "bu", meanings: ["bu"], sampleWord: "\u30D6\u30FC\u30C4 (buutsu - boots)" },
+    { id: "k_be", symbol: "\u30D9", type: "katakana", group: "dakuon", romaji: "be", meanings: ["be"], sampleWord: "\u30D9\u30C3\u30C9 (beddo - bed)" },
+    { id: "k_bo", symbol: "\u30DC", type: "katakana", group: "dakuon", romaji: "bo", meanings: ["bo"], sampleWord: "\u30DC\u30FC\u30EB (booru - ball)" },
+    { id: "k_pa", symbol: "\u30D1", type: "katakana", group: "dakuon", romaji: "pa", meanings: ["pa"], sampleWord: "\u30D1\u30B9\u30DD\u30FC\u30C8 (pasupooto - passport)" },
+    { id: "k_pi", symbol: "\u30D4", type: "katakana", group: "dakuon", romaji: "pi", meanings: ["pi"], sampleWord: "\u30D4\u30A2\u30CE (piano - piano)" },
+    { id: "k_pu", symbol: "\u30D7", type: "katakana", group: "dakuon", romaji: "pu", meanings: ["pu"], sampleWord: "\u30D7\u30EC\u30BC\u30F3\u30C8 (purezento)" },
+    { id: "k_pe", symbol: "\u30DA", type: "katakana", group: "dakuon", romaji: "pe", meanings: ["pe"], sampleWord: "\u30DA\u30FC\u30B8 (peeji - page)" },
+    { id: "k_po", symbol: "\u30DD", type: "katakana", group: "dakuon", romaji: "po", meanings: ["po"], sampleWord: "\u30DD\u30B9\u30C8 (posuto - post box)" },
+    // --- Yōon Digraphs (36) ---
+    { id: "k_kya", symbol: "\u30AD\u30E3", type: "katakana", group: "yoon", romaji: "kya", meanings: ["kya"], sampleWord: "\u30AD\u30E3\u30F3\u30D7 (kyampu - camp)" },
+    { id: "k_kyu", symbol: "\u30AD\u30E5", type: "katakana", group: "yoon", romaji: "kyu", meanings: ["kyu"], sampleWord: "\u30AD\u30E5\u30FC\u30D6 (kyuubu - cube)" },
+    { id: "k_kyo", symbol: "\u30AD\u30E7", type: "katakana", group: "yoon", romaji: "kyo", meanings: ["kyo"], sampleWord: "\u30AD\u30ED (kiro - kilo)" },
+    { id: "k_sha", symbol: "\u30B7\u30E3", type: "katakana", group: "yoon", romaji: "sha", meanings: ["sha"], sampleWord: "\u30B7\u30E3\u30EF\u30FC (shawaa - shower)" },
+    { id: "k_shu", symbol: "\u30B7\u30E5", type: "katakana", group: "yoon", romaji: "shu", meanings: ["shu"], sampleWord: "\u30B7\u30E5\u30AC\u30FC (shugaa - sugar)" },
+    { id: "k_sho", symbol: "\u30B7\u30E7", type: "katakana", group: "yoon", romaji: "sho", meanings: ["sho"], sampleWord: "\u30B7\u30E7\u30C3\u30D7 (shoppu - shop)" },
+    { id: "k_cha", symbol: "\u30C1\u30E3", type: "katakana", group: "yoon", romaji: "cha", meanings: ["cha"], sampleWord: "\u30C1\u30E3\u30C3\u30C8 (chatto - chat)" },
+    { id: "k_chu", symbol: "\u30C1\u30E5", type: "katakana", group: "yoon", romaji: "chu", meanings: ["chu"], sampleWord: "\u30C1\u30E5\u30FC\u30EA\u30C3\u30D7 (tulp)" },
+    { id: "k_cho", symbol: "\u30C1\u30E7", type: "katakana", group: "yoon", romaji: "cho", meanings: ["cho"], sampleWord: "\u30C1\u30E7\u30B3 (choko - chocolate)" },
+    { id: "k_nya", symbol: "\u30CB\u30E3", type: "katakana", group: "yoon", romaji: "nya", meanings: ["nya"], sampleWord: "\u30CB\u30E3\u30FC (nyaa - meow)" },
+    { id: "k_nyu", symbol: "\u30CB\u30E5", type: "katakana", group: "yoon", romaji: "nyu", meanings: ["nyu"], sampleWord: "\u30CB\u30E5\u30FC\u30B9 (nyuusu - news)" },
+    { id: "k_nyo", symbol: "\u30CB\u30E7", type: "katakana", group: "yoon", romaji: "nyo", meanings: ["nyo"], sampleWord: "\u30CB\u30E7\u30C3\u30AD (gnocchi)" },
+    { id: "k_hya", symbol: "\u30D2\u30E3", type: "katakana", group: "yoon", romaji: "hya", meanings: ["hya"], sampleWord: "\u30D2\u30E3\u30C3\u30CF\u30FC (hyahhaa)" },
+    { id: "k_hyu", symbol: "\u30D2\u30E5", type: "katakana", group: "yoon", romaji: "hyu", meanings: ["hyu"], sampleWord: "\u30D2\u30E5\u30FC\u30BA (hyuuzu - fuse)" },
+    { id: "k_hyo", symbol: "\u30D2\u30E7", type: "katakana", group: "yoon", romaji: "hyo", meanings: ["hyo"], sampleWord: "\u30D2\u30E7\u30A6 (hyou - leopard)" },
+    { id: "k_mya", symbol: "\u30DF\u30E3", type: "katakana", group: "yoon", romaji: "mya", meanings: ["mya"], sampleWord: "\u30DF\u30E3\u30F3\u30DE\u30FC (Myanmar)" },
+    { id: "k_myu", symbol: "\u30DF\u30E5", type: "katakana", group: "yoon", romaji: "myu", meanings: ["myu"], sampleWord: "\u30DF\u30E5\u30FC\u30B8\u30C3\u30AF (myuujikku)" },
+    { id: "k_myo", symbol: "\u30DF\u30E7", type: "katakana", group: "yoon", romaji: "myo", meanings: ["myo"], sampleWord: "\u30DF\u30E7\u30A6\u30AC (myouga)" },
+    { id: "k_rya", symbol: "\u30EA\u30E3", type: "katakana", group: "yoon", romaji: "rya", meanings: ["rya"], sampleWord: "\u30EA\u30E3\u30DE (llama)" },
+    { id: "k_ryu", symbol: "\u30EA\u30E5", type: "katakana", group: "yoon", romaji: "ryu", meanings: ["ryu"], sampleWord: "\u30EA\u30E5\u30C3\u30AF (ryukku - backpack)" },
+    { id: "k_ryo", symbol: "\u30EA\u30E7", type: "katakana", group: "yoon", romaji: "ryo", meanings: ["ryo"], sampleWord: "\u30EA\u30E7\u30FC\u30B7\u30AB (matryoshka)" },
+    { id: "k_gya", symbol: "\u30AE\u30E3", type: "katakana", group: "yoon", romaji: "gya", meanings: ["gya"], sampleWord: "\u30AE\u30E3\u30E9\u30EA\u30FC (gyararii - gallery)" },
+    { id: "k_gyu", symbol: "\u30AE\u30E5", type: "katakana", group: "yoon", romaji: "gyu", meanings: ["gyu"], sampleWord: "\u30AE\u30E5\u30C3\u3068 (gyutto - tightly)" },
+    { id: "k_gyo", symbol: "\u30AE\u30E7", type: "katakana", group: "yoon", romaji: "gyo", meanings: ["gyo"], sampleWord: "\u30AE\u30E7\u30FC\u30B6 (gyoza - dumpling)" },
+    { id: "k_ja", symbol: "\u30B8\u30E3", type: "katakana", group: "yoon", romaji: "ja", meanings: ["ja", "zya"], sampleWord: "\u30B8\u30E3\u30B1\u30C3\u30C8 (jaketto - jacket)" },
+    { id: "k_ju", symbol: "\u30B8\u30E5", type: "katakana", group: "yoon", romaji: "ju", meanings: ["ju", "zyu"], sampleWord: "\u30B8\u30E5\u30FC\u30B9 (juusu - juice)" },
+    { id: "k_jo", symbol: "\u30B8\u30E7", type: "katakana", group: "yoon", romaji: "jo", meanings: ["jo", "zyo"], sampleWord: "\u30B8\u30E7\u30AE\u30F3\u30B0 (jogging)" },
+    { id: "k_bya", symbol: "\u30D3\u30E3", type: "katakana", group: "yoon", romaji: "bya", meanings: ["bya"], sampleWord: "\u30D3\u30E3\u30AF\u30C0\u30F3 (sandalwood)" },
+    { id: "k_byu", symbol: "\u30D3\u30E5", type: "katakana", group: "yoon", romaji: "byu", meanings: ["byu"], sampleWord: "\u30D3\u30E5\u30C3\u30D5\u30A7 (byuffe - buffet)" },
+    { id: "k_byo", symbol: "\u30D3\u30E7", type: "katakana", group: "yoon", romaji: "byo", meanings: ["byo"], sampleWord: "\u30D3\u30E7\u30A6 (tack/pin)" },
+    { id: "k_pya", symbol: "\u30D4\u30E3", type: "katakana", group: "yoon", romaji: "pya", meanings: ["pya"], sampleWord: "\u30D4\u30E3\u30FC (pyaa)" },
+    { id: "k_pyu", symbol: "\u30D4\u30E5", type: "katakana", group: "yoon", romaji: "pyu", meanings: ["pyu"], sampleWord: "\u30D4\u30E5\u30FC\u30DE (pyuuma - puma)" },
+    { id: "k_pyo", symbol: "\u30D4\u30E7", type: "katakana", group: "yoon", romaji: "pyo", meanings: ["pyo"], sampleWord: "\u30D4\u30E7\u30F3\u30E4\u30F3 (Pyongyang)" },
+    // --- Extended Katakana Loanwords (12) ---
+    { id: "k_ti", symbol: "\u30C6\u30A3", type: "katakana", group: "extended", romaji: "ti", meanings: ["ti"], sampleWord: "\u30D1\u30FC\u30C6\u30A3\u30FC (paatii - party)" },
+    { id: "k_di", symbol: "\u30C7\u30A3", type: "katakana", group: "extended", romaji: "di", meanings: ["di"], sampleWord: "\u30C7\u30A3\u30CA\u30FC (dinaa - dinner)" },
+    { id: "k_fa", symbol: "\u30D5\u30A1", type: "katakana", group: "extended", romaji: "fa", meanings: ["fa"], sampleWord: "\u30D5\u30A1\u30C3\u30AF\u30B9 (fakkusu - fax)" },
+    { id: "k_fi", symbol: "\u30D5\u30A3", type: "katakana", group: "extended", romaji: "fi", meanings: ["fi"], sampleWord: "\u30D5\u30A3\u30EB\u30E0 (firumu - film)" },
+    { id: "k_fe", symbol: "\u30D5\u30A7", type: "katakana", group: "extended", romaji: "fe", meanings: ["fe"], sampleWord: "\u30AB\u30D5\u30A7 (kafe - cafe)" },
+    { id: "k_fo", symbol: "\u30D5\u30A9", type: "katakana", group: "extended", romaji: "fo", meanings: ["fo"], sampleWord: "\u30D5\u30A9\u30FC\u30AF (fooku - fork)" },
+    { id: "k_wi", symbol: "\u30A6\u30A3", type: "katakana", group: "extended", romaji: "wi", meanings: ["wi"], sampleWord: "\u30A6\u30A3\u30F3\u30C9\u30A6 (window)" },
+    { id: "k_we", symbol: "\u30A6\u30A7", type: "katakana", group: "extended", romaji: "we", meanings: ["we"], sampleWord: "\u30A6\u30A7\u30A4\u30C8\u30EC\u30B9 (waitress)" },
+    { id: "k_wo_e", symbol: "\u30A6\u30A9", type: "katakana", group: "extended", romaji: "wo", meanings: ["wo"], sampleWord: "\u30A6\u30A9\u30FC\u30BF\u30FC (water)" },
+    { id: "k_va", symbol: "\u30F4\u30A1", type: "katakana", group: "extended", romaji: "va", meanings: ["va"], sampleWord: "\u30F4\u30A1\u30A4\u30AA\u30EA\u30F3 (violin)" },
+    { id: "k_vi", symbol: "\u30F4\u30A3", type: "katakana", group: "extended", romaji: "vi", meanings: ["vi"], sampleWord: "\u30F4\u30A3\u30EC\u30C3\u30B8 (village)" },
+    { id: "k_ve", symbol: "\u30F4\u30A7", type: "katakana", group: "extended", romaji: "ve", meanings: ["ve"], sampleWord: "\u30F4\u30A7\u30CD\u30C4\u30A3\u30A2 (Venezia)" }
+  ];
 
-    if (isCorrect) {
-      stats.correctCount += 1;
-      // Advance to next Leitner box up to box 5
-      if (stats.box < 5) {
-        stats.box += 1;
+  // js/data/kanji.js
+  var KANJI_DATA = [
+    // --- JLPT N5 Fundamental Kanji ---
+    {
+      id: "kj_n5_01",
+      symbol: "\u65E5",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["sun", "day", "japan"],
+      onyomi: ["\u30CB\u30C1", "\u30B8\u30C4"],
+      kunyomi: ["\u3072", "\u304B"],
+      strokes: 4,
+      radical: "\u65E5 (sun)",
+      components: ["\u65E5 (sun)"],
+      mnemonic: "A pictogram of the sun with a central beam shining through the middle.",
+      sentence: {
+        japanese: "\u304D\u3087\u3046\u306F\u65E5\u66DC\u65E5\u3067\u3059\u3002",
+        reading: "Kyou wa nichiyoubi desu.",
+        english: "Today is Sunday."
       }
-    } else {
-      stats.wrongCount += 1;
-      // Demote back to box 1 or 2 on error
-      stats.box = Math.max(1, stats.box - 2);
-    }
-
-    return stats;
-  }
-
-  // Self-grading confidence handler (Again: 1, Hard: 2, Good: 3, Easy: 4)
-  gradeConfidence(itemId, grade) {
-    const stats = this.getItemStats(itemId);
-    stats.totalSeen += 1;
-    stats.lastReviewed = Date.now();
-
-    if (grade === 1) { // Again
-      stats.wrongCount += 1;
-      stats.box = 1;
-    } else if (grade === 2) { // Hard
-      stats.correctCount += 1;
-      stats.box = Math.max(1, stats.box);
-    } else if (grade === 3) { // Good
-      stats.correctCount += 1;
-      stats.box = Math.min(5, stats.box + 1);
-    } else if (grade === 4) { // Easy
-      stats.correctCount += 1;
-      stats.box = Math.min(5, stats.box + 2);
-    }
-
-    return stats;
-  }
-
-  // Returns SRS stage label
-  getBoxLabel(boxNumber) {
-    switch (boxNumber) {
-      case 1: return 'New';
-      case 2: return 'Learning';
-      case 3: return 'Review';
-      case 4: return 'Advanced';
-      case 5: return 'Mastered';
-      default: return 'New';
-    }
-  }
-
-  // Gets SRS box counts breakdown
-  getSRSBreakdown(allItems) {
-    const counts = { New: 0, Learning: 0, Review: 0, Advanced: 0, Mastered: 0 };
-    allItems.forEach(item => {
-      const stats = this.getItemStats(item.id);
-      const label = this.getBoxLabel(stats.box);
-      counts[label] = (counts[label] || 0) + 1;
-    });
-    return counts;
-  }
-
-  // Gets top N most missed items
-  getProblemSymbols(allItems, limit = 5) {
-    const scored = allItems.map(item => {
-      const stats = this.getItemStats(item.id);
-      const acc = stats.totalSeen > 0 ? (stats.correctCount / stats.totalSeen) : 1;
-      return { item, stats, accuracy: acc };
-    });
-
-    return scored
-      .filter(x => x.stats.totalSeen > 0 && x.accuracy < 1.0)
-      .sort((a, b) => a.accuracy - b.accuracy || b.stats.wrongCount - a.stats.wrongCount)
-      .slice(0, limit);
-  }
-
-  exportData() {
-    return this.progress;
-  }
-}
-
-
-  /**
- * FlashMe Japan - Gamification Engine
- * Handles XP calculations, Level progression, Streak tracking, Combo multipliers & 50 Badge unlocks.
- */
-
-
-
-const LEVEL_TITLES = [
-  { level: 1, title: '見習い (Apprentice)', xpRequired: 0 },
-  { level: 2, title: '初級者 (Novice)', xpRequired: 100 },
-  { level: 3, title: '修行者 (Student)', xpRequired: 250 },
-  { level: 4, title: '武士 (Bushi / Warrior)', xpRequired: 500 },
-  { level: 5, title: '剣豪 (Kengou / Swordsman)', xpRequired: 850 },
-  { level: 6, title: '達人 (Tatsujin / Master)', xpRequired: 1300 },
-  { level: 7, title: '師範 (Shihan / Teacher)', xpRequired: 1900 },
-  { level: 8, title: '仙人 (Sennin / Sage)', xpRequired: 2600 },
-  { level: 9, title: '名人 (Meijin / Luminary)', xpRequired: 3500 },
-  { level: 10, title: '漢字王 (Kanji King)', xpRequired: 5000 }
-];
-
-class GamificationEngine {
-  constructor(savedData = {}) {
-    this.xp = savedData.xp || 0;
-    this.level = savedData.level || 1;
-    this.combo = savedData.combo || 0;
-    this.maxCombo = savedData.maxCombo || 0;
-    this.dailyStreak = savedData.dailyStreak || 1;
-    this.lastStudyDate = savedData.lastStudyDate || null;
-    this.dailyCardTarget = savedData.dailyCardTarget || 30;
-    this.dailyCardsDone = savedData.dailyCardsDone || 0;
-    this.dailyGoalsCompletedCount = savedData.dailyGoalsCompletedCount || 0;
-    this.unlockedAchievements = savedData.unlockedAchievements || [];
-    this.totalCorrect = savedData.totalCorrect || 0;
-    this.totalCardsReviewed = savedData.totalCardsReviewed || 0;
-    this.fastStreak = savedData.fastStreak || 0;
-
-    // Track reviewed items by category for achievement unlocks
-    this.reviewedHiraganaIds = new Set(savedData.reviewedHiraganaIds || []);
-    this.reviewedKatakanaIds = new Set(savedData.reviewedKatakanaIds || []);
-    this.reviewedKanjiIds = new Set(savedData.reviewedKanjiIds || []);
-    this.sentencesHeardCount = savedData.sentencesHeardCount || 0;
-
-    this.checkDailyStreak();
-  }
-
-  checkDailyStreak() {
-    const today = new Date().toISOString().slice(0, 10);
-    if (!this.lastStudyDate) {
-      this.lastStudyDate = today;
-      return;
-    }
-
-    const last = new Date(this.lastStudyDate);
-    const curr = new Date(today);
-    const diffDays = Math.floor((curr - last) / (1000 * 60 * 60 * 24));
-
-    if (diffDays === 1) {
-      // Studied yesterday, continue streak
-    } else if (diffDays > 1) {
-      // Missed days, reset streak
-      this.dailyStreak = 1;
-    }
-
-    if (diffDays > 0) {
-      this.dailyCardsDone = 0;
-    }
-  }
-
-  recordAnswerResult(isCorrect, responseTimeMs = 2000, item = null, srsEngine = null) {
-    const today = new Date().toISOString().slice(0, 10);
-    if (this.lastStudyDate !== today) {
-      const last = new Date(this.lastStudyDate || today);
-      const curr = new Date(today);
-      const diffDays = Math.floor((curr - last) / (1000 * 60 * 60 * 24));
-      if (diffDays === 1) {
-        this.dailyStreak += 1;
+    },
+    {
+      id: "kj_n5_02",
+      symbol: "\u6708",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["moon", "month"],
+      onyomi: ["\u30B2\u30C4", "\u30AC\u30C4"],
+      kunyomi: ["\u3064\u304D"],
+      strokes: 4,
+      radical: "\u6708 (moon)",
+      components: ["\u6708 (moon)"],
+      mnemonic: "A crescent moon glowing with two wispy clouds drifting across it.",
+      sentence: {
+        japanese: "\u4ECA\u6708\u306F\u3068\u3066\u3082\u5FD9\u3057\u3044\u3067\u3059\u3002",
+        reading: "Kongetsu wa totemo isogashii desu.",
+        english: "This month is very busy."
       }
-      this.lastStudyDate = today;
-      this.dailyCardsDone = 0;
+    },
+    {
+      id: "kj_n5_03",
+      symbol: "\u6C34",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["water"],
+      onyomi: ["\u30B9\u30A4"],
+      kunyomi: ["\u307F\u305A"],
+      strokes: 4,
+      radical: "\u6C34 (water)",
+      components: ["\u6C34 (river stream)"],
+      mnemonic: "A splashing river current with water droplets popping off both sides.",
+      sentence: {
+        japanese: "\u6BCE\u65E5\u3001\u51B7\u305F\u3044\u6C34\u3092\u98F2\u307F\u307E\u3059\u3002",
+        reading: "Mainichi, tsumetai mizu o nomimasu.",
+        english: "I drink cold water every day."
+      }
+    },
+    {
+      id: "kj_n5_04",
+      symbol: "\u706B",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["fire"],
+      onyomi: ["\u30AB"],
+      kunyomi: ["\u3072"],
+      strokes: 4,
+      radical: "\u706B (fire)",
+      components: ["\u706B (flame)"],
+      mnemonic: "A roaring campfire popping hot sparks into the night sky.",
+      sentence: {
+        japanese: "\u706B\u66DC\u65E5\u306B\u30C6\u30B9\u30C8\u304C\u3042\u308A\u307E\u3059\u3002",
+        reading: "Kayoubi ni tesuto ga arimasu.",
+        english: "There is a test on Tuesday."
+      }
+    },
+    {
+      id: "kj_n5_05",
+      symbol: "\u6728",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["tree", "wood"],
+      onyomi: ["\u30E2\u30AF", "\u30DC\u30AF"],
+      kunyomi: ["\u304D"],
+      strokes: 4,
+      radical: "\u6728 (tree)",
+      components: ["\u6728 (wood)"],
+      mnemonic: "A sturdy trunk with deep roots below and wide branches reaching upward.",
+      sentence: {
+        japanese: "\u516C\u5712\u306B\u306F\u5927\u304D\u306A\u6728\u304C\u3042\u308A\u307E\u3059\u3002",
+        reading: "Kouen ni wa ookina ki ga arimasu.",
+        english: "There is a big tree in the park."
+      }
+    },
+    {
+      id: "kj_n5_06",
+      symbol: "\u91D1",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["gold", "money", "metal"],
+      onyomi: ["\u30AD\u30F3", "\u30B3\u30F3"],
+      kunyomi: ["\u304B\u306D"],
+      strokes: 8,
+      radical: "\u91D1 (gold)",
+      components: ["\u4EBA (roof)", "\u738B (king)"],
+      mnemonic: "A wealthy king storing shiny gold metal nuggets beneath his vault roof.",
+      sentence: {
+        japanese: "\u304A\u91D1\u3092\u8CA1\u5E03\u306B\u5165\u308C\u307E\u3059\u3002",
+        reading: "O-kane o saifu ni iremasu.",
+        english: "I put money in my wallet."
+      }
+    },
+    {
+      id: "kj_n5_07",
+      symbol: "\u571F",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["soil", "earth", "ground"],
+      onyomi: ["\u30C9", "\u30C8"],
+      kunyomi: ["\u3064\u3061"],
+      strokes: 3,
+      radical: "\u571F (earth)",
+      components: ["\u5341 (cross)", "\u4E00 (ground)"],
+      mnemonic: "A green plant shoot sprouting out of fertile soil ground.",
+      sentence: {
+        japanese: "\u571F\u66DC\u65E5\u306B\u53CB\u9054\u3068\u6620\u753B\u3092\u898B\u307E\u3059\u3002",
+        reading: "Doyoubi ni tomodachi to eiga o mimasu.",
+        english: "I watch a movie with friends on Saturday."
+      }
+    },
+    {
+      id: "kj_n5_08",
+      symbol: "\u4EBA",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["person", "people"],
+      onyomi: ["\u30B8\u30F3", "\u30CB\u30F3"],
+      kunyomi: ["\u3072\u3068"],
+      strokes: 2,
+      radical: "\u4EBA (person)",
+      components: ["\u4EBA (person)"],
+      mnemonic: "A side profile of a human person taking a step forward.",
+      sentence: {
+        japanese: "\u3042\u306E\u4EBA\u306F\u65E5\u672C\u8A9E\u306E\u5148\u751F\u3067\u3059\u3002",
+        reading: "Ano hito wa Nihongo no sensei desu.",
+        english: "That person is a Japanese teacher."
+      }
+    },
+    {
+      id: "kj_n5_09",
+      symbol: "\u4E00",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["one"],
+      onyomi: ["\u30A4\u30C1", "\u30A4\u30C4"],
+      kunyomi: ["\u3072\u3068\u3064", "\u3072\u3068"],
+      strokes: 1,
+      radical: "\u4E00 (one)",
+      components: ["\u4E00 (one)"],
+      mnemonic: "A single horizontal stroke representing the number one.",
+      sentence: {
+        japanese: "\u30EA\u30F3\u30B4\u3092\u3072\u3068\u3064\u304F\u3060\u3055\u3044\u3002",
+        reading: "Ringo o hitotsu kudasai.",
+        english: "Please give me one apple."
+      }
+    },
+    {
+      id: "kj_n5_10",
+      symbol: "\u4E8C",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["two"],
+      onyomi: ["\u30CB"],
+      kunyomi: ["\u3075\u305F\u3064", "\u3075\u305F"],
+      strokes: 2,
+      radical: "\u4E8C (two)",
+      components: ["\u4E8C (two)"],
+      mnemonic: "Two parallel lines representing the number two.",
+      sentence: {
+        japanese: "\u732B\u304C\u4E8C\u5339\u3044\u307E\u3059\u3002",
+        reading: "Neko ga nihiki imasu.",
+        english: "There are two cats."
+      }
+    },
+    {
+      id: "kj_n5_11",
+      symbol: "\u4E09",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["three"],
+      onyomi: ["\u30B5\u30F3"],
+      kunyomi: ["\u307F\u3063\u3064", "\u307F"],
+      strokes: 3,
+      radical: "\u4E00 (one)",
+      components: ["\u4E09 (three)"],
+      mnemonic: "Three horizontal lines representing the number three.",
+      sentence: {
+        japanese: "\u4E09\u5206\u5F85\u3061\u307E\u3057\u305F\u3002",
+        reading: "Sanfun machimashita.",
+        english: "I waited for three minutes."
+      }
+    },
+    {
+      id: "kj_n5_12",
+      symbol: "\u56DB",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["four"],
+      onyomi: ["\u30B7"],
+      kunyomi: ["\u3088\u3063\u3064", "\u3088\u3093", "\u3088"],
+      strokes: 5,
+      radical: "\u56D7 (enclosure)",
+      components: ["\u56D7 (box)", "\u516B (divide)"],
+      mnemonic: "A square window frame divided into four panes.",
+      sentence: {
+        japanese: "\u56DB\u6708\u306B\u65B0\u3057\u3044\u5B66\u6821\u304C\u59CB\u307E\u308A\u307E\u3059\u3002",
+        reading: "Shigatsu ni atarashii gakkou ga hajimarimasu.",
+        english: "New school starts in April."
+      }
+    },
+    {
+      id: "kj_n5_13",
+      symbol: "\u4E94",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["five"],
+      onyomi: ["\u30B4"],
+      kunyomi: ["\u3044\u3064\u3064", "\u3044\u3064"],
+      strokes: 4,
+      radical: "\u4E8C (two)",
+      components: ["\u4E8C (two boundary)"],
+      mnemonic: "Five fingers forming an interconnected tally mark.",
+      sentence: {
+        japanese: "\u4E94\u6642\u306B\u4ED5\u4E8B\u3092\u7D42\u308F\u308A\u307E\u3059\u3002",
+        reading: "Goji ni shigoto o owarimasu.",
+        english: "I finish work at five o'clock."
+      }
+    },
+    {
+      id: "kj_n5_14",
+      symbol: "\u516D",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["six"],
+      onyomi: ["\u30ED\u30AF"],
+      kunyomi: ["\u3080\u3063\u3064", "\u3080\u3044"],
+      strokes: 4,
+      radical: "\u516B (eight)",
+      components: ["\u4EA0 (top)", "\u516B (legs)"],
+      mnemonic: "A hat sitting above two legs counting to six.",
+      sentence: {
+        japanese: "\u516D\u3064\u306E\u90E8\u5C4B\u304C\u3042\u308A\u307E\u3059\u3002",
+        reading: "Muttsu no heya ga arimasu.",
+        english: "There are six rooms."
+      }
+    },
+    {
+      id: "kj_n5_15",
+      symbol: "\u4E03",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["seven"],
+      onyomi: ["\u30B7\u30C1"],
+      kunyomi: ["\u306A\u306A\u3064", "\u306A\u306A"],
+      strokes: 2,
+      radical: "\u4E00 (one)",
+      components: ["\u4E03 (seven)"],
+      mnemonic: "An upside-down number 7 sliced through by a sword.",
+      sentence: {
+        japanese: "\u671D\u4E03\u6642\u306B\u8D77\u304D\u307E\u3059\u3002",
+        reading: "Asa shichiji ni okimasu.",
+        english: "I wake up at seven in the morning."
+      }
+    },
+    {
+      id: "kj_n5_16",
+      symbol: "\u516B",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["eight"],
+      onyomi: ["\u30CF\u30C1"],
+      kunyomi: ["\u3084\u3063\u3064", "\u3088\u3046"],
+      strokes: 2,
+      radical: "\u516B (eight)",
+      components: ["\u516B (open legs)"],
+      mnemonic: "An opening gate splitting outwards into eight directions.",
+      sentence: {
+        japanese: "\u516B\u767E\u5C4B\u3067\u91CE\u83DC\u3092\u8CB7\u3044\u307E\u3057\u305F\u3002",
+        reading: "Yaoya de yasai o kaimashita.",
+        english: "I bought vegetables at the greengrocer."
+      }
+    },
+    {
+      id: "kj_n5_17",
+      symbol: "\u4E5D",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["nine"],
+      onyomi: ["\u30AD\u30E5\u30A6", "\u30AF"],
+      kunyomi: ["\u3053\u3053\u306E\u3064"],
+      strokes: 2,
+      radical: "\u4E59 (second)",
+      components: ["\u4E5D (hook)"],
+      mnemonic: "A gymnast twisting their body past 90 degrees to reach 9.",
+      sentence: {
+        japanese: "\u4E5D\u6708\u306F\u6DBC\u3057\u3044\u3067\u3059\u3002",
+        reading: "Kugatsu wa suzushii desu.",
+        english: "September is cool."
+      }
+    },
+    {
+      id: "kj_n5_18",
+      symbol: "\u5341",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["ten"],
+      onyomi: ["\u30B8\u30E5\u30A6", "\u30B8\u30C3"],
+      kunyomi: ["\u3068\u304A", "\u3068"],
+      strokes: 2,
+      radical: "\u5341 (ten)",
+      components: ["\u5341 (cross)"],
+      mnemonic: "A complete cross matching 10 fingers held together.",
+      sentence: {
+        japanese: "\u5341\u6B73\u306E\u7537\u306E\u5B50\u3067\u3059\u3002",
+        reading: "Jussai no otoko no ko desu.",
+        english: "He is a ten-year-old boy."
+      }
+    },
+    {
+      id: "kj_n5_19",
+      symbol: "\u767E",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["hundred"],
+      onyomi: ["\u30D2\u30E3\u30AF"],
+      kunyomi: ["\u3082\u3082"],
+      strokes: 6,
+      radical: "\u767D (white)",
+      components: ["\u4E00 (one)", "\u767D (white)"],
+      mnemonic: "One white light splitting into 100 colorful rays.",
+      sentence: {
+        japanese: "\u3053\u306E\u672C\u306F\u767E\u5186\u3067\u3059\u3002",
+        reading: "Kono hon wa hyakuen desu.",
+        english: "This book is 100 yen."
+      }
+    },
+    {
+      id: "kj_n5_20",
+      symbol: "\u5343",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["thousand"],
+      onyomi: ["\u30BB\u30F3"],
+      kunyomi: ["\u3061"],
+      strokes: 3,
+      radical: "\u5341 (ten)",
+      components: ["\u30CE (slash)", "\u5341 (ten)"],
+      mnemonic: "A cross representing 10 multiplied by a slant of 100 = 1,000.",
+      sentence: {
+        japanese: "\u5343\u5186\u672D\u3092\u6301\u3063\u3066\u3044\u307E\u3059\u3002",
+        reading: "Sen-en satsu o motte imasu.",
+        english: "I have a 1,000 yen bill."
+      }
+    },
+    {
+      id: "kj_n5_21",
+      symbol: "\u4E07",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["ten thousand"],
+      onyomi: ["\u30DE\u30F3", "\u30D0\u30F3"],
+      kunyomi: ["\u3088\u308D\u305A"],
+      strokes: 3,
+      radical: "\u4E00 (one)",
+      components: ["\u4E00 (top)", "\u52F9 (wrap)"],
+      mnemonic: "A huge banner wrapping around ten thousand coins.",
+      sentence: {
+        japanese: "\u4E00\u4E07\u5186\u306E\u9774\u3092\u8CB7\u3044\u307E\u3057\u305F\u3002",
+        reading: "Ichiman-en no kutsu o kaimashita.",
+        english: "I bought 10,000 yen shoes."
+      }
+    },
+    {
+      id: "kj_n5_22",
+      symbol: "\u672C",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["book", "origin", "main"],
+      onyomi: ["\u30DB\u30F3"],
+      kunyomi: ["\u3082\u3068"],
+      strokes: 5,
+      radical: "\u6728 (tree)",
+      components: ["\u6728 (tree)", "\u4E00 (base mark)"],
+      mnemonic: "A mark placed at the root base of a tree to show its origin/paper source.",
+      sentence: {
+        japanese: "\u56F3\u66F8\u9928\u3067\u9762\u767D\u3044\u672C\u3092\u8AAD\u307F\u307E\u3057\u305F\u3002",
+        reading: "Toshokan de omoshiroi hon o yomimashita.",
+        english: "I read an interesting book at the library."
+      }
+    },
+    {
+      id: "kj_n5_23",
+      symbol: "\u5927",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["big", "large"],
+      onyomi: ["\u30C0\u30A4", "\u30BF\u30A4"],
+      kunyomi: ["\u304A\u304A\u304D\u3044", "\u304A\u304A"],
+      strokes: 3,
+      radical: "\u5927 (big)",
+      components: ["\u4EBA (person)", "\u4E00 (arms out)"],
+      mnemonic: "A person standing with arms outstretched wide to show something BIG.",
+      sentence: {
+        japanese: "\u5927\u5B66\u3067\u7D4C\u6E08\u3092\u52C9\u5F37\u3057\u3066\u3044\u307E\u3059\u3002",
+        reading: "Daigaku de keizai o benkyou shite imasu.",
+        english: "I am studying economics at university."
+      }
+    },
+    {
+      id: "kj_n5_24",
+      symbol: "\u5C0F",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["small", "little"],
+      onyomi: ["\u30B7\u30E7\u30A6"],
+      kunyomi: ["\u3061\u3044\u3055\u3044", "\u3053", "\u304A"],
+      strokes: 3,
+      radical: "\u5C0F (small)",
+      components: ["\u4E28 (center)", "\u516B (drops)"],
+      mnemonic: "Small water drops splashing away from a central line.",
+      sentence: {
+        japanese: "\u5C0F\u3055\u306A\u9CE5\u304C\u6B4C\u3063\u3066\u3044\u307E\u3059\u3002",
+        reading: "Chiisana tori ga utatte imasu.",
+        english: "A small bird is singing."
+      }
+    },
+    {
+      id: "kj_n5_25",
+      symbol: "\u4E2D",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["middle", "inside", "center"],
+      onyomi: ["\u30C1\u30E5\u30A6"],
+      kunyomi: ["\u306A\u304B"],
+      strokes: 4,
+      radical: "\u4E28 (line)",
+      components: ["\u53E3 (box)", "\u4E28 (line through)"],
+      mnemonic: "An arrow piercing straight through the middle center of a target box.",
+      sentence: {
+        japanese: "\u7BB1\u306E\u4E2D\u306B\u5199\u771F\u304C\u3042\u308A\u307E\u3059\u3002",
+        reading: "Hako no naka ni shashin ga arimasu.",
+        english: "There is a photo inside the box."
+      }
+    },
+    {
+      id: "kj_n5_26",
+      symbol: "\u5C71",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["mountain"],
+      onyomi: ["\u30B5\u30F3"],
+      kunyomi: ["\u3084\u307E"],
+      strokes: 3,
+      radical: "\u5C71 (mountain)",
+      components: ["\u5C71 (peaks)"],
+      mnemonic: "Three sharp mountain peaks rising into the sky.",
+      sentence: {
+        japanese: "\u5BCC\u58EB\u5C71\u306F\u3068\u3066\u3082\u7DBA\u9E97\u3067\u3059\u3002",
+        reading: "Fujisan wa totemo kirei desu.",
+        english: "Mount Fuji is very beautiful."
+      }
+    },
+    {
+      id: "kj_n5_27",
+      symbol: "\u5DDD",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["river"],
+      onyomi: ["\u30BB\u30F3"],
+      kunyomi: ["\u304B\u308F"],
+      strokes: 3,
+      radical: "\u5DDD (river)",
+      components: ["\u5DDD (river streams)"],
+      mnemonic: "Three parallel streams of water flowing down a riverbed.",
+      sentence: {
+        japanese: "\u5DDD\u3067\u9B5A\u3092\u6355\u307E\u3048\u307E\u3057\u305F\u3002",
+        reading: "Kawa de sakana o tsukamaemashita.",
+        english: "I caught fish in the river."
+      }
+    },
+    {
+      id: "kj_n5_28",
+      symbol: "\u5929",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["heaven", "sky"],
+      onyomi: ["\u30C6\u30F3"],
+      kunyomi: ["\u3042\u307E\u3064", "\u3042\u3081"],
+      strokes: 4,
+      radical: "\u5927 (big)",
+      components: ["\u4E00 (sky level)", "\u5927 (big person)"],
+      mnemonic: "The vast sky overhead stretching above even the tallest person.",
+      sentence: {
+        japanese: "\u4ECA\u65E5\u306E\u5929\u6C17\u306F\u6674\u308C\u3067\u3059\u3002",
+        reading: "Kyou no tenki wa hare desu.",
+        english: "Today's weather is sunny."
+      }
+    },
+    {
+      id: "kj_n5_29",
+      symbol: "\u6C17",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["spirit", "energy", "air"],
+      onyomi: ["\u30AD", "\u30B1"],
+      kunyomi: ["\u3044\u304D"],
+      strokes: 6,
+      radical: "\u6C14 (steam)",
+      components: ["\u6C14 (steam)", "\u4E42 (energy spark)"],
+      mnemonic: "Steam energy swirling upwards from boiling water.",
+      sentence: {
+        japanese: "\u5143\u6C17\u3067\u3059\u304B\uFF1F\u306F\u3044\u3001\u5143\u6C17\u3067\u3059\uFF01",
+        reading: "Genki desu ka? Hai, genki desu!",
+        english: "How are you? Yes, I am fine!"
+      }
+    },
+    {
+      id: "kj_n5_30",
+      symbol: "\u4E0A",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["up", "above", "on top"],
+      onyomi: ["\u30B8\u30E7\u30A6"],
+      kunyomi: ["\u3046\u3048", "\u3042\u3052\u308B", "\u306E\u307C\u308B"],
+      strokes: 3,
+      radical: "\u4E00 (one)",
+      components: ["\u4E00 (baseline)", "\u4E28 (vertical branch up)"],
+      mnemonic: "A line pointing upward above the horizontal ground level.",
+      sentence: {
+        japanese: "\u673A\u306E\u4E0A\u306B\u30AB\u30AE\u304C\u3042\u308A\u307E\u3059\u3002",
+        reading: "Tsukue no ue ni kagi ga arimasu.",
+        english: "There is a key on the desk."
+      }
+    },
+    {
+      id: "kj_n5_31",
+      symbol: "\u4E0B",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["down", "below", "under"],
+      onyomi: ["\u30AB", "\u30B2"],
+      kunyomi: ["\u3057\u305F", "\u3055\u304C\u308B", "\u304F\u3060\u3055\u3044"],
+      strokes: 3,
+      radical: "\u4E00 (one)",
+      components: ["\u4E00 (baseline)", "\u4E28 (vertical branch down)"],
+      mnemonic: "A stroke pointing downward below the baseline.",
+      sentence: {
+        japanese: "\u6728\u306E\u3057\u305F\u3067\u4F11\u307F\u307E\u3057\u3087\u3046\u3002",
+        reading: "Ki no shita de yasumimashou.",
+        english: "Let's rest under the tree."
+      }
+    },
+    {
+      id: "kj_n5_32",
+      symbol: "\u5DE6",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["left"],
+      onyomi: ["\u30B5"],
+      kunyomi: ["\u3072\u3060\u308A"],
+      strokes: 5,
+      radical: "\u5DE5 (work)",
+      components: ["\u30CA (left arm)", "\u5DE5 (engineering rule)"],
+      mnemonic: "Holding an engineering tool in your left hand.",
+      sentence: {
+        japanese: "\u5DE6\u306B\u66F2\u304C\u3063\u3066\u304F\u3060\u3055\u3044\u3002",
+        reading: "Hidari ni magatte kudasai.",
+        english: "Please turn to the left."
+      }
+    },
+    {
+      id: "kj_n5_33",
+      symbol: "\u53F3",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["right"],
+      onyomi: ["\u30A6", "\u30E6\u30A6"],
+      kunyomi: ["\u307F\u304E"],
+      strokes: 5,
+      radical: "\u53E3 (mouth)",
+      components: ["\u30CA (right arm)", "\u53E3 (mouth)"],
+      mnemonic: "Using your right hand to lift food up to your mouth.",
+      sentence: {
+        japanese: "\u53F3\u624B\u3067\u30DA\u30F3\u3092\u6301\u3061\u307E\u3059\u3002",
+        reading: "Migi te de pen o mochimasu.",
+        english: "I hold a pen with my right hand."
+      }
+    },
+    {
+      id: "kj_n5_34",
+      symbol: "\u5973",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["woman", "female"],
+      onyomi: ["\u30B8\u30E7", "\u30CB\u30E7"],
+      kunyomi: ["\u304A\u3093\u306A", "\u3081"],
+      strokes: 3,
+      radical: "\u5973 (woman)",
+      components: ["\u5973 (woman posture)"],
+      mnemonic: "A dancer curtsying gracefully with crossed arms.",
+      sentence: {
+        japanese: "\u5F7C\u5973\u306F\u89AA\u5207\u306A\u4EBA\u3067\u3059\u3002",
+        reading: "Kanojo wa shinsetsu na hito desu.",
+        english: "She is a kind person."
+      }
+    },
+    {
+      id: "kj_n5_35",
+      symbol: "\u7537",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["man", "male"],
+      onyomi: ["\u30C0\u30F3", "\u30CA\u30F3"],
+      kunyomi: ["\u304A\u3068\u3053"],
+      strokes: 7,
+      radical: "\u7530 (rice field)",
+      components: ["\u7530 (rice field)", "\u529B (strength/plow)"],
+      mnemonic: "Applying physical muscle strength to work in the rice field.",
+      sentence: {
+        japanese: "\u7537\u306E\u4EBA\u304C\u30B5\u30C3\u30AB\u30FC\u3092\u3057\u3066\u3044\u307E\u3059\u3002",
+        reading: "Otoko no hito ga sakkaa o shite imasu.",
+        english: "A man is playing soccer."
+      }
+    },
+    {
+      id: "kj_n5_36",
+      symbol: "\u5B50",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["child"],
+      onyomi: ["\u30B7", "\u30B9"],
+      kunyomi: ["\u3053"],
+      strokes: 3,
+      radical: "\u5B50 (child)",
+      components: ["\u5B50 (swaddled baby)"],
+      mnemonic: "A tiny swaddled baby waving its arms around happily.",
+      sentence: {
+        japanese: "\u5B50\u4F9B\u305F\u3061\u304C\u697D\u3057\u305D\u3046\u306B\u904A\u3093\u3067\u3044\u307E\u3059\u3002",
+        reading: "Kodomo-tachi ga tanoshisou ni asonde imasu.",
+        english: "The children are playing happily."
+      }
+    },
+    {
+      id: "kj_n5_37",
+      symbol: "\u5B66",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["study", "learn", "science"],
+      onyomi: ["\u30AC\u30AF"],
+      kunyomi: ["\u307E\u306A\u3076"],
+      strokes: 8,
+      radical: "\u5B50 (child)",
+      components: ["\u2E8C (school roof sparks)", "\u5196 (cover)", "\u5B50 (child)"],
+      mnemonic: "A young child studying beneath the roof of a schoolhouse.",
+      sentence: {
+        japanese: "\u5B66\u6821\u3067\u65E5\u672C\u8A9E\u3092\u5B66\u3093\u3067\u3044\u307E\u3059\u3002",
+        reading: "Gakkou de Nihongo o manande imasu.",
+        english: "I am learning Japanese at school."
+      }
+    },
+    {
+      id: "kj_n5_38",
+      symbol: "\u751F",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["life", "birth", "student"],
+      onyomi: ["\u30BB\u30A4", "\u30B7\u30E7\u30A6"],
+      kunyomi: ["\u3044\u304D\u308B", "\u3046\u307E\u308B", "\u306A\u307E"],
+      strokes: 5,
+      radical: "\u751F (life)",
+      components: ["\u571F (earth)", "\u4E3F (fresh sprout)"],
+      mnemonic: "A fresh green shoot coming to life out of the earth.",
+      sentence: {
+        japanese: "\u79C1\u306F\u5B66\u751F\u3067\u3059\u3002",
+        reading: "Watashi wa gakusei desu.",
+        english: "I am a student."
+      }
+    },
+    {
+      id: "kj_n5_39",
+      symbol: "\u5148",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["before", "previous", "ahead"],
+      onyomi: ["\u30BB\u30F3"],
+      kunyomi: ["\u3055\u304D"],
+      strokes: 6,
+      radical: "\u513F (legs)",
+      components: ["\u725B (leader horn)", "\u513F (walking legs)"],
+      mnemonic: "A senior guide walking ahead to lead the way.",
+      sentence: {
+        japanese: "\u5148\u9031\u306E\u91D1\u66DC\u65E5\u306B\u4EAC\u90FD\u3078\u884C\u304D\u307E\u3057\u305F\u3002",
+        reading: "Senshuu no kinyoubi ni Kyouto e ikimashita.",
+        english: "I went to Kyoto last Friday."
+      }
+    },
+    {
+      id: "kj_n5_40",
+      symbol: "\u5E74",
+      type: "kanji",
+      jlpt: "N5",
+      meanings: ["year", "age"],
+      onyomi: ["\u30CD\u30F3"],
+      kunyomi: ["\u3068\u3057"],
+      strokes: 6,
+      radical: "\u5E72 (dry)",
+      components: ["\u79BE (grain harvest)", "\u5E72 (stalk)"],
+      mnemonic: "Harvesting grain stalks once every annual year.",
+      sentence: {
+        japanese: "\u6765\u5E74\u3001\u65E5\u672C\u306B\u65C5\u884C\u3057\u305F\u3044\u3067\u3059\u3002",
+        reading: "Rainen, Nihon ni ryokou shitai desu.",
+        english: "I want to travel to Japan next year."
+      }
+    },
+    // --- JLPT N4 Practical Kanji ---
+    {
+      id: "kj_n4_01",
+      symbol: "\u98DF",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["eat", "food"],
+      onyomi: ["\u30B7\u30E7\u30AF", "\u30B8\u30AD"],
+      kunyomi: ["\u305F\u3079\u308B", "\u304F\u3046"],
+      strokes: 9,
+      radical: "\u98DF (food)",
+      components: ["\u4EBA (person)", "\u826F (good)"],
+      mnemonic: "A hungry person gathering at the table to enjoy good food.",
+      sentence: {
+        japanese: "\u4E00\u7DD2\u306B\u663C\u3054\u98EF\u3092\u98DF\u3079\u307E\u3057\u3087\u3046\u3002",
+        reading: "Issho ni hirugohan o tabemashou.",
+        english: "Let's eat lunch together."
+      }
+    },
+    {
+      id: "kj_n4_02",
+      symbol: "\u98F2",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["drink"],
+      onyomi: ["\u30A4\u30F3"],
+      kunyomi: ["\u306E\u3080"],
+      strokes: 12,
+      radical: "\u98DF (food)",
+      components: ["\u98DF (food)", "\u6B20 (yawn/open mouth)"],
+      mnemonic: "Opening your mouth wide after eating to drink cool green tea.",
+      sentence: {
+        japanese: "\u6E29\u304B\u3044\u304A\u8336\u3092\u98F2\u307F\u307E\u3059\u3002",
+        reading: "Atatakai ocha o nomimasu.",
+        english: "I drink warm green tea."
+      }
+    },
+    {
+      id: "kj_n4_03",
+      symbol: "\u898B",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["see", "look", "watch"],
+      onyomi: ["\u30B1\u30F3"],
+      kunyomi: ["\u307F\u308B", "\u307F\u3048\u308B"],
+      strokes: 7,
+      radical: "\u898B (see)",
+      components: ["\u76EE (eye)", "\u513F (legs)"],
+      mnemonic: "A giant eye sitting on walking legs to see everything around.",
+      sentence: {
+        japanese: "\u6628\u65E5\u3001\u9762\u767D\u3044\u6620\u753B\u3092\u898B\u307E\u3057\u305F\u3002",
+        reading: "Kinou, omoshiroi eiga o mimashita.",
+        english: "Yesterday I watched an interesting movie."
+      }
+    },
+    {
+      id: "kj_n4_04",
+      symbol: "\u805E",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["hear", "listen", "ask"],
+      onyomi: ["\u30D6\u30F3", "\u30E2\u30F3"],
+      kunyomi: ["\u304D\u304F", "\u304D\u3053\u3048\u308B"],
+      strokes: 14,
+      radical: "\u8033 (ear)",
+      components: ["\u9580 (gate)", "\u8033 (ear)"],
+      mnemonic: "Pressing your ear against a wooden gate to listen carefully.",
+      sentence: {
+        japanese: "\u6BCE\u671D\u3001\u97F3\u697D\u3092\u805E\u304D\u307E\u3059\u3002",
+        reading: "Maiasa, ongaku o kikimasu.",
+        english: "I listen to music every morning."
+      }
+    },
+    {
+      id: "kj_n4_05",
+      symbol: "\u884C",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["go", "conduct", "line"],
+      onyomi: ["\u30B3\u30A6", "\u30AE\u30E7\u30A6"],
+      kunyomi: ["\u3044\u304F", "\u304A\u3053\u306A\u3046"],
+      strokes: 6,
+      radical: "\u884C (go)",
+      components: ["\u5F73 (left step)", "\u4E8D (right step)"],
+      mnemonic: "Left foot, right foot pacing forward along a walking path.",
+      sentence: {
+        japanese: "\u30D0\u30B9\u3067\u56F3\u66F8\u5BA4\u3078\u884C\u304D\u307E\u3059\u3002",
+        reading: "Basu de Toshoshitsu e ikimasu.",
+        english: "I go to the library by bus."
+      }
+    },
+    {
+      id: "kj_n4_06",
+      symbol: "\u6765",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["come", "next"],
+      onyomi: ["\u30E9\u30A4"],
+      kunyomi: ["\u304F\u308B", "\u304D\u305F\u308B"],
+      strokes: 7,
+      radical: "\u6728 (tree)",
+      components: ["\u6728 (tree)", "\u7C73 (grains)"],
+      mnemonic: "Bountiful harvest grain arriving as autumn comes around.",
+      sentence: {
+        japanese: "\u660E\u65E5\u3001\u53CB\u9054\u304C\u5BB6\u306B\u6765\u307E\u3059\u3002",
+        reading: "Ashita, tomodachi ga ie ni kimasu.",
+        english: "Tomorrow, a friend is coming to my house."
+      }
+    },
+    {
+      id: "kj_n4_07",
+      symbol: "\u51FA",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["exit", "leave", "put out"],
+      onyomi: ["\u30B7\u30E5\u30C4", "\u30B9\u30A4"],
+      kunyomi: ["\u3067\u308B", "\u3060\u3059"],
+      strokes: 5,
+      radical: "\u51F5 (container)",
+      components: ["\u5C71 (mountain 1)", "\u5C71 (mountain 2)"],
+      mnemonic: "Two mountain peaks growing up and exiting out of the ground.",
+      sentence: {
+        japanese: "\u516B\u6642\u306B\u5BB6\u3092\u51FA\u307E\u3059\u3002",
+        reading: "Hachiji ni ie o demasu.",
+        english: "I leave home at eight o'clock."
+      }
+    },
+    {
+      id: "kj_n4_08",
+      symbol: "\u5165",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["enter", "insert"],
+      onyomi: ["\u30CB\u30E5\u30A6"],
+      kunyomi: ["\u306F\u3044\u308B", "\u3044\u308C\u308B"],
+      strokes: 2,
+      radical: "\u5165 (enter)",
+      components: ["\u5165 (tent entrance)"],
+      mnemonic: "Stepping inside through an open tent entrance.",
+      sentence: {
+        japanese: "\u304A\u98A8\u5442\u306B\u5165\u3063\u3066\u30EA\u30E9\u30C3\u30AF\u30B9\u3057\u307E\u3059\u3002",
+        reading: "Ofuro ni hairte rirakkusu shimasu.",
+        english: "I take a bath and relax."
+      }
+    },
+    {
+      id: "kj_n4_09",
+      symbol: "\u8CB7",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["buy"],
+      onyomi: ["\u30D0\u30A4"],
+      kunyomi: ["\u304B\u3046"],
+      strokes: 12,
+      radical: "\u8C9D (shell)",
+      components: ["\u56DB (net)", "\u8C9D (cowrie money shell)"],
+      mnemonic: "Catching valuable money shells in a net to buy goods.",
+      sentence: {
+        japanese: "\u30B9\u30FC\u30D1\u30FC\u3067\u91CE\u83DC\u3092\u8CB7\u3044\u307E\u3057\u305F\u3002",
+        reading: "Suupaa de yasai o kaimashita.",
+        english: "I bought vegetables at the supermarket."
+      }
+    },
+    {
+      id: "kj_n4_10",
+      symbol: "\u66F8",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["write", "book"],
+      onyomi: ["\u30B7\u30E7"],
+      kunyomi: ["\u304B\u304F"],
+      strokes: 10,
+      radical: "\u65E5 (sun)",
+      components: ["\u807F (writing brush hand)", "\u65E5 (sun/day)"],
+      mnemonic: "Holding a brush hand to write words down all day.",
+      sentence: {
+        japanese: "\u65E5\u672C\u8A9E\u3067\u624B\u7D19\u3092\u66F8\u304D\u307E\u3059\u3002",
+        reading: "Nihongo de tegami o kakimasu.",
+        english: "I write a letter in Japanese."
+      }
+    },
+    {
+      id: "kj_n4_11",
+      symbol: "\u8AAD",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["read"],
+      onyomi: ["\u30C9\u30AF", "\u30C8\u30AF"],
+      kunyomi: ["\u3088\u3080"],
+      strokes: 14,
+      radical: "\u8A00 (speech)",
+      components: ["\u8A00 (words/speech)", "\u58F2 (sell/exchange)"],
+      mnemonic: "Speaking words out loud while exchanging stories from a book.",
+      sentence: {
+        japanese: "\u6BCE\u6669\u3001\u65B0\u805E\u3092\u8AAD\u307F\u307E\u3059\u3002",
+        reading: "Maiban, shinbun o yomimasu.",
+        english: "I read the newspaper every evening."
+      }
+    },
+    {
+      id: "kj_n4_12",
+      symbol: "\u8A71",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["talk", "speak", "story"],
+      onyomi: ["\u30EF"],
+      kunyomi: ["\u306F\u306A\u3059", "\u306F\u306A\u3057"],
+      strokes: 13,
+      radical: "\u8A00 (speech)",
+      components: ["\u8A00 (speech)", "\u820C (tongue)"],
+      mnemonic: "Moving your speech tongue inside your mouth to talk.",
+      sentence: {
+        japanese: "\u96FB\u8A71\u3067\u5148\u751F\u3068\u8A71\u3057\u307E\u3057\u305F\u3002",
+        reading: "Denwa de sensei to hanashimashita.",
+        english: "I spoke with the teacher on the phone."
+      }
+    },
+    {
+      id: "kj_n4_13",
+      symbol: "\u65B0",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["new", "fresh"],
+      onyomi: ["\u30B7\u30F3"],
+      kunyomi: ["\u3042\u305F\u3089\u3057\u3044", "\u3042\u3089\u305F"],
+      strokes: 13,
+      radical: "\u65A4 (axe)",
+      components: ["\u7ACB (standing tree)", "\u6728 (wood)", "\u65A4 (axe)"],
+      mnemonic: "Cutting a standing tree with a sharp axe to get fresh new wood.",
+      sentence: {
+        japanese: "\u65B0\u3057\u3044\u8ECA\u3092\u8CB7\u3044\u305F\u3044\u3067\u3059\u3002",
+        reading: "Atarashii kuruma o kaitai desu.",
+        english: "I want to buy a new car."
+      }
+    },
+    {
+      id: "kj_n4_14",
+      symbol: "\u53E4",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["old"],
+      onyomi: ["\u30B3"],
+      kunyomi: ["\u3075\u308B\u3044"],
+      strokes: 5,
+      radical: "\u53E3 (mouth)",
+      components: ["\u5341 (ten)", "\u53E3 (mouth)"],
+      mnemonic: "A ancient story told through ten generations by word of mouth.",
+      sentence: {
+        japanese: "\u3053\u306E\u304A\u5BFA\u306F\u3068\u3066\u3082\u53E4\u3044\u3067\u3059\u304B\uFF1F",
+        reading: "Kono o-tera wa totemo furui desu ka?",
+        english: "Is this temple very old?"
+      }
+    },
+    {
+      id: "kj_n4_15",
+      symbol: "\u9AD8",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["high", "expensive", "tall"],
+      onyomi: ["\u30B3\u30A6"],
+      kunyomi: ["\u305F\u304B\u3044", "\u305F\u304B\u307E\u308B"],
+      strokes: 10,
+      radical: "\u9AD8 (tall)",
+      components: ["\u9AD8 (tall pagoda tower)"],
+      mnemonic: "A tall wooden pagoda tower soaring high up into the clouds.",
+      sentence: {
+        japanese: "\u9AD8\u3044\u5C71\u306B\u767B\u308A\u307E\u3057\u305F\u3002",
+        reading: "Takai yama ni noborimashita.",
+        english: "I climbed a tall mountain."
+      }
+    },
+    {
+      id: "kj_n4_16",
+      symbol: "\u5B89",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["cheap", "peaceful", "safe"],
+      onyomi: ["\u30A2\u30F3"],
+      kunyomi: ["\u3084\u3059\u3044"],
+      strokes: 6,
+      radical: "\u5B80 (roof)",
+      components: ["\u5B80 (roof)", "\u5973 (woman)"],
+      mnemonic: "Feeling peaceful and safe resting under a solid house roof.",
+      sentence: {
+        japanese: "\u3053\u306E\u8F9E\u66F8\u306F\u5B89\u3044\u3067\u3059\u3002",
+        reading: "Kono jisho wa yasui desu.",
+        english: "This dictionary is cheap."
+      }
+    },
+    {
+      id: "kj_n4_17",
+      symbol: "\u591A",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["many", "much"],
+      onyomi: ["\u30BF"],
+      kunyomi: ["\u304A\u3044"],
+      strokes: 6,
+      radical: "\u5915 (evening)",
+      components: ["\u5915 (evening moon 1)", "\u5915 (evening moon 2)"],
+      mnemonic: "Many evening moons passing across night after night.",
+      sentence: {
+        japanese: "\u516C\u5712\u306B\u4EBA\u304C\u305F\u304F\u3055\u3093\u3044\u307E\u3059\u3002",
+        reading: "Kouen ni hito ga takusan imasu.",
+        english: "There are many people in the park."
+      }
+    },
+    {
+      id: "kj_n4_18",
+      symbol: "\u5C11",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["few", "little"],
+      onyomi: ["\u30B7\u30E7\u30A6"],
+      kunyomi: ["\u3059\u304F\u306A\u3044", "\u3059\u3053\u3057"],
+      strokes: 4,
+      radical: "\u5C0F (small)",
+      components: ["\u5C0F (small)", "\u30CE (slash)"],
+      mnemonic: "Slashing a small piece to leave only a tiny little amount.",
+      sentence: {
+        japanese: "\u65E5\u672C\u8A9E\u304C\u5C11\u3057\u8A71\u305B\u307E\u3059\u3002",
+        reading: "Nihongo ga sukoshi hanasemasu.",
+        english: "I can speak a little Japanese."
+      }
+    },
+    {
+      id: "kj_n4_19",
+      symbol: "\u9577",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["long", "leader"],
+      onyomi: ["\u30C1\u30E7\u30A6"],
+      kunyomi: ["\u306A\u304C\u3044"],
+      strokes: 8,
+      radical: "\u9577 (long)",
+      components: ["\u9577 (leader hair)"],
+      mnemonic: "A tribal leader with flowing long hair walking tall.",
+      sentence: {
+        japanese: "\u5DDD\u306E\u9577\u3055\u306F\u3069\u308C\u304F\u3089\u3044\u3067\u3059\u304B\uFF1F",
+        reading: "Kawa no nagasa wa dore kurai desu ka?",
+        english: "How long is the river?"
+      }
+    },
+    {
+      id: "kj_n4_20",
+      symbol: "\u53CB",
+      type: "kanji",
+      jlpt: "N4",
+      meanings: ["friend"],
+      onyomi: ["\u30E6\u30A6"],
+      kunyomi: ["\u3068\u3082"],
+      strokes: 4,
+      radical: "\u53C8 (again)",
+      components: ["\u5341 (cross hands)", "\u53C8 (right hand)"],
+      mnemonic: "Two friends extending right hands to clasp in a warm handshake.",
+      sentence: {
+        japanese: "\u89AA\u53CB\u3068\u4E00\u7DD2\u306B\u30AB\u30D5\u30A7\u3078\u884C\u304D\u307E\u3057\u305F\u3002",
+        reading: "Shin'yuu to issho ni kafe e ikimashita.",
+        english: "I went to a cafe with my best friend."
+      }
     }
+  ];
 
-    this.totalCardsReviewed += 1;
-    this.dailyCardsDone += 1;
-
-    // Check if daily goal achieved just now
-    if (this.dailyCardsDone === this.dailyCardTarget) {
-      this.dailyGoalsCompletedCount += 1;
+  // js/engine/ime.js
+  var ROMAJI_TO_HIRAGANA = {
+    "kya": "\u304D\u3083",
+    "kyu": "\u304D\u3085",
+    "kyo": "\u304D\u3087",
+    "sha": "\u3057\u3083",
+    "shu": "\u3057\u3085",
+    "sho": "\u3057\u3087",
+    "cha": "\u3061\u3083",
+    "chu": "\u3061\u3085",
+    "cho": "\u3061\u3087",
+    "nya": "\u306B\u3083",
+    "nyu": "\u306B\u3085",
+    "nyo": "\u306B\u3087",
+    "hya": "\u3072\u3083",
+    "hyu": "\u3072\u3085",
+    "hyo": "\u3072\u3087",
+    "mya": "\u307F\u3083",
+    "myu": "\u307F\u3085",
+    "myo": "\u307F\u3087",
+    "rya": "\u308A\u3083",
+    "ryu": "\u308A\u3085",
+    "ryo": "\u308A\u3087",
+    "gya": "\u304E\u3083",
+    "gyu": "\u304E\u3085",
+    "gyo": "\u304E\u3087",
+    "ja": "\u3058\u3083",
+    "ju": "\u3058\u3085",
+    "jo": "\u3058\u3087",
+    "bya": "\u3073\u3083",
+    "byu": "\u3073\u3085",
+    "byo": "\u3073\u3087",
+    "pya": "\u3074\u3083",
+    "pyu": "\u3074\u3085",
+    "pyo": "\u3074\u3087",
+    "ka": "\u304B",
+    "ki": "\u304D",
+    "ku": "\u304F",
+    "ke": "\u3051",
+    "ko": "\u3053",
+    "sa": "\u3055",
+    "shi": "\u3057",
+    "si": "\u3057",
+    "su": "\u3059",
+    "se": "\u305B",
+    "so": "\u305D",
+    "ta": "\u305F",
+    "chi": "\u3061",
+    "ti": "\u3061",
+    "tsu": "\u3064",
+    "tu": "\u3064",
+    "te": "\u3066",
+    "to": "\u3068",
+    "na": "\u306A",
+    "ni": "\u306B",
+    "nu": "\u306C",
+    "ne": "\u306D",
+    "no": "\u306E",
+    "ha": "\u306F",
+    "hi": "\u3072",
+    "fu": "\u3075",
+    "hu": "\u3075",
+    "he": "\u3078",
+    "ho": "\u307B",
+    "ma": "\u307E",
+    "mi": "\u307F",
+    "mu": "\u3080",
+    "me": "\u3081",
+    "mo": "\u3082",
+    "ya": "\u3084",
+    "yu": "\u3086",
+    "yo": "\u3088",
+    "ra": "\u3089",
+    "ri": "\u308A",
+    "ru": "\u308B",
+    "re": "\u308C",
+    "ro": "\u308D",
+    "wa": "\u308F",
+    "wo": "\u3092",
+    "nn": "\u3093",
+    "n'": "\u3093",
+    "ga": "\u304C",
+    "gi": "\u304E",
+    "gu": "\u3050",
+    "ge": "\u3052",
+    "go": "\u3054",
+    "za": "\u3056",
+    "ji": "\u3058",
+    "zi": "\u3058",
+    "zu": "\u305A",
+    "ze": "\u305C",
+    "zo": "\u305E",
+    "da": "\u3060",
+    "di": "\u3062",
+    "du": "\u3065",
+    "de": "\u3067",
+    "do": "\u3069",
+    "ba": "\u3070",
+    "bi": "\u3073",
+    "bu": "\u3076",
+    "be": "\u3079",
+    "bo": "\u307C",
+    "pa": "\u3071",
+    "pi": "\u3074",
+    "pu": "\u3077",
+    "pe": "\u307A",
+    "po": "\u307D",
+    "a": "\u3042",
+    "i": "\u3044",
+    "u": "\u3046",
+    "e": "\u3048",
+    "o": "\u304A",
+    "n": "\u3093"
+  };
+  function romajiToHiragana(text) {
+    let str = text.toLowerCase();
+    let result = "";
+    let i = 0;
+    while (i < str.length) {
+      let matched = false;
+      if (i < str.length - 1 && str[i] === str[i + 1] && /[bcdfghjklmnpqrstvwxyz]/.test(str[i]) && str[i] !== "n") {
+        result += "\u3063";
+        i++;
+        continue;
+      }
+      for (let len = 3; len >= 1; len--) {
+        if (i + len <= str.length) {
+          let chunk = str.substring(i, i + len);
+          if (ROMAJI_TO_HIRAGANA[chunk]) {
+            result += ROMAJI_TO_HIRAGANA[chunk];
+            i += len;
+            matched = true;
+            break;
+          }
+        }
+      }
+      if (!matched) {
+        result += str[i];
+        i++;
+      }
     }
-
-    let xpGained = 0;
-    let leveledUp = false;
-    let newlyUnlockedBadges = [];
-
-    if (isCorrect) {
-      this.totalCorrect += 1;
-      this.combo += 1;
-      if (this.combo > this.maxCombo) {
-        this.maxCombo = this.combo;
-      }
-
-      if (responseTimeMs <= 1500) {
-        this.fastStreak += 1;
-      } else {
-        this.fastStreak = 0;
-      }
-
-      // Track item categories
-      if (item) {
-        if (item.type === 'hiragana') this.reviewedHiraganaIds.add(item.id);
-        if (item.type === 'katakana') this.reviewedKatakanaIds.add(item.id);
-        if (item.type === 'kanji') this.reviewedKanjiIds.add(item.id);
-      }
-
-      // Base XP
-      xpGained = 10;
-
-      // Speed bonus (< 1.5s)
-      if (responseTimeMs <= 1500) {
-        xpGained += 5;
-      }
-
-      // Combo multiplier
-      if (this.combo >= 20) {
-        xpGained = Math.round(xpGained * 2.0);
-      } else if (this.combo >= 10) {
-        xpGained = Math.round(xpGained * 1.5);
-      } else if (this.combo >= 5) {
-        xpGained = Math.round(xpGained * 1.2);
-      }
-
-      this.xp += xpGained;
-
-      // Level check
-      leveledUp = this.evaluateLevel();
-
-      // Achievement checks across all 50 definitions
-      newlyUnlockedBadges = this.checkAchievements(responseTimeMs, item, srsEngine);
-    } else {
-      this.combo = 0;
-      this.fastStreak = 0;
-    }
-
-    return {
-      isCorrect,
-      xpGained,
-      combo: this.combo,
-      leveledUp,
-      level: this.level,
-      levelTitle: this.getLevelInfo().title,
-      newlyUnlockedBadges
-    };
+    return result;
   }
-
-  getLevelInfo() {
-    let current = LEVEL_TITLES[0];
-    for (let i = LEVEL_TITLES.length - 1; i >= 0; i--) {
-      if (this.xp >= LEVEL_TITLES[i].xpRequired) {
-        current = LEVEL_TITLES[i];
-        break;
-      }
-    }
-    return current;
+  function normalizeInput(input) {
+    if (!input) return "";
+    return input.trim().toLowerCase().replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, "").replace(/\s+/g, " ");
   }
-
-  getNextLevelInfo() {
-    const current = this.getLevelInfo();
-    const currIndex = LEVEL_TITLES.findIndex(l => l.level === current.level);
-    if (currIndex < LEVEL_TITLES.length - 1) {
-      return LEVEL_TITLES[currIndex + 1];
+  function validateAnswer(userInput, item, testMode = "reading") {
+    const normUser = normalizeInput(userInput);
+    if (!normUser) return false;
+    if (item.romaji && normUser === item.romaji.toLowerCase()) {
+      return true;
     }
-    return current;
-  }
-
-  evaluateLevel() {
-    const currentInfo = this.getLevelInfo();
-    if (currentInfo.level > this.level) {
-      this.level = currentInfo.level;
+    if (item.meanings && item.meanings.some((m) => normUser === m.toLowerCase())) {
+      return true;
+    }
+    if (normUser === item.symbol) {
+      return true;
+    }
+    if (item.onyomi && item.onyomi.some((o) => normUser === o.toLowerCase() || romajiToHiragana(normUser) === romajiToHiragana(o))) {
+      return true;
+    }
+    if (item.kunyomi && item.kunyomi.some((k) => normUser === k.toLowerCase() || romajiToHiragana(normUser) === k)) {
+      return true;
+    }
+    const convertedUserKana = romajiToHiragana(normUser);
+    if (convertedUserKana === item.symbol) {
+      return true;
+    }
+    if (item.kunyomi && item.kunyomi.includes(convertedUserKana)) {
       return true;
     }
     return false;
   }
 
-  checkAchievements(responseTimeMs, item, srsEngine) {
-    const newlyUnlocked = [];
-
-    const checkAndUnlock = (achId) => {
-      if (!this.unlockedAchievements.includes(achId)) {
-        this.unlockedAchievements.push(achId);
-        const badge = ACHIEVEMENTS.find(a => a.id === achId);
-        if (badge) newlyUnlocked.push(badge);
+  // js/engine/flashcardEngine.js
+  var FlashcardEngine = class {
+    constructor(options = {}) {
+      this.includeHiragana = options.includeHiragana !== false;
+      this.includeKatakana = options.includeKatakana !== false;
+      this.includeKanjiN5 = options.includeKanjiN5 !== false;
+      this.includeKanjiN4 = options.includeKanjiN4 !== false;
+      this.testMode = options.testMode || "mixed";
+      this.fullPool = [];
+      this.deck = [];
+      this.currentIndex = 0;
+      this.currentCard = null;
+      this.sessionCorrect = 0;
+      this.sessionTotal = 0;
+      this.rebuildPool();
+    }
+    setPoolOptions(options) {
+      if (options.includeHiragana !== void 0) this.includeHiragana = options.includeHiragana;
+      if (options.includeKatakana !== void 0) this.includeKatakana = options.includeKatakana;
+      if (options.includeKanjiN5 !== void 0) this.includeKanjiN5 = options.includeKanjiN5;
+      if (options.includeKanjiN4 !== void 0) this.includeKanjiN4 = options.includeKanjiN4;
+      if (options.testMode !== void 0) this.testMode = options.testMode;
+      this.rebuildPool();
+    }
+    rebuildPool() {
+      this.fullPool = [];
+      if (this.includeHiragana) {
+        this.fullPool.push(...HIRAGANA_DATA);
       }
-    };
-
-    // Category 1: Cards & Milestones
-    if (this.totalCorrect >= 1) checkAndUnlock('first_card');
-    if (this.totalCorrect >= 10) checkAndUnlock('cards_10');
-    if (this.totalCorrect >= 25) checkAndUnlock('cards_25');
-    if (this.totalCorrect >= 50) checkAndUnlock('cards_50');
-    if (this.totalCorrect >= 100) checkAndUnlock('cards_100');
-    if (this.totalCorrect >= 250) checkAndUnlock('cards_250');
-    if (this.totalCorrect >= 500) checkAndUnlock('cards_500');
-    if (this.totalCorrect >= 1000) checkAndUnlock('cards_1000');
-    if (this.totalCorrect >= 2500) checkAndUnlock('cards_2500');
-    if (this.totalCorrect >= 5000) checkAndUnlock('cards_5000');
-
-    // Category 2: Level & XP Ranks
-    if (this.level >= 2) checkAndUnlock('level_2');
-    if (this.level >= 4) checkAndUnlock('level_4');
-    if (this.level >= 6) checkAndUnlock('level_6');
-    if (this.level >= 8) checkAndUnlock('level_8');
-    if (this.level >= 10) checkAndUnlock('level_10');
-    if (this.xp >= 1000) checkAndUnlock('xp_1000');
-    if (this.xp >= 3500) checkAndUnlock('xp_3500');
-
-    // Category 3: Combos & Streaks
-    if (this.combo >= 3) checkAndUnlock('streak_3');
-    if (this.combo >= 5) checkAndUnlock('streak_5');
-    if (this.combo >= 10) checkAndUnlock('streak_10');
-    if (this.combo >= 15) checkAndUnlock('streak_15');
-    if (this.combo >= 20) checkAndUnlock('streak_20');
-    if (this.combo >= 30) checkAndUnlock('streak_30');
-    if (this.combo >= 50) checkAndUnlock('streak_50');
-    if (this.combo >= 100) checkAndUnlock('streak_100');
-
-    // Category 4: Daily Dedication & Routine
-    if (this.dailyStreak >= 3) checkAndUnlock('daily_3');
-    if (this.dailyStreak >= 7) checkAndUnlock('daily_7');
-    if (this.dailyStreak >= 14) checkAndUnlock('daily_14');
-    if (this.dailyStreak >= 30) checkAndUnlock('daily_30');
-    if (this.dailyCardsDone >= this.dailyCardTarget) checkAndUnlock('daily_goal_1');
-    if (this.dailyGoalsCompletedCount >= 5) checkAndUnlock('daily_goal_5');
-    if (this.dailyGoalsCompletedCount >= 10) checkAndUnlock('daily_goal_10');
-
-    // Category 5: Speed & Reflexes
-    if (responseTimeMs <= 1500) checkAndUnlock('speed_demon');
-    if (responseTimeMs <= 1000) checkAndUnlock('speed_sub1');
-    if (this.fastStreak >= 5) checkAndUnlock('lightning_fast');
-    if (this.fastStreak >= 10 && responseTimeMs <= 1200) checkAndUnlock('sonic_brain');
-    if (this.fastStreak >= 5 && responseTimeMs <= 800) checkAndUnlock('muscle_memory');
-    if (this.combo >= 20) checkAndUnlock('perfectionist');
-
-    // Category 6: Hiragana & Katakana Mastery
-    if (this.reviewedHiraganaIds.size >= 10) checkAndUnlock('hiragana_novice');
-    if (this.reviewedHiraganaIds.size >= 40) checkAndUnlock('hiragana_hero');
-    if (this.reviewedKatakanaIds.size >= 10) checkAndUnlock('katakana_novice');
-    if (this.reviewedKatakanaIds.size >= 40) checkAndUnlock('katakana_king');
-
-    // Category 7: Kanji & Context Sentences
-    if (this.reviewedKanjiIds.size >= 10) checkAndUnlock('kanji_explorer');
-    if (this.reviewedKanjiIds.size >= 25) checkAndUnlock('kanji_scholar');
-
-    // Category 8: SRS Mastery
-    if (srsEngine && this.game) {
-      const srsBreakdown = srsEngine.getSRSBreakdown(this.allItems || []);
-      if (srsBreakdown.Mastered >= 1) checkAndUnlock('box5_first');
-      if (srsBreakdown.Mastered >= 10) checkAndUnlock('box5_10');
-    }
-
-    return newlyUnlocked;
-  }
-
-  exportData() {
-    return {
-      xp: this.xp,
-      level: this.level,
-      combo: this.combo,
-      maxCombo: this.maxCombo,
-      dailyStreak: this.dailyStreak,
-      lastStudyDate: this.lastStudyDate,
-      dailyCardTarget: this.dailyCardTarget,
-      dailyCardsDone: this.dailyCardsDone,
-      dailyGoalsCompletedCount: this.dailyGoalsCompletedCount,
-      unlockedAchievements: this.unlockedAchievements,
-      totalCorrect: this.totalCorrect,
-      totalCardsReviewed: this.totalCardsReviewed,
-      reviewedHiraganaIds: Array.from(this.reviewedHiraganaIds),
-      reviewedKatakanaIds: Array.from(this.reviewedKatakanaIds),
-      reviewedKanjiIds: Array.from(this.reviewedKanjiIds),
-      sentencesHeardCount: this.sentencesHeardCount
-    };
-  }
-}
-
-
-  /**
- * FlashMe Japan - Flashcard Deck Engine
- * Handles pool filtering, shuffling, card queues, and session statistics.
- */
-
-
-
-
-
-
-class FlashcardEngine {
-  constructor(options = {}) {
-    this.includeHiragana = options.includeHiragana !== false;
-    this.includeKatakana = options.includeKatakana !== false;
-    this.includeKanjiN5 = options.includeKanjiN5 !== false;
-    this.includeKanjiN4 = options.includeKanjiN4 !== false;
-    this.testMode = options.testMode || 'mixed'; // 'reading', 'meaning', 'mixed'
-
-    this.fullPool = [];
-    this.deck = [];
-    this.currentIndex = 0;
-    this.currentCard = null;
-    this.sessionCorrect = 0;
-    this.sessionTotal = 0;
-
-    this.rebuildPool();
-  }
-
-  setPoolOptions(options) {
-    if (options.includeHiragana !== undefined) this.includeHiragana = options.includeHiragana;
-    if (options.includeKatakana !== undefined) this.includeKatakana = options.includeKatakana;
-    if (options.includeKanjiN5 !== undefined) this.includeKanjiN5 = options.includeKanjiN5;
-    if (options.includeKanjiN4 !== undefined) this.includeKanjiN4 = options.includeKanjiN4;
-    if (options.testMode !== undefined) this.testMode = options.testMode;
-
-    this.rebuildPool();
-  }
-
-  rebuildPool() {
-    this.fullPool = [];
-
-    if (this.includeHiragana) {
-      this.fullPool.push(...HIRAGANA_DATA);
-    }
-    if (this.includeKatakana) {
-      this.fullPool.push(...KATAKANA_DATA);
-    }
-    if (this.includeKanjiN5) {
-      this.fullPool.push(...KANJI_DATA.filter(k => k.jlpt === 'N5'));
-    }
-    if (this.includeKanjiN4) {
-      this.fullPool.push(...KANJI_DATA.filter(k => k.jlpt === 'N4'));
-    }
-
-    if (this.fullPool.length === 0) {
-      // Fallback to Hiragana if everything is untoggled
-      this.fullPool.push(...HIRAGANA_DATA);
-      this.includeHiragana = true;
-    }
-
-    this.shuffleDeck();
-  }
-
-  // Fisher-Yates Shuffle algorithm
-  shuffleDeck() {
-    this.deck = [...this.fullPool];
-    for (let i = this.deck.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [this.deck[i], this.deck[j]] = [this.deck[j], this.deck[i]];
-    }
-    this.currentIndex = 0;
-    this.currentCard = this.deck[0] || null;
-  }
-
-  nextCard() {
-    this.currentIndex++;
-    if (this.currentIndex >= this.deck.length) {
+      if (this.includeKatakana) {
+        this.fullPool.push(...KATAKANA_DATA);
+      }
+      if (this.includeKanjiN5) {
+        this.fullPool.push(...KANJI_DATA.filter((k) => k.jlpt === "N5"));
+      }
+      if (this.includeKanjiN4) {
+        this.fullPool.push(...KANJI_DATA.filter((k) => k.jlpt === "N4"));
+      }
+      if (this.fullPool.length === 0) {
+        this.fullPool.push(...HIRAGANA_DATA);
+        this.includeHiragana = true;
+      }
       this.shuffleDeck();
-    } else {
-      this.currentCard = this.deck[this.currentIndex];
     }
-    return this.currentCard;
-  }
-
-  submitAnswer(userInput, responseTimeMs = 2000) {
-    if (!this.currentCard) return { isValid: false, isCorrect: false };
-
-    this.sessionTotal++;
-    const isCorrect = validateAnswer(userInput, this.currentCard, this.testMode);
-
-    if (isCorrect) {
-      this.sessionCorrect++;
-    }
-
-    return {
-      isValid: true,
-      isCorrect,
-      item: this.currentCard,
-      responseTimeMs
-    };
-  }
-
-  // Create custom deck of specific problem items
-  loadCustomDeck(items) {
-    if (!items || items.length === 0) return;
-    this.fullPool = [...items];
-    this.shuffleDeck();
-  }
-
-  getAllItems() {
-    return [...HIRAGANA_DATA, ...KATAKANA_DATA, ...KANJI_DATA];
-  }
-}
-
-
-  /**
- * FlashMe Japan - Native Web Speech & Web Audio Sound Effects Engine
- * Enables Japanese pronunciation and synthesized sound FX without external audio assets.
- */
-
-class AudioEngine {
-  constructor() {
-    this.speechSynth = window.speechSynthesis || null;
-    this.audioCtx = null;
-    this.speechEnabled = true;
-    this.soundEffectsEnabled = true;
-    this.japaneseVoice = null;
-
-    this.initVoices();
-  }
-
-  initVoices() {
-    if (!this.speechSynth) return;
-    const findVoice = () => {
-      const voices = this.speechSynth.getVoices();
-      this.japaneseVoice = voices.find(v => v.lang.includes('ja') || v.lang.includes('JA')) || null;
-    };
-    findVoice();
-    if (this.speechSynth.onvoiceschanged !== undefined) {
-      this.speechSynth.onvoiceschanged = findVoice;
-    }
-  }
-
-  getAudioContext() {
-    if (!this.audioCtx) {
-      const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtxClass) {
-        this.audioCtx = new AudioCtxClass();
+    // Fisher-Yates Shuffle algorithm
+    shuffleDeck() {
+      this.deck = [...this.fullPool];
+      for (let i = this.deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [this.deck[i], this.deck[j]] = [this.deck[j], this.deck[i]];
       }
+      this.currentIndex = 0;
+      this.currentCard = this.deck[0] || null;
     }
-    if (this.audioCtx && this.audioCtx.state === 'suspended') {
-      this.audioCtx.resume();
+    nextCard() {
+      this.currentIndex++;
+      if (this.currentIndex >= this.deck.length) {
+        this.shuffleDeck();
+      } else {
+        this.currentCard = this.deck[this.currentIndex];
+      }
+      return this.currentCard;
     }
-    return this.audioCtx;
-  }
-
-  speakJapanese(text, rate = 0.9) {
-    if (!this.speechEnabled || !this.speechSynth) return;
-    this.speechSynth.cancel(); // Stop current speech
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'ja-JP';
-    utterance.rate = rate;
-    if (this.japaneseVoice) {
-      utterance.voice = this.japaneseVoice;
+    submitAnswer(userInput, responseTimeMs = 2e3) {
+      if (!this.currentCard) return { isValid: false, isCorrect: false };
+      this.sessionTotal++;
+      const isCorrect = validateAnswer(userInput, this.currentCard, this.testMode);
+      if (isCorrect) {
+        this.sessionCorrect++;
+      }
+      return {
+        isValid: true,
+        isCorrect,
+        item: this.currentCard,
+        responseTimeMs
+      };
     }
-
-    this.speechSynth.speak(utterance);
-  }
-
-  // Synthesized Sound Effects using Web Audio API
-  playCorrectSound() {
-    if (!this.soundEffectsEnabled) return;
-    const ctx = this.getAudioContext();
-    if (!ctx) return;
-
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(523.25, now); // C5
-    osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1); // E5
-    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2); // G5
-
-    gain.gain.setValueAtTime(0.15, now);
-    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(now);
-    osc.stop(now + 0.35);
-  }
-
-  playMistakeSound() {
-    if (!this.soundEffectsEnabled) return;
-    const ctx = this.getAudioContext();
-    if (!ctx) return;
-
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(220, now); // A3
-    osc.frequency.linearRampToValueAtTime(150, now + 0.25); // Lower tone
-
-    gain.gain.setValueAtTime(0.15, now);
-    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(now);
-    osc.stop(now + 0.3);
-  }
-
-  playLevelUpFanfare() {
-    if (!this.soundEffectsEnabled) return;
-    const ctx = this.getAudioContext();
-    if (!ctx) return;
-
-    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
-    notes.forEach((freq, idx) => {
-      const now = ctx.currentTime + (idx * 0.1);
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-
-      gain.gain.setValueAtTime(0.2, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(now);
-      osc.stop(now + 0.3);
-    });
-  }
-}
-
-const audio = new AudioEngine();
-
-
-  /**
- * FlashMe Japan - Storage & USB Data Export/Import Manager
- * Handles local storage persistence and JSON file save/load for USB portability.
- */
-
-const STORAGE_KEY = 'flashme_japan_app_data_v1';
-
-function loadStoredData() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    return JSON.parse(raw);
-  } catch (err) {
-    console.error('Failed to parse stored local data:', err);
-    return null;
-  }
-}
-
-function saveStoredData(data) {
-  try {
-    const fullData = {
-      ...data,
-      lastSaved: new Date().toISOString()
-    };
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(fullData));
-    return true;
-  } catch (err) {
-    console.error('Failed to save data to localStorage:', err);
-    return false;
-  }
-}
-
-/**
- * Downloads full app progress as a JSON file directly onto the USB drive
- */
-function exportProgressToJSON(srsData, gamificationData) {
-  const exportPayload = {
-    appName: 'FlashMe Japan',
-    version: '1.0.0',
-    exportedAt: new Date().toISOString(),
-    srs: srsData,
-    gamification: gamificationData
+    // Create custom deck of specific problem items
+    loadCustomDeck(items) {
+      if (!items || items.length === 0) return;
+      this.fullPool = [...items];
+      this.shuffleDeck();
+    }
+    getAllItems() {
+      return [...HIRAGANA_DATA, ...KATAKANA_DATA, ...KANJI_DATA];
+    }
   };
 
-  const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `flashme_japan_backup_${new Date().toISOString().slice(0,10)}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-
-/**
- * Reads an imported JSON file and restores app state
- */
-function importProgressFromJSON(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      try {
-        const data = JSON.parse(e.target.result);
-        if (data.appName !== 'FlashMe Japan' || !data.srs || !data.gamification) {
-          reject(new Error('Invalid FlashMe Japan backup file format.'));
-          return;
-        }
-        saveStoredData(data);
-        resolve(data);
-      } catch (err) {
-        reject(new Error('Failed to parse backup JSON file.'));
+  // js/utils/audio.js
+  var AudioEngine = class {
+    constructor() {
+      this.speechSynth = window.speechSynthesis || null;
+      this.audioCtx = null;
+      this.speechEnabled = true;
+      this.soundEffectsEnabled = true;
+      this.japaneseVoice = null;
+      this.initVoices();
+    }
+    initVoices() {
+      if (!this.speechSynth) return;
+      const findVoice = () => {
+        const voices = this.speechSynth.getVoices();
+        this.japaneseVoice = voices.find((v) => v.lang.includes("ja") || v.lang.includes("JA")) || null;
+      };
+      findVoice();
+      if (this.speechSynth.onvoiceschanged !== void 0) {
+        this.speechSynth.onvoiceschanged = findVoice;
       }
-    };
-    reader.onerror = () => reject(new Error('Failed to read file.'));
-    reader.readAsText(file);
-  });
-}
+    }
+    getAudioContext() {
+      if (!this.audioCtx) {
+        const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtxClass) {
+          this.audioCtx = new AudioCtxClass();
+        }
+      }
+      if (this.audioCtx && this.audioCtx.state === "suspended") {
+        this.audioCtx.resume();
+      }
+      return this.audioCtx;
+    }
+    speakJapanese(text, rate = 0.9) {
+      if (!this.speechEnabled || !this.speechSynth) return;
+      this.speechSynth.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ja-JP";
+      utterance.rate = rate;
+      if (this.japaneseVoice) {
+        utterance.voice = this.japaneseVoice;
+      }
+      this.speechSynth.speak(utterance);
+    }
+    // Synthesized Sound Effects using Web Audio API
+    playCorrectSound() {
+      if (!this.soundEffectsEnabled) return;
+      const ctx = this.getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1);
+      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.35);
+    }
+    playMistakeSound() {
+      if (!this.soundEffectsEnabled) return;
+      const ctx = this.getAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(150, now + 0.25);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    }
+    playLevelUpFanfare() {
+      if (!this.soundEffectsEnabled) return;
+      const ctx = this.getAudioContext();
+      if (!ctx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const now = ctx.currentTime + idx * 0.1;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      });
+    }
+  };
+  var audio = new AudioEngine();
 
-
-  // --- VIEWS ---
-  /**
- * FlashMe Japan - Flashcard View Controller
- * Features: Romaji IME, Sample Sentences, Interactive Drawing Pad, Audio-Only Listening Mode,
- * Kanji Memory Mnemonics, and 60-Second Arcade Blitz Time Attack Mode.
- */
-
-
-
-
-class FlashcardView {
-  constructor(container, deckEngine, srsEngine, gamificationEngine, onUpdateGlobalStats) {
-    this.container = container;
-    this.deck = deckEngine;
-    this.srs = srsEngine;
-    this.game = gamificationEngine;
-    this.onUpdateGlobalStats = onUpdateGlobalStats;
-
-    this.cardStartTime = Date.now();
-    this.isAnswered = false;
-    this.lastAnswerResult = null;
-
-    // Drawing Pad State
-    this.isDrawingPadVisible = false;
-    this.isDrawing = false;
-    this.canvasCtx = null;
-
-    // Arcade Blitz State
-    this.isArcadeMode = false;
-    this.arcadeTimeLeft = 60;
-    this.arcadeScore = 0;
-    this.arcadeTimerId = null;
-
-    this.render();
-    this.attachEventListeners();
-    this.initCanvasDrawing();
-    this.loadCurrentCard();
-  }
-
-  render() {
-    this.container.innerHTML = `
+  // js/views/flashcardView.js
+  var FlashcardView = class {
+    constructor(container, deckEngine, srsEngine, gamificationEngine, onUpdateGlobalStats) {
+      this.container = container;
+      this.deck = deckEngine;
+      this.srs = srsEngine;
+      this.game = gamificationEngine;
+      this.onUpdateGlobalStats = onUpdateGlobalStats;
+      this.cardStartTime = Date.now();
+      this.isAnswered = false;
+      this.lastAnswerResult = null;
+      this.isDrawingPadVisible = false;
+      this.isDrawing = false;
+      this.canvasCtx = null;
+      this.isArcadeMode = false;
+      this.arcadeTimeLeft = 60;
+      this.arcadeScore = 0;
+      this.arcadeTimerId = null;
+      this.render();
+      this.attachEventListeners();
+      this.initCanvasDrawing();
+      this.loadCurrentCard();
+    }
+    render() {
+      this.container.innerHTML = `
       <div class="flashcard-layout">
         <!-- Deck Settings & Toggles Toolbar -->
         <div class="deck-toolbar card-box">
@@ -2059,19 +2110,19 @@ class FlashcardView {
             <span class="toolbar-label">Character Pools:</span>
             <label class="toggle-chip">
               <input type="checkbox" id="chk-hiragana" checked />
-              <span>あ Hiragana</span>
+              <span>\u3042 Hiragana</span>
             </label>
             <label class="toggle-chip">
               <input type="checkbox" id="chk-katakana" checked />
-              <span>ア Katakana</span>
+              <span>\u30A2 Katakana</span>
             </label>
             <label class="toggle-chip">
               <input type="checkbox" id="chk-kanji-n5" checked />
-              <span>日 Kanji N5</span>
+              <span>\u65E5 Kanji N5</span>
             </label>
             <label class="toggle-chip">
               <input type="checkbox" id="chk-kanji-n4" checked />
-              <span>食 Kanji N4</span>
+              <span>\u98DF Kanji N4</span>
             </label>
           </div>
 
@@ -2081,14 +2132,14 @@ class FlashcardView {
               <option value="mixed">Mixed Practice</option>
               <option value="reading">Reading (Kana/Romaji)</option>
               <option value="meaning">English Meaning</option>
-              <option value="listening">🎧 Audio-Only Listening</option>
+              <option value="listening">\u{1F3A7} Audio-Only Listening</option>
             </select>
 
             <button class="btn btn-secondary btn-sm" id="btn-toggle-drawing" title="Practice Stroke Writing">
-              ✏️ Drawing Pad
+              \u270F\uFE0F Drawing Pad
             </button>
             <button class="btn btn-warning btn-sm" id="btn-start-arcade" title="60-Second Speed Run Mode">
-              ⚡ 60s Blitz
+              \u26A1 60s Blitz
             </button>
           </div>
         </div>
@@ -2109,7 +2160,7 @@ class FlashcardView {
         <!-- Combo & Speed HUD Banner -->
         <div class="hud-banner" id="regular-hud">
           <div class="hud-stat" id="hud-combo">
-            <span class="hud-icon">⚡</span>
+            <span class="hud-icon">\u26A1</span>
             <span class="hud-value" id="val-combo">0x Combo</span>
           </div>
           <div class="hud-stat" id="hud-srs-box">
@@ -2128,12 +2179,12 @@ class FlashcardView {
             <div class="card-header">
               <span class="card-type-tag" id="card-type-tag">Hiragana</span>
               <button class="btn-icon" id="btn-audio-symbol" title="Play Pronunciation (Space)">
-                🔊
+                \u{1F50A}
               </button>
             </div>
 
             <!-- Big Symbol Display -->
-            <div class="symbol-display" id="symbol-display">水</div>
+            <div class="symbol-display" id="symbol-display">\u6C34</div>
 
             <!-- Interactive Stroke Drawing Pad Canvas -->
             <div class="drawing-pad-container hidden" id="drawing-pad-container">
@@ -2157,13 +2208,13 @@ class FlashcardView {
                 />
                 <span class="ime-hint" id="ime-preview"></span>
               </div>
-              <button class="btn btn-primary" id="btn-submit">Submit (Enter ↵)</button>
+              <button class="btn btn-primary" id="btn-submit">Submit (Enter \u21B5)</button>
             </div>
 
             <!-- Validation Feedback & Revealed Details Box -->
             <div class="result-details-box hidden" id="result-details-box">
               <div class="result-status-banner" id="result-status-banner">
-                <span class="status-icon" id="status-icon">✓</span>
+                <span class="status-icon" id="status-icon">\u2713</span>
                 <span class="status-text" id="status-text">Correct! (+10 XP)</span>
               </div>
 
@@ -2179,18 +2230,18 @@ class FlashcardView {
                 </div>
                 <div class="detail-item" id="box-onyomi">
                   <span class="detail-label">Onyomi</span>
-                  <span class="detail-val" id="detail-onyomi">スイ</span>
+                  <span class="detail-val" id="detail-onyomi">\u30B9\u30A4</span>
                 </div>
                 <div class="detail-item" id="box-kunyomi">
                   <span class="detail-label">Kunyomi</span>
-                  <span class="detail-val" id="detail-kunyomi">みず</span>
+                  <span class="detail-val" id="detail-kunyomi">\u307F\u305A</span>
                 </div>
               </div>
 
               <!-- Kanji Memory Mnemonic Reveal -->
               <div class="mnemonic-card-box hidden" id="mnemonic-card-box">
                 <div class="mnemonic-header">
-                  💡 Memory Mnemonic & Components
+                  \u{1F4A1} Memory Mnemonic & Components
                 </div>
                 <div class="mnemonic-text" id="mnemonic-text"></div>
               </div>
@@ -2200,432 +2251,340 @@ class FlashcardView {
                 <div class="sentence-header">
                   <span class="sentence-title">Japanese Context Sentence</span>
                   <button class="btn-icon btn-sm" id="btn-audio-sentence" title="Play Sentence Audio">
-                    🔊 Play Audio
+                    \u{1F50A} Play Audio
                   </button>
                 </div>
-                <div class="sentence-jp" id="sentence-jp">毎日、冷たい水を飲みます。</div>
+                <div class="sentence-jp" id="sentence-jp">\u6BCE\u65E5\u3001\u51B7\u305F\u3044\u6C34\u3092\u98F2\u307F\u307E\u3059\u3002</div>
                 <div class="sentence-reading" id="sentence-reading">Mainichi, tsumetai mizu o nomimasu.</div>
                 <div class="sentence-en" id="sentence-en">I drink cold water every day.</div>
               </div>
 
-              <button class="btn btn-secondary btn-full" id="btn-next-card">Next Card (Press Enter ↵)</button>
+              <button class="btn btn-secondary btn-full" id="btn-next-card">Next Card (Press Enter \u21B5)</button>
             </div>
           </div>
         </div>
       </div>
     `;
-  }
-
-  attachEventListeners() {
-    const inputEl = document.getElementById('card-user-input');
-    const imePreview = document.getElementById('ime-preview');
-
-    // Live Romaji to Kana preview as user types
-    inputEl.addEventListener('input', (e) => {
-      const converted = romajiToHiragana(e.target.value);
-      if (converted !== e.target.value) {
-        imePreview.textContent = `→ ${converted}`;
-      } else {
-        imePreview.textContent = '';
-      }
-    });
-
-    document.getElementById('btn-submit').addEventListener('click', () => {
-      if (!this.isAnswered) {
-        this.handleAnswerSubmit();
-      } else {
-        this.handleNextCard();
-      }
-    });
-
-    document.getElementById('btn-next-card').addEventListener('click', () => {
-      this.handleNextCard();
-    });
-
-    // Audio Buttons
-    document.getElementById('btn-audio-symbol').addEventListener('click', () => {
-      if (this.deck.currentCard) {
-        audio.speakJapanese(this.deck.currentCard.symbol);
-      }
-    });
-
-    document.getElementById('btn-audio-sentence').addEventListener('click', () => {
-      if (this.deck.currentCard && this.deck.currentCard.sentence) {
-        audio.speakJapanese(this.deck.currentCard.sentence.japanese);
-      }
-    });
-
-    // Drawing Pad Toggle
-    document.getElementById('btn-toggle-drawing').addEventListener('click', () => {
-      this.isDrawingPadVisible = !this.isDrawingPadVisible;
-      const pad = document.getElementById('drawing-pad-container');
-      if (this.isDrawingPadVisible) pad.classList.remove('hidden');
-      else pad.classList.add('hidden');
-    });
-
-    document.getElementById('btn-clear-canvas').addEventListener('click', () => {
-      this.clearCanvas();
-    });
-
-    // Arcade Blitz Buttons
-    document.getElementById('btn-start-arcade').addEventListener('click', () => {
-      this.startArcadeBlitz();
-    });
-
-    document.getElementById('btn-quit-arcade').addEventListener('click', () => {
-      this.endArcadeBlitz();
-    });
-
-    // Pool Toggle Checkboxes
-    const chkHira = document.getElementById('chk-hiragana');
-    const chkKata = document.getElementById('chk-katakana');
-    const chkN5 = document.getElementById('chk-kanji-n5');
-    const chkN4 = document.getElementById('chk-kanji-n4');
-    const selMode = document.getElementById('sel-test-mode');
-
-    const updatePool = () => {
-      this.deck.setPoolOptions({
-        includeHiragana: chkHira.checked,
-        includeKatakana: chkKata.checked,
-        includeKanjiN5: chkN5.checked,
-        includeKanjiN4: chkN4.checked,
-        testMode: selMode.value
+    }
+    attachEventListeners() {
+      const inputEl = document.getElementById("card-user-input");
+      const imePreview = document.getElementById("ime-preview");
+      inputEl.addEventListener("input", (e) => {
+        const converted = romajiToHiragana(e.target.value);
+        if (converted !== e.target.value) {
+          imePreview.textContent = `\u2192 ${converted}`;
+        } else {
+          imePreview.textContent = "";
+        }
       });
-      this.loadCurrentCard();
-    };
-
-    chkHira.addEventListener('change', updatePool);
-    chkKata.addEventListener('change', updatePool);
-    chkN5.addEventListener('change', updatePool);
-    chkN4.addEventListener('change', updatePool);
-    selMode.addEventListener('change', updatePool);
-
-    // Global Window Hotkeys
-    window.addEventListener('keydown', (e) => {
-      const flashcardsPanel = document.getElementById('view-flashcards');
-      if (flashcardsPanel && flashcardsPanel.classList.contains('hidden')) return;
-
-      if (e.key === 'Enter' || e.code === 'NumpadEnter') {
-        e.preventDefault();
+      document.getElementById("btn-submit").addEventListener("click", () => {
         if (!this.isAnswered) {
           this.handleAnswerSubmit();
         } else {
           this.handleNextCard();
         }
-      } else if (e.code === 'Space' && document.activeElement !== inputEl) {
-        e.preventDefault();
+      });
+      document.getElementById("btn-next-card").addEventListener("click", () => {
+        this.handleNextCard();
+      });
+      document.getElementById("btn-audio-symbol").addEventListener("click", () => {
         if (this.deck.currentCard) {
           audio.speakJapanese(this.deck.currentCard.symbol);
         }
-      }
-    });
-  }
-
-  initCanvasDrawing() {
-    const canvas = document.getElementById('stroke-canvas');
-    if (!canvas) return;
-    this.canvasCtx = canvas.getContext('2d');
-    this.canvasCtx.lineWidth = 4;
-    this.canvasCtx.lineCap = 'round';
-    this.canvasCtx.strokeStyle = '#2c3e50';
-
-    const getPos = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
-      };
-    };
-
-    const startDraw = (e) => {
-      this.isDrawing = true;
-      const pos = getPos(e);
-      this.canvasCtx.beginPath();
-      this.canvasCtx.moveTo(pos.x, pos.y);
-    };
-
-    const draw = (e) => {
-      if (!this.isDrawing) return;
-      e.preventDefault();
-      const pos = getPos(e);
-      this.canvasCtx.lineTo(pos.x, pos.y);
-      this.canvasCtx.stroke();
-    };
-
-    const stopDraw = () => {
-      this.isDrawing = false;
-    };
-
-    canvas.addEventListener('mousedown', startDraw);
-    canvas.addEventListener('mousemove', draw);
-    canvas.addEventListener('mouseup', stopDraw);
-    canvas.addEventListener('mouseleave', stopDraw);
-
-    canvas.addEventListener('touchstart', startDraw);
-    canvas.addEventListener('touchmove', draw);
-    canvas.addEventListener('touchend', stopDraw);
-  }
-
-  clearCanvas() {
-    const canvas = document.getElementById('stroke-canvas');
-    if (canvas && this.canvasCtx) {
-      this.canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-  }
-
-  focusInput() {
-    const inputEl = document.getElementById('card-user-input');
-    if (!inputEl) return;
-    inputEl.focus();
-    requestAnimationFrame(() => {
-      inputEl.focus();
-    });
-    setTimeout(() => {
-      inputEl.focus();
-    }, 20);
-  }
-
-  loadCurrentCard() {
-    const card = this.deck.currentCard;
-    if (!card) return;
-
-    this.isAnswered = false;
-    this.cardStartTime = Date.now();
-    this.clearCanvas();
-
-    // Reset Elements
-    const mainCard = document.getElementById('main-card');
-    mainCard.className = 'flashcard card-box';
-
-    document.getElementById('card-type-tag').textContent = card.type.toUpperCase() + (card.jlpt ? ` (${card.jlpt})` : '');
-    
-    // Audio-Only Listening Mode check
-    const isListening = this.deck.testMode === 'listening';
-    const symbolDisplay = document.getElementById('symbol-display');
-    if (isListening) {
-      symbolDisplay.textContent = '🎧 ?';
-      symbolDisplay.classList.add('symbol-concealed');
-    } else {
-      symbolDisplay.textContent = card.symbol;
-      symbolDisplay.classList.remove('symbol-concealed');
-    }
-
-    const inputEl = document.getElementById('card-user-input');
-    inputEl.value = '';
-    inputEl.disabled = false;
-    document.getElementById('ime-preview').textContent = '';
-
-    document.getElementById('input-area').classList.remove('hidden');
-    document.getElementById('result-details-box').classList.add('hidden');
-    document.getElementById('sample-sentence-card').classList.add('hidden');
-    document.getElementById('mnemonic-card-box').classList.add('hidden');
-
-    this.focusInput();
-
-    // Update HUD Stats
-    const stats = this.srs.getItemStats(card.id);
-    document.getElementById('val-srs-box').textContent = `Box ${stats.box} (${this.srs.getBoxLabel(stats.box)})`;
-    document.getElementById('val-combo').textContent = `${this.game.combo}x Combo`;
-
-    const total = this.deck.sessionTotal;
-    const acc = total > 0 ? Math.round((this.deck.sessionCorrect / total) * 100) : 0;
-    document.getElementById('val-session-acc').textContent = `${acc}%`;
-
-    // Auto-speak symbol ONLY if in Listening Mode (where hearing audio IS the test prompt)
-    if (isListening) {
-      audio.speakJapanese(card.symbol, 1.0);
-    }
-  }
-
-  handleAnswerSubmit() {
-    const inputEl = document.getElementById('card-user-input');
-    const val = inputEl.value;
-    if (!val && val !== '0') return;
-
-    const responseTimeMs = Date.now() - this.cardStartTime;
-    const card = this.deck.currentCard;
-    const res = this.deck.submitAnswer(val, responseTimeMs);
-
-    this.isAnswered = true;
-    inputEl.disabled = true;
-
-    // Update Arcade Blitz score if active
-    if (this.isArcadeMode && res.isCorrect) {
-      this.arcadeScore += 100;
-      if (responseTimeMs <= 1200) {
-        this.arcadeTimeLeft += 2; // +2s time bonus for fast answers
-        this.arcadeScore += 50;
-      }
-      document.getElementById('val-arcade-score').textContent = `${this.arcadeScore} pts`;
-      document.getElementById('val-arcade-clock').textContent = `${this.arcadeTimeLeft}s`;
-    }
-
-    // Update SRS & Gamification
-    this.srs.recordAnswer(card.id, res.isCorrect, responseTimeMs);
-    const gameRes = this.game.recordAnswerResult(res.isCorrect, responseTimeMs, card, this.srs);
-
-    // Audio sound FX
-    if (res.isCorrect) {
-      audio.playCorrectSound();
-      if (gameRes.leveledUp) {
-        setTimeout(() => audio.playLevelUpFanfare(), 300);
-      }
-    } else {
-      audio.playMistakeSound();
-    }
-
-    // UI Updates
-    this.renderResultDetails(card, res, gameRes);
-    if (this.onUpdateGlobalStats) this.onUpdateGlobalStats();
-  }
-
-  renderResultDetails(card, res, gameRes) {
-    const mainCard = document.getElementById('main-card');
-    mainCard.classList.add(res.isCorrect ? 'card-correct' : 'card-incorrect');
-
-    // Reveal symbol if it was concealed in listening mode
-    document.getElementById('symbol-display').textContent = card.symbol;
-    document.getElementById('symbol-display').classList.remove('symbol-concealed');
-
-    document.getElementById('input-area').classList.add('hidden');
-    const resultBox = document.getElementById('result-details-box');
-    resultBox.classList.remove('hidden');
-
-    const statusBanner = document.getElementById('result-status-banner');
-    statusBanner.className = `result-status-banner ${res.isCorrect ? 'banner-correct' : 'banner-incorrect'}`;
-    document.getElementById('status-icon').textContent = res.isCorrect ? '✓' : '✕';
-
-    let text = res.isCorrect ? `Correct! (+${gameRes.xpGained} XP)` : `Incorrect. The answer is ${card.romaji || card.meanings.join(', ')}`;
-    if (gameRes.leveledUp) {
-      text += ` 🎉 LEVEL UP! Reached Level ${gameRes.level}: ${gameRes.levelTitle}`;
-    }
-    document.getElementById('status-text').textContent = text;
-
-    // Populate Details Grid
-    document.getElementById('detail-romaji').textContent = card.romaji || 'N/A';
-    document.getElementById('detail-meanings').textContent = (card.meanings || []).join(', ');
-
-    const boxOnyomi = document.getElementById('box-onyomi');
-    const boxKunyomi = document.getElementById('box-kunyomi');
-    if (card.onyomi && card.onyomi.length > 0) {
-      boxOnyomi.classList.remove('hidden');
-      document.getElementById('detail-onyomi').textContent = card.onyomi.join(', ');
-    } else {
-      boxOnyomi.classList.add('hidden');
-    }
-
-    if (card.kunyomi && card.kunyomi.length > 0) {
-      boxKunyomi.classList.remove('hidden');
-      document.getElementById('detail-kunyomi').textContent = card.kunyomi.join(', ');
-    } else {
-      boxKunyomi.classList.add('hidden');
-    }
-
-    // Reveal Kanji Memory Mnemonic if available
-    const mnemonicBox = document.getElementById('mnemonic-card-box');
-    if (card.mnemonic || (card.components && card.components.length > 0)) {
-      mnemonicBox.classList.remove('hidden');
-      let mText = '';
-      if (card.components) mText += `<strong>Components:</strong> ${card.components.join(' + ')}<br>`;
-      if (card.mnemonic) mText += card.mnemonic;
-      document.getElementById('mnemonic-text').innerHTML = mText;
-    } else {
-      mnemonicBox.classList.add('hidden');
-    }
-
-    // Play pronunciation audio now that answer is revealed (in normal visual mode)
-    if (this.deck.testMode !== 'listening') {
-      setTimeout(() => audio.speakJapanese(card.symbol, 1.0), 300);
-    }
-
-    // Sample Sentence Reveal for Kanji / Vocabulary
-    const sentenceCard = document.getElementById('sample-sentence-card');
-    if (card.sentence) {
-      sentenceCard.classList.remove('hidden');
-      document.getElementById('sentence-jp').textContent = card.sentence.japanese;
-      document.getElementById('sentence-reading').textContent = card.sentence.reading;
-      document.getElementById('sentence-en').textContent = card.sentence.english;
-
-      if (res.isCorrect) {
-        setTimeout(() => audio.speakJapanese(card.sentence.japanese, 0.85), 900);
-      }
-    } else {
-      sentenceCard.classList.add('hidden');
-    }
-  }
-
-  handleNextCard() {
-    this.deck.nextCard();
-    this.loadCurrentCard();
-  }
-
-  // --- 60s Arcade Blitz Engine ---
-  startArcadeBlitz() {
-    this.isArcadeMode = true;
-    this.arcadeTimeLeft = 60;
-    this.arcadeScore = 0;
-
-    document.getElementById('arcade-banner').classList.remove('hidden');
-    document.getElementById('regular-hud').classList.add('hidden');
-    document.getElementById('val-arcade-clock').textContent = `${this.arcadeTimeLeft}s`;
-    document.getElementById('val-arcade-score').textContent = `0 pts`;
-
-    if (this.arcadeTimerId) clearInterval(this.arcadeTimerId);
-    this.arcadeTimerId = setInterval(() => {
-      this.arcadeTimeLeft -= 1;
-      document.getElementById('val-arcade-clock').textContent = `${this.arcadeTimeLeft}s`;
-      if (this.arcadeTimeLeft <= 0) {
+      });
+      document.getElementById("btn-audio-sentence").addEventListener("click", () => {
+        if (this.deck.currentCard && this.deck.currentCard.sentence) {
+          audio.speakJapanese(this.deck.currentCard.sentence.japanese);
+        }
+      });
+      document.getElementById("btn-toggle-drawing").addEventListener("click", () => {
+        this.isDrawingPadVisible = !this.isDrawingPadVisible;
+        const pad = document.getElementById("drawing-pad-container");
+        if (this.isDrawingPadVisible) pad.classList.remove("hidden");
+        else pad.classList.add("hidden");
+      });
+      document.getElementById("btn-clear-canvas").addEventListener("click", () => {
+        this.clearCanvas();
+      });
+      document.getElementById("btn-start-arcade").addEventListener("click", () => {
+        this.startArcadeBlitz();
+      });
+      document.getElementById("btn-quit-arcade").addEventListener("click", () => {
         this.endArcadeBlitz();
-        alert(`⚡ TIME'S UP! Arcade Blitz Complete!\nFinal Score: ${this.arcadeScore} points!`);
-      }
-    }, 1000);
-
-    this.loadCurrentCard();
-  }
-
-  endArcadeBlitz() {
-    this.isArcadeMode = false;
-    if (this.arcadeTimerId) {
-      clearInterval(this.arcadeTimerId);
-      this.arcadeTimerId = null;
+      });
+      const chkHira = document.getElementById("chk-hiragana");
+      const chkKata = document.getElementById("chk-katakana");
+      const chkN5 = document.getElementById("chk-kanji-n5");
+      const chkN4 = document.getElementById("chk-kanji-n4");
+      const selMode = document.getElementById("sel-test-mode");
+      const updatePool = () => {
+        this.deck.setPoolOptions({
+          includeHiragana: chkHira.checked,
+          includeKatakana: chkKata.checked,
+          includeKanjiN5: chkN5.checked,
+          includeKanjiN4: chkN4.checked,
+          testMode: selMode.value
+        });
+        this.loadCurrentCard();
+      };
+      chkHira.addEventListener("change", updatePool);
+      chkKata.addEventListener("change", updatePool);
+      chkN5.addEventListener("change", updatePool);
+      chkN4.addEventListener("change", updatePool);
+      selMode.addEventListener("change", updatePool);
+      window.addEventListener("keydown", (e) => {
+        const flashcardsPanel = document.getElementById("view-flashcards");
+        if (flashcardsPanel && flashcardsPanel.classList.contains("hidden")) return;
+        if (e.key === "Enter" || e.code === "NumpadEnter") {
+          e.preventDefault();
+          if (!this.isAnswered) {
+            this.handleAnswerSubmit();
+          } else {
+            this.handleNextCard();
+          }
+        } else if (e.code === "Space" && document.activeElement !== inputEl) {
+          e.preventDefault();
+          if (this.deck.currentCard) {
+            audio.speakJapanese(this.deck.currentCard.symbol);
+          }
+        }
+      });
     }
-    document.getElementById('arcade-banner').classList.add('hidden');
-    document.getElementById('regular-hud').classList.remove('hidden');
-  }
-}
+    initCanvasDrawing() {
+      const canvas = document.getElementById("stroke-canvas");
+      if (!canvas) return;
+      this.canvasCtx = canvas.getContext("2d");
+      this.canvasCtx.lineWidth = 4;
+      this.canvasCtx.lineCap = "round";
+      this.canvasCtx.strokeStyle = "#2c3e50";
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: clientX - rect.left,
+          y: clientY - rect.top
+        };
+      };
+      const startDraw = (e) => {
+        this.isDrawing = true;
+        const pos = getPos(e);
+        this.canvasCtx.beginPath();
+        this.canvasCtx.moveTo(pos.x, pos.y);
+      };
+      const draw = (e) => {
+        if (!this.isDrawing) return;
+        e.preventDefault();
+        const pos = getPos(e);
+        this.canvasCtx.lineTo(pos.x, pos.y);
+        this.canvasCtx.stroke();
+      };
+      const stopDraw = () => {
+        this.isDrawing = false;
+      };
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", draw);
+      canvas.addEventListener("mouseup", stopDraw);
+      canvas.addEventListener("mouseleave", stopDraw);
+      canvas.addEventListener("touchstart", startDraw);
+      canvas.addEventListener("touchmove", draw);
+      canvas.addEventListener("touchend", stopDraw);
+    }
+    clearCanvas() {
+      const canvas = document.getElementById("stroke-canvas");
+      if (canvas && this.canvasCtx) {
+        this.canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    focusInput() {
+      const inputEl = document.getElementById("card-user-input");
+      if (!inputEl) return;
+      inputEl.focus();
+      requestAnimationFrame(() => {
+        inputEl.focus();
+      });
+      setTimeout(() => {
+        inputEl.focus();
+      }, 20);
+    }
+    loadCurrentCard() {
+      const card = this.deck.currentCard;
+      if (!card) return;
+      this.isAnswered = false;
+      this.cardStartTime = Date.now();
+      this.clearCanvas();
+      const mainCard = document.getElementById("main-card");
+      mainCard.className = "flashcard card-box";
+      document.getElementById("card-type-tag").textContent = card.type.toUpperCase() + (card.jlpt ? ` (${card.jlpt})` : "");
+      const isListening = this.deck.testMode === "listening";
+      const symbolDisplay = document.getElementById("symbol-display");
+      if (isListening) {
+        symbolDisplay.textContent = "\u{1F3A7} ?";
+        symbolDisplay.classList.add("symbol-concealed");
+      } else {
+        symbolDisplay.textContent = card.symbol;
+        symbolDisplay.classList.remove("symbol-concealed");
+      }
+      const inputEl = document.getElementById("card-user-input");
+      inputEl.value = "";
+      inputEl.disabled = false;
+      document.getElementById("ime-preview").textContent = "";
+      document.getElementById("input-area").classList.remove("hidden");
+      document.getElementById("result-details-box").classList.add("hidden");
+      document.getElementById("sample-sentence-card").classList.add("hidden");
+      document.getElementById("mnemonic-card-box").classList.add("hidden");
+      this.focusInput();
+      const stats = this.srs.getItemStats(card.id);
+      document.getElementById("val-srs-box").textContent = `Box ${stats.box} (${this.srs.getBoxLabel(stats.box)})`;
+      document.getElementById("val-combo").textContent = `${this.game.combo}x Combo`;
+      const total = this.deck.sessionTotal;
+      const acc = total > 0 ? Math.round(this.deck.sessionCorrect / total * 100) : 0;
+      document.getElementById("val-session-acc").textContent = `${acc}%`;
+      if (isListening) {
+        audio.speakJapanese(card.symbol, 1);
+      }
+    }
+    handleAnswerSubmit() {
+      const inputEl = document.getElementById("card-user-input");
+      const val = inputEl.value;
+      if (!val && val !== "0") return;
+      const responseTimeMs = Date.now() - this.cardStartTime;
+      const card = this.deck.currentCard;
+      const res = this.deck.submitAnswer(val, responseTimeMs);
+      this.isAnswered = true;
+      inputEl.disabled = true;
+      if (this.isArcadeMode && res.isCorrect) {
+        this.arcadeScore += 100;
+        if (responseTimeMs <= 1200) {
+          this.arcadeTimeLeft += 2;
+          this.arcadeScore += 50;
+        }
+        document.getElementById("val-arcade-score").textContent = `${this.arcadeScore} pts`;
+        document.getElementById("val-arcade-clock").textContent = `${this.arcadeTimeLeft}s`;
+      }
+      this.srs.recordAnswer(card.id, res.isCorrect, responseTimeMs);
+      const gameRes = this.game.recordAnswerResult(res.isCorrect, responseTimeMs, card, this.srs);
+      if (res.isCorrect) {
+        audio.playCorrectSound();
+        if (gameRes.leveledUp) {
+          setTimeout(() => audio.playLevelUpFanfare(), 300);
+        }
+      } else {
+        audio.playMistakeSound();
+      }
+      this.renderResultDetails(card, res, gameRes);
+      if (this.onUpdateGlobalStats) this.onUpdateGlobalStats();
+    }
+    renderResultDetails(card, res, gameRes) {
+      const mainCard = document.getElementById("main-card");
+      mainCard.classList.add(res.isCorrect ? "card-correct" : "card-incorrect");
+      document.getElementById("symbol-display").textContent = card.symbol;
+      document.getElementById("symbol-display").classList.remove("symbol-concealed");
+      document.getElementById("input-area").classList.add("hidden");
+      const resultBox = document.getElementById("result-details-box");
+      resultBox.classList.remove("hidden");
+      const statusBanner = document.getElementById("result-status-banner");
+      statusBanner.className = `result-status-banner ${res.isCorrect ? "banner-correct" : "banner-incorrect"}`;
+      document.getElementById("status-icon").textContent = res.isCorrect ? "\u2713" : "\u2715";
+      let text = res.isCorrect ? `Correct! (+${gameRes.xpGained} XP)` : `Incorrect. The answer is ${card.romaji || card.meanings.join(", ")}`;
+      if (gameRes.leveledUp) {
+        text += ` \u{1F389} LEVEL UP! Reached Level ${gameRes.level}: ${gameRes.levelTitle}`;
+      }
+      document.getElementById("status-text").textContent = text;
+      document.getElementById("detail-romaji").textContent = card.romaji || "N/A";
+      document.getElementById("detail-meanings").textContent = (card.meanings || []).join(", ");
+      const boxOnyomi = document.getElementById("box-onyomi");
+      const boxKunyomi = document.getElementById("box-kunyomi");
+      if (card.onyomi && card.onyomi.length > 0) {
+        boxOnyomi.classList.remove("hidden");
+        document.getElementById("detail-onyomi").textContent = card.onyomi.join(", ");
+      } else {
+        boxOnyomi.classList.add("hidden");
+      }
+      if (card.kunyomi && card.kunyomi.length > 0) {
+        boxKunyomi.classList.remove("hidden");
+        document.getElementById("detail-kunyomi").textContent = card.kunyomi.join(", ");
+      } else {
+        boxKunyomi.classList.add("hidden");
+      }
+      const mnemonicBox = document.getElementById("mnemonic-card-box");
+      if (card.mnemonic || card.components && card.components.length > 0) {
+        mnemonicBox.classList.remove("hidden");
+        let mText = "";
+        if (card.components) mText += `<strong>Components:</strong> ${card.components.join(" + ")}<br>`;
+        if (card.mnemonic) mText += card.mnemonic;
+        document.getElementById("mnemonic-text").innerHTML = mText;
+      } else {
+        mnemonicBox.classList.add("hidden");
+      }
+      if (this.deck.testMode !== "listening") {
+        setTimeout(() => audio.speakJapanese(card.symbol, 1), 300);
+      }
+      const sentenceCard = document.getElementById("sample-sentence-card");
+      if (card.sentence) {
+        sentenceCard.classList.remove("hidden");
+        document.getElementById("sentence-jp").textContent = card.sentence.japanese;
+        document.getElementById("sentence-reading").textContent = card.sentence.reading;
+        document.getElementById("sentence-en").textContent = card.sentence.english;
+        if (res.isCorrect) {
+          setTimeout(() => audio.speakJapanese(card.sentence.japanese, 0.85), 900);
+        }
+      } else {
+        sentenceCard.classList.add("hidden");
+      }
+    }
+    handleNextCard() {
+      this.deck.nextCard();
+      this.loadCurrentCard();
+    }
+    // --- 60s Arcade Blitz Engine ---
+    startArcadeBlitz() {
+      this.isArcadeMode = true;
+      this.arcadeTimeLeft = 60;
+      this.arcadeScore = 0;
+      document.getElementById("arcade-banner").classList.remove("hidden");
+      document.getElementById("regular-hud").classList.add("hidden");
+      document.getElementById("val-arcade-clock").textContent = `${this.arcadeTimeLeft}s`;
+      document.getElementById("val-arcade-score").textContent = `0 pts`;
+      if (this.arcadeTimerId) clearInterval(this.arcadeTimerId);
+      this.arcadeTimerId = setInterval(() => {
+        this.arcadeTimeLeft -= 1;
+        document.getElementById("val-arcade-clock").textContent = `${this.arcadeTimeLeft}s`;
+        if (this.arcadeTimeLeft <= 0) {
+          this.endArcadeBlitz();
+          alert(`\u26A1 TIME'S UP! Arcade Blitz Complete!
+Final Score: ${this.arcadeScore} points!`);
+        }
+      }, 1e3);
+      this.loadCurrentCard();
+    }
+    endArcadeBlitz() {
+      this.isArcadeMode = false;
+      if (this.arcadeTimerId) {
+        clearInterval(this.arcadeTimerId);
+        this.arcadeTimerId = null;
+      }
+      document.getElementById("arcade-banner").classList.add("hidden");
+      document.getElementById("regular-hud").classList.remove("hidden");
+    }
+  };
 
-
-  /**
- * FlashMe Japan - Japanese Symbol Codex Reference View
- * Provides complete interactive searchable catalog for Hiragana, Katakana, and Beginner N5/N4 Kanji,
- * printable cheat sheet engine, custom CSV/JSON deck importer, and etymological mnemonic inspector.
- */
-
-
-
-
-
-
-class CodexView {
-  constructor(container, srsEngine, onImportCustomItems) {
-    this.container = container;
-    this.srs = srsEngine;
-    this.onImportCustomItems = onImportCustomItems;
-
-    this.allSymbols = [...HIRAGANA_DATA, ...KATAKANA_DATA, ...KANJI_DATA];
-    this.activeCategory = 'all';
-    this.searchQuery = '';
-    this.selectedSymbol = null;
-
-    this.render();
-    this.attachEventListeners();
-    this.filterAndRenderGrid();
-  }
-
-  render() {
-    this.container.innerHTML = `
+  // js/views/codexView.js
+  var CodexView = class {
+    constructor(container, srsEngine, onImportCustomItems) {
+      this.container = container;
+      this.srs = srsEngine;
+      this.onImportCustomItems = onImportCustomItems;
+      this.allSymbols = [...HIRAGANA_DATA, ...KATAKANA_DATA, ...KANJI_DATA];
+      this.activeCategory = "all";
+      this.searchQuery = "";
+      this.selectedSymbol = null;
+      this.render();
+      this.attachEventListeners();
+      this.filterAndRenderGrid();
+    }
+    render() {
+      this.container.innerHTML = `
       <div class="codex-layout">
         <!-- Codex Header & Search Controls -->
         <div class="codex-header card-box">
@@ -2636,10 +2595,10 @@ class CodexView {
             </div>
             <div style="display: flex; gap: 8px;">
               <button class="btn btn-secondary" id="btn-print-codex" title="Print Paper Cheat Sheet or Export PDF">
-                🖨️ Print Cheat Sheet
+                \u{1F5A8}\uFE0F Print Cheat Sheet
               </button>
               <button class="btn btn-primary" id="btn-import-custom-deck" title="Import Custom CSV or JSON Deck">
-                📥 Import Custom Deck
+                \u{1F4E5} Import Custom Deck
               </button>
               <input type="file" id="file-import-custom" class="hidden" accept=".csv, .json" />
             </div>
@@ -2648,10 +2607,10 @@ class CodexView {
           <!-- Category Tabs -->
           <div class="codex-tabs">
             <button class="tab-btn active" data-cat="all">All Symbols (${this.allSymbols.length})</button>
-            <button class="tab-btn" data-cat="hiragana">あ Hiragana (${HIRAGANA_DATA.length})</button>
-            <button class="tab-btn" data-cat="katakana">ア Katakana (${KATAKANA_DATA.length})</button>
-            <button class="tab-btn" data-cat="kanji-n5">日 Kanji N5 (${KANJI_DATA.filter(k=>k.jlpt==='N5').length})</button>
-            <button class="tab-btn" data-cat="kanji-n4">食 Kanji N4 (${KANJI_DATA.filter(k=>k.jlpt==='N4').length})</button>
+            <button class="tab-btn" data-cat="hiragana">\u3042 Hiragana (${HIRAGANA_DATA.length})</button>
+            <button class="tab-btn" data-cat="katakana">\u30A2 Katakana (${KATAKANA_DATA.length})</button>
+            <button class="tab-btn" data-cat="kanji-n5">\u65E5 Kanji N5 (${KANJI_DATA.filter((k) => k.jlpt === "N5").length})</button>
+            <button class="tab-btn" data-cat="kanji-n4">\u98DF Kanji N4 (${KANJI_DATA.filter((k) => k.jlpt === "N4").length})</button>
           </div>
 
           <!-- Search Bar -->
@@ -2672,152 +2631,127 @@ class CodexView {
         <!-- Detailed Character Modal Inspector -->
         <div class="modal-overlay hidden" id="codex-modal-overlay">
           <div class="codex-modal card-box">
-            <button class="modal-close-btn" id="btn-modal-close">✕</button>
+            <button class="modal-close-btn" id="btn-modal-close">\u2715</button>
             <div class="modal-content" id="codex-modal-content"></div>
           </div>
         </div>
       </div>
     `;
-  }
-
-  attachEventListeners() {
-    // Search input
-    const searchInput = document.getElementById('codex-search-input');
-    searchInput.addEventListener('input', (e) => {
-      this.searchQuery = e.target.value.trim().toLowerCase();
-      this.filterAndRenderGrid();
-    });
-
-    // Tab buttons
-    const tabBtns = this.container.querySelectorAll('.tab-btn');
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        this.activeCategory = btn.dataset.cat;
+    }
+    attachEventListeners() {
+      const searchInput = document.getElementById("codex-search-input");
+      searchInput.addEventListener("input", (e) => {
+        this.searchQuery = e.target.value.trim().toLowerCase();
         this.filterAndRenderGrid();
       });
-    });
-
-    // Print Button
-    document.getElementById('btn-print-codex').addEventListener('click', () => {
-      window.print();
-    });
-
-    // Custom Deck Import Button
-    const customFileInput = document.getElementById('file-import-custom');
-    document.getElementById('btn-import-custom-deck').addEventListener('click', () => {
-      customFileInput.click();
-    });
-
-    customFileInput.addEventListener('change', (e) => {
-      if (e.target.files && e.target.files[0]) {
-        this.handleCustomFileImport(e.target.files[0]);
-      }
-    });
-
-    // Modal Close
-    document.getElementById('btn-modal-close').addEventListener('click', () => {
-      this.closeModal();
-    });
-
-    document.getElementById('codex-modal-overlay').addEventListener('click', (e) => {
-      if (e.target.id === 'codex-modal-overlay') {
+      const tabBtns = this.container.querySelectorAll(".tab-btn");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          this.activeCategory = btn.dataset.cat;
+          this.filterAndRenderGrid();
+        });
+      });
+      document.getElementById("btn-print-codex").addEventListener("click", () => {
+        window.print();
+      });
+      const customFileInput = document.getElementById("file-import-custom");
+      document.getElementById("btn-import-custom-deck").addEventListener("click", () => {
+        customFileInput.click();
+      });
+      customFileInput.addEventListener("change", (e) => {
+        if (e.target.files && e.target.files[0]) {
+          this.handleCustomFileImport(e.target.files[0]);
+        }
+      });
+      document.getElementById("btn-modal-close").addEventListener("click", () => {
         this.closeModal();
-      }
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') this.closeModal();
-    });
-  }
-
-  handleCustomFileImport(file) {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      try {
-        const text = e.target.result;
-        let items = [];
-        if (file.name.endsWith('.json')) {
-          const parsed = JSON.parse(text);
-          items = Array.isArray(parsed) ? parsed : (parsed.items || []);
-        } else {
-          // CSV Parser (symbol, romaji, meaning, type)
-          const lines = text.split('\n');
-          lines.forEach((line, idx) => {
-            const parts = line.split(',').map(p => p.trim());
-            if (parts.length >= 3 && parts[0] && parts[0] !== 'symbol') {
-              items.push({
-                id: `custom_${idx}_${Date.now()}`,
-                symbol: parts[0],
-                type: parts[3] || 'custom',
-                romaji: parts[1],
-                meanings: [parts[2]]
-              });
-            }
-          });
+      });
+      document.getElementById("codex-modal-overlay").addEventListener("click", (e) => {
+        if (e.target.id === "codex-modal-overlay") {
+          this.closeModal();
         }
-
-        if (items.length === 0) {
-          alert('No valid entries were found in the imported file.');
-          return;
-        }
-
-        this.allSymbols.push(...items);
-        this.filterAndRenderGrid();
-        alert(`Successfully imported ${items.length} custom vocabulary cards!`);
-
-        if (this.onImportCustomItems) {
-          this.onImportCustomItems(items);
-        }
-      } catch (err) {
-        alert(`Import Error: ${err.message}`);
-      }
-    };
-    reader.readAsText(file);
-  }
-
-  filterAndRenderGrid() {
-    let filtered = this.allSymbols;
-
-    if (this.activeCategory === 'hiragana') {
-      filtered = filtered.filter(s => s.type === 'hiragana');
-    } else if (this.activeCategory === 'katakana') {
-      filtered = filtered.filter(s => s.type === 'katakana');
-    } else if (this.activeCategory === 'kanji-n5') {
-      filtered = filtered.filter(s => s.type === 'kanji' && s.jlpt === 'N5');
-    } else if (this.activeCategory === 'kanji-n4') {
-      filtered = filtered.filter(s => s.type === 'kanji' && s.jlpt === 'N4');
-    }
-
-    if (this.searchQuery) {
-      filtered = filtered.filter(item => {
-        const symbolMatch = item.symbol.includes(this.searchQuery);
-        const romajiMatch = item.romaji && item.romaji.toLowerCase().includes(this.searchQuery);
-        const meaningMatch = item.meanings && item.meanings.some(m => m.toLowerCase().includes(this.searchQuery));
-        const onyomiMatch = item.onyomi && item.onyomi.some(o => o.toLowerCase().includes(this.searchQuery));
-        const kunyomiMatch = item.kunyomi && item.kunyomi.some(k => k.toLowerCase().includes(this.searchQuery));
-        return symbolMatch || romajiMatch || meaningMatch || onyomiMatch || kunyomiMatch;
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") this.closeModal();
       });
     }
-
-    document.getElementById('codex-count-badge').textContent = `Showing ${filtered.length} symbols`;
-
-    const gridEl = document.getElementById('codex-symbol-grid');
-    if (filtered.length === 0) {
-      gridEl.innerHTML = `<div class="empty-grid-msg">No symbols matching "${this.searchQuery}" were found.</div>`;
-      return;
+    handleCustomFileImport(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const text = e.target.result;
+          let items = [];
+          if (file.name.endsWith(".json")) {
+            const parsed = JSON.parse(text);
+            items = Array.isArray(parsed) ? parsed : parsed.items || [];
+          } else {
+            const lines = text.split("\n");
+            lines.forEach((line, idx) => {
+              const parts = line.split(",").map((p) => p.trim());
+              if (parts.length >= 3 && parts[0] && parts[0] !== "symbol") {
+                items.push({
+                  id: `custom_${idx}_${Date.now()}`,
+                  symbol: parts[0],
+                  type: parts[3] || "custom",
+                  romaji: parts[1],
+                  meanings: [parts[2]]
+                });
+              }
+            });
+          }
+          if (items.length === 0) {
+            alert("No valid entries were found in the imported file.");
+            return;
+          }
+          this.allSymbols.push(...items);
+          this.filterAndRenderGrid();
+          alert(`Successfully imported ${items.length} custom vocabulary cards!`);
+          if (this.onImportCustomItems) {
+            this.onImportCustomItems(items);
+          }
+        } catch (err) {
+          alert(`Import Error: ${err.message}`);
+        }
+      };
+      reader.readAsText(file);
     }
-
-    gridEl.innerHTML = filtered.map(item => {
-      const stats = this.srs.getItemStats(item.id);
-      const mainReading = item.romaji || (item.kunyomi ? item.kunyomi[0] : (item.onyomi ? item.onyomi[0] : ''));
-      const mainMeaning = item.meanings ? item.meanings[0] : '';
-
-      return `
+    filterAndRenderGrid() {
+      let filtered = this.allSymbols;
+      if (this.activeCategory === "hiragana") {
+        filtered = filtered.filter((s) => s.type === "hiragana");
+      } else if (this.activeCategory === "katakana") {
+        filtered = filtered.filter((s) => s.type === "katakana");
+      } else if (this.activeCategory === "kanji-n5") {
+        filtered = filtered.filter((s) => s.type === "kanji" && s.jlpt === "N5");
+      } else if (this.activeCategory === "kanji-n4") {
+        filtered = filtered.filter((s) => s.type === "kanji" && s.jlpt === "N4");
+      }
+      if (this.searchQuery) {
+        filtered = filtered.filter((item) => {
+          const symbolMatch = item.symbol.includes(this.searchQuery);
+          const romajiMatch = item.romaji && item.romaji.toLowerCase().includes(this.searchQuery);
+          const meaningMatch = item.meanings && item.meanings.some((m) => m.toLowerCase().includes(this.searchQuery));
+          const onyomiMatch = item.onyomi && item.onyomi.some((o) => o.toLowerCase().includes(this.searchQuery));
+          const kunyomiMatch = item.kunyomi && item.kunyomi.some((k) => k.toLowerCase().includes(this.searchQuery));
+          return symbolMatch || romajiMatch || meaningMatch || onyomiMatch || kunyomiMatch;
+        });
+      }
+      document.getElementById("codex-count-badge").textContent = `Showing ${filtered.length} symbols`;
+      const gridEl = document.getElementById("codex-symbol-grid");
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<div class="empty-grid-msg">No symbols matching "${this.searchQuery}" were found.</div>`;
+        return;
+      }
+      gridEl.innerHTML = filtered.map((item) => {
+        const stats = this.srs.getItemStats(item.id);
+        const mainReading = item.romaji || (item.kunyomi ? item.kunyomi[0] : item.onyomi ? item.onyomi[0] : "");
+        const mainMeaning = item.meanings ? item.meanings[0] : "";
+        return `
         <div class="codex-card card-box" data-id="${item.id}">
           <div class="codex-card-top">
-            <span class="codex-type-badge">${item.type.toUpperCase()}${item.jlpt ? ' ' + item.jlpt : ''}</span>
+            <span class="codex-type-badge">${item.type.toUpperCase()}${item.jlpt ? " " + item.jlpt : ""}</span>
             <span class="codex-srs-dot box-${stats.box}" title="SRS Stage: ${this.srs.getBoxLabel(stats.box)}"></span>
           </div>
           <div class="codex-symbol">${item.symbol}</div>
@@ -2825,29 +2759,25 @@ class CodexView {
           <div class="codex-meaning">${mainMeaning}</div>
         </div>
       `;
-    }).join('');
-
-    gridEl.querySelectorAll('.codex-card').forEach(cardEl => {
-      cardEl.addEventListener('click', () => {
-        const id = cardEl.dataset.id;
-        const item = this.allSymbols.find(s => s.id === id);
-        if (item) this.openDetailModal(item);
+      }).join("");
+      gridEl.querySelectorAll(".codex-card").forEach((cardEl) => {
+        cardEl.addEventListener("click", () => {
+          const id = cardEl.dataset.id;
+          const item = this.allSymbols.find((s) => s.id === id);
+          if (item) this.openDetailModal(item);
+        });
       });
-    });
-  }
-
-  openDetailModal(item) {
-    this.selectedSymbol = item;
-    const stats = this.srs.getItemStats(item.id);
-    const overlay = document.getElementById('codex-modal-overlay');
-    const content = document.getElementById('codex-modal-content');
-
-    const accuracy = stats.totalSeen > 0 ? Math.round((stats.correctCount / stats.totalSeen) * 100) : 0;
-
-    content.innerHTML = `
+    }
+    openDetailModal(item) {
+      this.selectedSymbol = item;
+      const stats = this.srs.getItemStats(item.id);
+      const overlay = document.getElementById("codex-modal-overlay");
+      const content = document.getElementById("codex-modal-content");
+      const accuracy = stats.totalSeen > 0 ? Math.round(stats.correctCount / stats.totalSeen * 100) : 0;
+      content.innerHTML = `
       <div class="modal-header">
-        <span class="badge badge-primary">${item.type.toUpperCase()}${item.jlpt ? ' ' + item.jlpt : ''}</span>
-        <button class="btn-icon" id="btn-modal-audio" title="Play Audio">🔊 Play Speech</button>
+        <span class="badge badge-primary">${item.type.toUpperCase()}${item.jlpt ? " " + item.jlpt : ""}</span>
+        <button class="btn-icon" id="btn-modal-audio" title="Play Audio">\u{1F50A} Play Speech</button>
       </div>
 
       <div class="modal-symbol-large">${item.symbol}</div>
@@ -2855,61 +2785,61 @@ class CodexView {
       <div class="modal-details-grid">
         <div class="modal-detail-box">
           <span class="modal-label">Romaji / Reading</span>
-          <span class="modal-value">${item.romaji || 'N/A'}</span>
+          <span class="modal-value">${item.romaji || "N/A"}</span>
         </div>
         <div class="modal-detail-box">
           <span class="modal-label">English Meanings</span>
-          <span class="modal-value">${(item.meanings || []).join(', ')}</span>
+          <span class="modal-value">${(item.meanings || []).join(", ")}</span>
         </div>
         ${item.onyomi ? `
           <div class="modal-detail-box">
             <span class="modal-label">Onyomi (Chinese)</span>
-            <span class="modal-value">${item.onyomi.join(', ')}</span>
+            <span class="modal-value">${item.onyomi.join(", ")}</span>
           </div>
-        ` : ''}
+        ` : ""}
         ${item.kunyomi ? `
           <div class="modal-detail-box">
             <span class="modal-label">Kunyomi (Japanese)</span>
-            <span class="modal-value">${item.kunyomi.join(', ')}</span>
+            <span class="modal-value">${item.kunyomi.join(", ")}</span>
           </div>
-        ` : ''}
+        ` : ""}
         ${item.strokes ? `
           <div class="modal-detail-box">
             <span class="modal-label">Stroke Count</span>
             <span class="modal-value">${item.strokes} strokes</span>
           </div>
-        ` : ''}
+        ` : ""}
         ${item.radical ? `
           <div class="modal-detail-box">
             <span class="modal-label">Radical</span>
             <span class="modal-value">${item.radical}</span>
           </div>
-        ` : ''}
+        ` : ""}
       </div>
 
       <!-- Memory Mnemonic Reveal -->
-      ${(item.mnemonic || item.components) ? `
+      ${item.mnemonic || item.components ? `
         <div class="modal-sentence-box">
           <div class="modal-sentence-header">
-            <span>💡 Memory Mnemonic & Components</span>
+            <span>\u{1F4A1} Memory Mnemonic & Components</span>
           </div>
-          ${item.components ? `<div style="font-size:0.85rem; margin-bottom:4px;"><strong>Components:</strong> ${item.components.join(' + ')}</div>` : ''}
-          <div style="font-size:0.9rem; color:var(--text-main);">${item.mnemonic || ''}</div>
+          ${item.components ? `<div style="font-size:0.85rem; margin-bottom:4px;"><strong>Components:</strong> ${item.components.join(" + ")}</div>` : ""}
+          <div style="font-size:0.9rem; color:var(--text-main);">${item.mnemonic || ""}</div>
         </div>
-      ` : ''}
+      ` : ""}
 
       <!-- Sample Context Sentence -->
       ${item.sentence ? `
         <div class="modal-sentence-box">
           <div class="modal-sentence-header">
             <span>Context Sentence</span>
-            <button class="btn-icon btn-sm" id="btn-modal-sentence-audio">🔊 Play Sentence</button>
+            <button class="btn-icon btn-sm" id="btn-modal-sentence-audio">\u{1F50A} Play Sentence</button>
           </div>
           <div class="modal-sentence-jp">${item.sentence.japanese}</div>
           <div class="modal-sentence-reading">${item.sentence.reading}</div>
           <div class="modal-sentence-en">${item.sentence.english}</div>
         </div>
-      ` : ''}
+      ` : ""}
 
       <!-- Mastery & SRS Stats -->
       <div class="modal-mastery-box">
@@ -2917,74 +2847,51 @@ class CodexView {
         <div class="mastery-stats-row">
           <span>SRS Stage: <strong>Box ${stats.box} (${this.srs.getBoxLabel(stats.box)})</strong></span>
           <span>Accuracy: <strong>${accuracy}%</strong> (${stats.correctCount}/${stats.totalSeen})</span>
-          <span>Avg Speed: <strong>${stats.avgResponseTimeMs ? (stats.avgResponseTimeMs/1000).toFixed(1) + 's' : 'N/A'}</strong></span>
+          <span>Avg Speed: <strong>${stats.avgResponseTimeMs ? (stats.avgResponseTimeMs / 1e3).toFixed(1) + "s" : "N/A"}</strong></span>
         </div>
       </div>
     `;
-
-    overlay.classList.remove('hidden');
-
-    document.getElementById('btn-modal-audio').addEventListener('click', () => {
-      audio.speakJapanese(item.symbol);
-    });
-
-    const btnSentAudio = document.getElementById('btn-modal-sentence-audio');
-    if (btnSentAudio && item.sentence) {
-      btnSentAudio.addEventListener('click', () => {
-        audio.speakJapanese(item.sentence.japanese);
+      overlay.classList.remove("hidden");
+      document.getElementById("btn-modal-audio").addEventListener("click", () => {
+        audio.speakJapanese(item.symbol);
       });
+      const btnSentAudio = document.getElementById("btn-modal-sentence-audio");
+      if (btnSentAudio && item.sentence) {
+        btnSentAudio.addEventListener("click", () => {
+          audio.speakJapanese(item.sentence.japanese);
+        });
+      }
+      audio.speakJapanese(item.symbol);
     }
+    closeModal() {
+      document.getElementById("codex-modal-overlay").classList.add("hidden");
+    }
+  };
 
-    audio.speakJapanese(item.symbol);
-  }
-
-  closeModal() {
-    document.getElementById('codex-modal-overlay').classList.add('hidden');
-  }
-}
-
-
-  /**
- * FlashMe Japan - Gamification Metrics & Stats Dashboard View
- * Displays level XP progress, reaction speed grades, SRS stage distributions, problem character heatmaps, and achievement badges.
- */
-
-
-
-class StatsView {
-  constructor(container, srsEngine, gamificationEngine, onPracticeWeakest) {
-    this.container = container;
-    this.srs = srsEngine;
-    this.game = gamificationEngine;
-    this.onPracticeWeakest = onPracticeWeakest;
-
-    this.render();
-  }
-
-  update() {
-    this.render();
-  }
-
-  render() {
-    const levelInfo = this.game.getLevelInfo();
-    const nextLevelInfo = this.game.getNextLevelInfo();
-    const allItems = this.srs.getProblemSymbols([], 0); // Need all items
-    const srsCounts = this.srs.getSRSBreakdown(this.srs.getProblemSymbols([], 0));
-
-    // Calculate Speed Grade
-    const totalSeen = this.game.totalCardsReviewed;
-    const overallAcc = totalSeen > 0 ? Math.round((this.game.totalCorrect / totalSeen) * 100) : 0;
-
-    // Calculate XP Progress %
-    const xpCurrentInLevel = this.game.xp - levelInfo.xpRequired;
-    const xpNeededForNext = nextLevelInfo.xpRequired - levelInfo.xpRequired;
-    const xpPercent = xpNeededForNext > 0 ? Math.min(100, Math.round((xpCurrentInLevel / xpNeededForNext) * 100)) : 100;
-
-    // Get Top 5 Problem Symbols
-    // We pass all items from srs
-    const problemItems = this.srs.getProblemSymbols(this.game.allItems || [], 5);
-
-    this.container.innerHTML = `
+  // js/views/statsView.js
+  var StatsView = class {
+    constructor(container, srsEngine, gamificationEngine, onPracticeWeakest) {
+      this.container = container;
+      this.srs = srsEngine;
+      this.game = gamificationEngine;
+      this.onPracticeWeakest = onPracticeWeakest;
+      this.render();
+    }
+    update() {
+      this.render();
+    }
+    render() {
+      const levelInfo = this.game.getLevelInfo();
+      const nextLevelInfo = this.game.getNextLevelInfo();
+      const allItems = this.srs.getProblemSymbols([], 0);
+      const srsCounts = this.srs.getSRSBreakdown(this.srs.getProblemSymbols([], 0));
+      const totalSeen = this.game.totalCardsReviewed;
+      const overallAcc = totalSeen > 0 ? Math.round(this.game.totalCorrect / totalSeen * 100) : 0;
+      const xpCurrentInLevel = this.game.xp - levelInfo.xpRequired;
+      const xpNeededForNext = nextLevelInfo.xpRequired - levelInfo.xpRequired;
+      const xpPercent = xpNeededForNext > 0 ? Math.min(100, Math.round(xpCurrentInLevel / xpNeededForNext * 100)) : 100;
+      const problemItems = this.srs.getProblemSymbols(this.game.allItems || [], 5);
+      this.container.innerHTML = `
       <div class="stats-dashboard">
         <div class="stats-header card-box">
           <h2> Learning Metrics & Performance Dashboard</h2>
@@ -2996,7 +2903,7 @@ class StatsView {
           <!-- Card 1: XP & Rank Level -->
           <div class="metric-card card-box">
             <div class="metric-card-top">
-              <span class="metric-icon">👑</span>
+              <span class="metric-icon">\u{1F451}</span>
               <span class="metric-title">Level ${this.game.level} Rank</span>
             </div>
             <div class="rank-name">${levelInfo.title}</div>
@@ -3009,7 +2916,7 @@ class StatsView {
           <!-- Card 2: Streak & Daily Goal -->
           <div class="metric-card card-box">
             <div class="metric-card-top">
-              <span class="metric-icon">🔥</span>
+              <span class="metric-icon">\u{1F525}</span>
               <span class="metric-title">Daily Study Streak</span>
             </div>
             <div class="stat-highlight">${this.game.dailyStreak} Days</div>
@@ -3017,14 +2924,14 @@ class StatsView {
               <span>Today's Cards: <strong>${this.game.dailyCardsDone} / ${this.game.dailyCardTarget}</strong></span>
             </div>
             <div class="daily-progress-bar-container">
-              <div class="daily-progress-bar" style="width: ${Math.min(100, Math.round((this.game.dailyCardsDone / this.game.dailyCardTarget) * 100))}%;"></div>
+              <div class="daily-progress-bar" style="width: ${Math.min(100, Math.round(this.game.dailyCardsDone / this.game.dailyCardTarget * 100))}%;"></div>
             </div>
           </div>
 
           <!-- Card 3: Overall Accuracy & Speed -->
           <div class="metric-card card-box">
             <div class="metric-card-top">
-              <span class="metric-icon">🎯</span>
+              <span class="metric-icon">\u{1F3AF}</span>
               <span class="metric-title">Overall Accuracy</span>
             </div>
             <div class="stat-highlight">${overallAcc}%</div>
@@ -3064,219 +2971,246 @@ class StatsView {
         <div class="problem-section card-box">
           <div class="section-header-row">
             <div>
-              <h3>⚠️ Top Problem Characters (Lowest Accuracy)</h3>
+              <h3>\u26A0\uFE0F Top Problem Characters (Lowest Accuracy)</h3>
               <p class="section-desc">Symbols you get wrong most often. Practice these to build speed!</p>
             </div>
             ${problemItems.length > 0 ? `
-              <button class="btn btn-warning" id="btn-practice-weakest">🎯 Practice Weakest Characters</button>
-            ` : ''}
+              <button class="btn btn-warning" id="btn-practice-weakest">\u{1F3AF} Practice Weakest Characters</button>
+            ` : ""}
           </div>
 
           <div class="problem-grid">
             ${problemItems.length === 0 ? `
               <div class="empty-msg">No problem characters detected yet! Keep practicing cards to see insights.</div>
-            ` : problemItems.map(p => `
+            ` : problemItems.map((p) => `
               <div class="problem-card card-box">
                 <div class="problem-symbol">${p.item.symbol}</div>
                 <div class="problem-reading">${p.item.romaji || p.item.meanings[0]}</div>
                 <div class="problem-acc">Accuracy: ${Math.round(p.accuracy * 100)}%</div>
                 <div class="problem-wrong">${p.stats.wrongCount} mistakes</div>
               </div>
-            `).join('')}
+            `).join("")}
           </div>
         </div>
 
         <!-- Achievement Badges Gallery -->
         <div class="achievements-section card-box">
-          <h3>🏆 Unlockable Achievements (${this.game.unlockedAchievements.length} / ${ACHIEVEMENTS.length})</h3>
+          <h3>\u{1F3C6} Unlockable Achievements (${this.game.unlockedAchievements.length} / ${ACHIEVEMENTS.length})</h3>
           <div class="badges-grid">
-            ${ACHIEVEMENTS.map(badge => {
-              const isUnlocked = this.game.unlockedAchievements.includes(badge.id);
-              return `
-                <div class="badge-card card-box ${isUnlocked ? 'unlocked' : 'locked'}">
+            ${ACHIEVEMENTS.map((badge) => {
+        const isUnlocked = this.game.unlockedAchievements.includes(badge.id);
+        return `
+                <div class="badge-card card-box ${isUnlocked ? "unlocked" : "locked"}">
                   <div class="badge-icon">${badge.icon}</div>
                   <div class="badge-info">
                     <div class="badge-title">${badge.title}</div>
                     <div class="badge-desc">${badge.description}</div>
-                    <div class="badge-status">${isUnlocked ? '✓ Unlocked' : '🔒 Locked'}</div>
+                    <div class="badge-status">${isUnlocked ? "\u2713 Unlocked" : "\u{1F512} Locked"}</div>
                   </div>
                 </div>
               `;
-            }).join('')}
+      }).join("")}
           </div>
         </div>
       </div>
     `;
+      const btnPractice = document.getElementById("btn-practice-weakest");
+      if (btnPractice) {
+        btnPractice.addEventListener("click", () => {
+          if (this.onPracticeWeakest) {
+            const items = problemItems.map((p) => p.item);
+            this.onPracticeWeakest(items);
+          }
+        });
+      }
+    }
+  };
 
-    const btnPractice = document.getElementById('btn-practice-weakest');
-    if (btnPractice) {
-      btnPractice.addEventListener('click', () => {
-        if (this.onPracticeWeakest) {
-          const items = problemItems.map(p => p.item);
-          this.onPracticeWeakest(items);
+  // js/utils/storage.js
+  var STORAGE_KEY = "flashme_japan_app_data_v1";
+  var isPlainObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+  function sanitize(data) {
+    if (!isPlainObject(data)) return null;
+    const clean = {};
+    if (isPlainObject(data.srs)) clean.srs = data.srs;
+    if (isPlainObject(data.gamification)) clean.gamification = data.gamification;
+    if (typeof data.theme === "string") clean.theme = data.theme;
+    if (typeof data.lastSaved === "string") clean.lastSaved = data.lastSaved;
+    return clean;
+  }
+  function loadStoredData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      return sanitize(JSON.parse(raw));
+    } catch (err) {
+      console.error("Failed to parse stored local data:", err);
+      return null;
+    }
+  }
+  function saveStoredData(data) {
+    try {
+      const fullData = {
+        ...data,
+        lastSaved: (/* @__PURE__ */ new Date()).toISOString()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fullData));
+      return true;
+    } catch (err) {
+      console.error("Failed to save data to localStorage:", err);
+      return false;
+    }
+  }
+  function exportProgressToJSON(srsData, gamificationData) {
+    const exportPayload = {
+      appName: "FlashMe Japan",
+      version: "1.0.0",
+      exportedAt: (/* @__PURE__ */ new Date()).toISOString(),
+      srs: srsData,
+      gamification: gamificationData
+    };
+    const blob = new Blob([JSON.stringify(exportPayload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `flashme_japan_backup_${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  function importProgressFromJSON(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!isPlainObject(data) || data.appName !== "FlashMe Japan" || !isPlainObject(data.srs) || !isPlainObject(data.gamification)) {
+            reject(new Error("Invalid FlashMe Japan backup file format."));
+            return;
+          }
+          const clean = sanitize(data);
+          saveStoredData(clean);
+          resolve(clean);
+        } catch (err) {
+          reject(new Error("Failed to parse backup JSON file."));
+        }
+      };
+      reader.onerror = () => reject(new Error("Failed to read file."));
+      reader.readAsText(file);
+    });
+  }
+
+  // js/app.js
+  var FlashMeApp = class {
+    constructor() {
+      this.savedData = loadStoredData() || {};
+      this.srs = new SRSEngine(this.savedData.srs || {});
+      this.game = new GamificationEngine(this.savedData.gamification || {});
+      this.deck = new FlashcardEngine();
+      this.game.allItems = this.deck.getAllItems();
+      this.currentView = "flashcards";
+      this.initUI();
+      this.initViews();
+      this.updateHeaderStats();
+      this.applyTheme(this.savedData.theme || "washi");
+    }
+    initUI() {
+      const navFlashcards = document.getElementById("nav-flashcards");
+      const navCodex = document.getElementById("nav-codex");
+      const navStats = document.getElementById("nav-stats");
+      navFlashcards.addEventListener("click", () => this.switchView("flashcards"));
+      navCodex.addEventListener("click", () => this.switchView("codex"));
+      navStats.addEventListener("click", () => this.switchView("stats"));
+      document.getElementById("btn-export-usb").addEventListener("click", () => {
+        exportProgressToJSON(this.srs.exportData(), this.game.exportData());
+      });
+      const fileInput = document.getElementById("file-import-usb");
+      document.getElementById("btn-import-usb").addEventListener("click", () => {
+        fileInput.click();
+      });
+      fileInput.addEventListener("change", async (e) => {
+        if (e.target.files && e.target.files[0]) {
+          try {
+            const data = await importProgressFromJSON(e.target.files[0]);
+            alert("Progress successfully restored from USB backup file!");
+            window.location.reload();
+          } catch (err) {
+            alert(`Import Error: ${err.message}`);
+          }
         }
       });
+      const themeSelect = document.getElementById("theme-select");
+      themeSelect.value = this.savedData.theme || "washi";
+      themeSelect.addEventListener("change", (e) => {
+        this.applyTheme(e.target.value);
+      });
     }
-  }
-}
-
-
-  // --- MAIN APP ENTRY ---
-  /**
- * FlashMe Japan - Main Application Controller
- * Manages view routing, header updates, theme switching, and USB data persistence.
- */
-
-
-
-
-
-
-
-
-
-class FlashMeApp {
-  constructor() {
-    this.savedData = loadStoredData() || {};
-
-    this.srs = new SRSEngine(this.savedData.srs || {});
-    this.game = new GamificationEngine(this.savedData.gamification || {});
-    this.deck = new FlashcardEngine();
-
-    // Attach all items to game for stats calculations
-    this.game.allItems = this.deck.getAllItems();
-
-    this.currentView = 'flashcards'; // 'flashcards', 'codex', 'stats'
-
-    this.initUI();
-    this.initViews();
-    this.updateHeaderStats();
-    this.applyTheme(this.savedData.theme || 'washi');
-  }
-
-  initUI() {
-    // Navigation Buttons
-    const navFlashcards = document.getElementById('nav-flashcards');
-    const navCodex = document.getElementById('nav-codex');
-    const navStats = document.getElementById('nav-stats');
-
-    navFlashcards.addEventListener('click', () => this.switchView('flashcards'));
-    navCodex.addEventListener('click', () => this.switchView('codex'));
-    navStats.addEventListener('click', () => this.switchView('stats'));
-
-    // USB Backup / Restore Buttons
-    document.getElementById('btn-export-usb').addEventListener('click', () => {
-      exportProgressToJSON(this.srs.exportData(), this.game.exportData());
-    });
-
-    const fileInput = document.getElementById('file-import-usb');
-    document.getElementById('btn-import-usb').addEventListener('click', () => {
-      fileInput.click();
-    });
-
-    fileInput.addEventListener('change', async (e) => {
-      if (e.target.files && e.target.files[0]) {
-        try {
-          const data = await importProgressFromJSON(e.target.files[0]);
-          alert('Progress successfully restored from USB backup file!');
-          window.location.reload();
-        } catch (err) {
-          alert(`Import Error: ${err.message}`);
+    initViews() {
+      const flashcardContainer = document.getElementById("view-flashcards");
+      const codexContainer = document.getElementById("view-codex");
+      const statsContainer = document.getElementById("view-stats");
+      this.flashcardView = new FlashcardView(
+        flashcardContainer,
+        this.deck,
+        this.srs,
+        this.game,
+        () => this.onStatsUpdated()
+      );
+      this.codexView = new CodexView(
+        codexContainer,
+        this.srs
+      );
+      this.statsView = new StatsView(
+        statsContainer,
+        this.srs,
+        this.game,
+        (problemItems) => {
+          this.deck.loadCustomDeck(problemItems);
+          this.switchView("flashcards");
         }
-      }
-    });
-
-    // Theme Selector
-    const themeSelect = document.getElementById('theme-select');
-    themeSelect.value = this.savedData.theme || 'washi';
-    themeSelect.addEventListener('change', (e) => {
-      this.applyTheme(e.target.value);
-    });
-  }
-
-  initViews() {
-    const flashcardContainer = document.getElementById('view-flashcards');
-    const codexContainer = document.getElementById('view-codex');
-    const statsContainer = document.getElementById('view-stats');
-
-    this.flashcardView = new FlashcardView(
-      flashcardContainer, 
-      this.deck, 
-      this.srs, 
-      this.game, 
-      () => this.onStatsUpdated()
-    );
-
-    this.codexView = new CodexView(
-      codexContainer, 
-      this.srs
-    );
-
-    this.statsView = new StatsView(
-      statsContainer, 
-      this.srs, 
-      this.game,
-      (problemItems) => {
-        this.deck.loadCustomDeck(problemItems);
-        this.switchView('flashcards');
-      }
-    );
-  }
-
-  onStatsUpdated() {
-    this.updateHeaderStats();
-    saveStoredData({
-      srs: this.srs.exportData(),
-      gamification: this.game.exportData(),
-      theme: document.documentElement.dataset.theme || 'washi'
-    });
-  }
-
-  updateHeaderStats() {
-    const levelInfo = this.game.getLevelInfo();
-    const nextLevelInfo = this.game.getNextLevelInfo();
-
-    document.getElementById('header-rank-title').textContent = levelInfo.title;
-    document.getElementById('header-streak-val').textContent = `${this.game.dailyStreak} d`;
-
-    const xpCurrent = this.game.xp - levelInfo.xpRequired;
-    const xpNeeded = nextLevelInfo.xpRequired - levelInfo.xpRequired;
-    const pct = xpNeeded > 0 ? Math.min(100, Math.round((xpCurrent / xpNeeded) * 100)) : 100;
-
-    document.getElementById('header-xp-fill').style.width = `${pct}%`;
-  }
-
-  switchView(viewName) {
-    this.currentView = viewName;
-
-    // Toggle Nav Buttons
-    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-    document.getElementById(`nav-${viewName}`).classList.add('active');
-
-    // Toggle View Containers
-    document.querySelectorAll('.view-panel').forEach(panel => panel.classList.add('hidden'));
-    document.getElementById(`view-${viewName}`).classList.remove('hidden');
-
-    if (viewName === 'stats') {
-      this.statsView.update();
-    } else if (viewName === 'codex') {
-      this.codexView.filterAndRenderGrid();
+      );
     }
-  }
-
-  applyTheme(themeName) {
-    document.documentElement.dataset.theme = themeName;
-    saveStoredData({
-      srs: this.srs.exportData(),
-      gamification: this.game.exportData(),
-      theme: themeName
-    });
-  }
-}
-
-// Initialize application on DOM ready
-document.addEventListener('DOMContentLoaded', () => {
-  window.app = new FlashMeApp();
-});
-
+    onStatsUpdated() {
+      this.updateHeaderStats();
+      saveStoredData({
+        srs: this.srs.exportData(),
+        gamification: this.game.exportData(),
+        theme: document.documentElement.dataset.theme || "washi"
+      });
+    }
+    updateHeaderStats() {
+      const levelInfo = this.game.getLevelInfo();
+      const nextLevelInfo = this.game.getNextLevelInfo();
+      document.getElementById("header-rank-title").textContent = levelInfo.title;
+      document.getElementById("header-streak-val").textContent = `${this.game.dailyStreak} d`;
+      const xpCurrent = this.game.xp - levelInfo.xpRequired;
+      const xpNeeded = nextLevelInfo.xpRequired - levelInfo.xpRequired;
+      const pct = xpNeeded > 0 ? Math.min(100, Math.round(xpCurrent / xpNeeded * 100)) : 100;
+      document.getElementById("header-xp-fill").style.width = `${pct}%`;
+    }
+    switchView(viewName) {
+      this.currentView = viewName;
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
+      document.getElementById(`nav-${viewName}`).classList.add("active");
+      document.querySelectorAll(".view-panel").forEach((panel) => panel.classList.add("hidden"));
+      document.getElementById(`view-${viewName}`).classList.remove("hidden");
+      if (viewName === "stats") {
+        this.statsView.update();
+      } else if (viewName === "codex") {
+        this.codexView.filterAndRenderGrid();
+      }
+    }
+    applyTheme(themeName) {
+      document.documentElement.dataset.theme = themeName;
+      saveStoredData({
+        srs: this.srs.exportData(),
+        gamification: this.game.exportData(),
+        theme: themeName
+      });
+    }
+  };
+  document.addEventListener("DOMContentLoaded", () => {
+    window.app = new FlashMeApp();
+  });
 })();

@@ -5,11 +5,27 @@
 
 const STORAGE_KEY = 'flashme_japan_app_data_v1';
 
+const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+/**
+ * Keeps only well-formed sections of saved data, so a damaged or hand-edited
+ * save can never stop the app from starting.
+ */
+function sanitize(data) {
+  if (!isPlainObject(data)) return null;
+  const clean = {};
+  if (isPlainObject(data.srs)) clean.srs = data.srs;
+  if (isPlainObject(data.gamification)) clean.gamification = data.gamification;
+  if (typeof data.theme === 'string') clean.theme = data.theme;
+  if (typeof data.lastSaved === 'string') clean.lastSaved = data.lastSaved;
+  return clean;
+}
+
 export function loadStoredData() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    return JSON.parse(raw);
+    return sanitize(JSON.parse(raw));
   } catch (err) {
     console.error('Failed to parse stored local data:', err);
     return null;
@@ -62,12 +78,13 @@ export function importProgressFromJSON(file) {
     reader.onload = (e) => {
       try {
         const data = JSON.parse(e.target.result);
-        if (data.appName !== 'FlashMe Japan' || !data.srs || !data.gamification) {
+        if (!isPlainObject(data) || data.appName !== 'FlashMe Japan' || !isPlainObject(data.srs) || !isPlainObject(data.gamification)) {
           reject(new Error('Invalid FlashMe Japan backup file format.'));
           return;
         }
-        saveStoredData(data);
-        resolve(data);
+        const clean = sanitize(data);
+        saveStoredData(clean);
+        resolve(clean);
       } catch (err) {
         reject(new Error('Failed to parse backup JSON file.'));
       }

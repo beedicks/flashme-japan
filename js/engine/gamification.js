@@ -18,41 +18,51 @@ export const LEVEL_TITLES = [
   { level: 10, title: '漢字王 (Kanji King)', xpRequired: 5000 }
 ];
 
+// Local calendar date (YYYY-MM-DD). toISOString() is UTC, which rolls the
+// streak over at the wrong time for anyone not on UTC.
+function localDateKey(d = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+const asArray = (v) => (Array.isArray(v) ? v : []);
+const asNumber = (v, fallback) => (Number.isFinite(v) ? v : fallback);
+
 export class GamificationEngine {
   constructor(savedData = {}) {
-    this.xp = savedData.xp || 0;
-    this.level = savedData.level || 1;
-    this.combo = savedData.combo || 0;
-    this.maxCombo = savedData.maxCombo || 0;
-    this.dailyStreak = savedData.dailyStreak || 1;
-    this.lastStudyDate = savedData.lastStudyDate || null;
-    this.dailyCardTarget = savedData.dailyCardTarget || 30;
-    this.dailyCardsDone = savedData.dailyCardsDone || 0;
-    this.dailyGoalsCompletedCount = savedData.dailyGoalsCompletedCount || 0;
-    this.unlockedAchievements = savedData.unlockedAchievements || [];
-    this.totalCorrect = savedData.totalCorrect || 0;
-    this.totalCardsReviewed = savedData.totalCardsReviewed || 0;
-    this.fastStreak = savedData.fastStreak || 0;
+    this.xp = asNumber(savedData.xp, 0);
+    this.level = asNumber(savedData.level, 1);
+    this.combo = asNumber(savedData.combo, 0);
+    this.maxCombo = asNumber(savedData.maxCombo, 0);
+    this.dailyStreak = asNumber(savedData.dailyStreak, 1);
+    this.lastStudyDate = /^\d{4}-\d{2}-\d{2}$/.test(savedData.lastStudyDate) ? savedData.lastStudyDate : null;
+    this.dailyCardTarget = asNumber(savedData.dailyCardTarget, 30);
+    this.dailyCardsDone = asNumber(savedData.dailyCardsDone, 0);
+    this.dailyGoalsCompletedCount = asNumber(savedData.dailyGoalsCompletedCount, 0);
+    this.unlockedAchievements = asArray(savedData.unlockedAchievements);
+    this.totalCorrect = asNumber(savedData.totalCorrect, 0);
+    this.totalCardsReviewed = asNumber(savedData.totalCardsReviewed, 0);
+    this.fastStreak = asNumber(savedData.fastStreak, 0);
 
     // Track reviewed items by category for achievement unlocks
-    this.reviewedHiraganaIds = new Set(savedData.reviewedHiraganaIds || []);
-    this.reviewedKatakanaIds = new Set(savedData.reviewedKatakanaIds || []);
-    this.reviewedKanjiIds = new Set(savedData.reviewedKanjiIds || []);
-    this.sentencesHeardCount = savedData.sentencesHeardCount || 0;
+    this.reviewedHiraganaIds = new Set(asArray(savedData.reviewedHiraganaIds));
+    this.reviewedKatakanaIds = new Set(asArray(savedData.reviewedKatakanaIds));
+    this.reviewedKanjiIds = new Set(asArray(savedData.reviewedKanjiIds));
+    this.sentencesHeardCount = asNumber(savedData.sentencesHeardCount, 0);
 
     this.checkDailyStreak();
   }
 
   checkDailyStreak() {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDateKey();
     if (!this.lastStudyDate) {
       this.lastStudyDate = today;
       return;
     }
 
-    const last = new Date(this.lastStudyDate);
-    const curr = new Date(today);
-    const diffDays = Math.floor((curr - last) / (1000 * 60 * 60 * 24));
+    const last = new Date(this.lastStudyDate + 'T00:00:00');
+    const curr = new Date(today + 'T00:00:00');
+    const diffDays = Math.round((curr - last) / (1000 * 60 * 60 * 24));
 
     if (diffDays === 1) {
       // Studied yesterday, continue streak
@@ -67,7 +77,7 @@ export class GamificationEngine {
   }
 
   recordAnswerResult(isCorrect, responseTimeMs = 2000, item = null, srsEngine = null) {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = localDateKey();
     if (this.lastStudyDate !== today) {
       const last = new Date(this.lastStudyDate || today);
       const curr = new Date(today);

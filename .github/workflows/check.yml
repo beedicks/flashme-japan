@@ -1,0 +1,20 @@
+name: Build check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: npm ci
+      - name: Rebuild the bundle
+        run: npm run build
+      - name: Bundle must match the sources
+        run: git diff --exit-code -- js/app.bundle.js
+      - run: npm run check

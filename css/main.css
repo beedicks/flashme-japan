@@ -340,3 +340,12 @@ body {
   border-top: 1px solid var(--panel-border);
   background-color: var(--panel-bg);
 }
+
+/* Small screens: let the header wrap instead of overflowing */
+@media (max-width: 760px) {
+  .app-header { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+  .app-nav { order: 3; width: 100%; display: flex; overflow-x: auto; gap: 6px; }
+  .app-nav .nav-btn { flex: 1 0 auto; white-space: nowrap; }
+  .header-gamification { flex-wrap: wrap; gap: 8px; }
+  .logo-sub { display: none; }
+}

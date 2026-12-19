@@ -1,57 +1,62 @@
-# 🏯 FlashMe Japan - Portable Symbol Trainer & Exhaustive Codex
+# FlashMe Japan
 
-**FlashMe Japan** is a lightweight, USB-portable flashcard repository and learning suite for the Japanese language. It is designed to accelerate symbol recognition speed for **Hiragana**, **Katakana**, and **Beginner JLPT N5/N4 Kanji**, featuring authentic sample sentences with English translations, real-time keyboard IME input, speech audio playback, 50 gamified achievements, XP/Level progression, and an exhaustive reference Codex.
+[![Build check](https://github.com/beedicks/flashme-japan/actions/workflows/check.yml/badge.svg)](https://github.com/beedicks/flashme-japan/actions/workflows/check.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
----
+An offline flashcard trainer for reading Japanese. It covers all 104 hiragana, 116 katakana and 60 beginner kanji (40 JLPT N5, 20 N4), with spaced repetition, typed answers, spoken audio and a searchable reference codex.
 
-## 📖 Application Codex & Reference Manuals
+It's a plain HTML/JS app with no server and no account. Open `index.html` and it runs, even from a USB stick.
 
-Along with the interactive application, two standalone reference specifications are included in this directory:
-- [**CODEX.txt**](file:///c:/Users/BrianDixon/Documents/FlashMe_Japan/CODEX.txt): Exhaustive technical, operational, and architectural specification detailing everything about the application, how it was built, what it does, and what it MUST NOT do.
-- [**JAPANESE_CODEX.md**](file:///c:/Users/BrianDixon/Documents/FlashMe_Japan/JAPANESE_CODEX.md): Complete reference dictionary for all 104 Hiragana, 116 Katakana, and JLPT N5/N4 Kanji with stroke counts, radicals, readings, and sample sentences with English translations!
+## Features
 
----
+- **Typed answers with live kana conversion:** type romaji (`ka`, `shi`, `mizu`) and it converts to kana as you go. Answers are checked against romaji, kana readings and English meanings.
+- **Spaced repetition:** a five-box Leitner system moves each character up as you get it right and back down when you miss it.
+- **Kanji context:** kanji cards show a sample sentence with reading and translation once you answer.
+- **Spoken audio:** uses your browser's built-in Japanese voice if one is installed, so there are no audio files.
+- **Drawing pad and 60-second blitz** for practicing stroke shapes and speed.
+- **Codex:** browse and search every character, with readings, meanings, stroke counts and your own stats for each one.
+- **Progress and badges:** XP levels, a daily streak, a most-missed list with a one-click review deck, and 50 achievements.
+- **Portable progress:** saves in your browser automatically, and **Save USB / Load USB** exports or restores a JSON backup so you can move between computers.
+- **Four themes**, and a layout that works on phones.
 
-## 🚀 How to Run Mobile / via USB Flash Drive
+## Run it
 
-1. **Zero Installation Needed**: Copy the entire `FlashMe_Japan` folder directly onto any USB flash drive or portable drive.
-2. **Launch Instantly**: Double-click `index.html` on any device (Windows, Mac, Linux). It opens immediately in Microsoft Edge, Google Chrome, Firefox, or Safari without requiring Node.js, Python, or web servers!
-3. **Save/Load USB Progress**:
-   - All study stats, daily streaks, level XP, and SRS mastery stages are automatically saved to your browser local storage.
-   - Use the **💾 Save USB** button in the top right to download a 1-click JSON backup file (`flashme_japan_backup.json`) directly onto your USB stick.
-   - Use the **📂 Load USB** button to restore your progress when plugging your USB drive into a different PC!
+Download or clone the repo, then open `index.html` in any modern browser (Chrome, Edge, Firefox or Safari). Nothing to install.
 
----
+Fonts load from Google Fonts when you're online. Offline, the app falls back to your system's Japanese fonts.
 
-## ⭐ Core Features
+### Keyboard
 
-### 🎴 1. Keyboard-Driven Interactive Flashcards
-- **Live Romaji-to-Kana Auto-IME**: Type Romaji (e.g. `mizu`, `ka`, `shitsu`, `water`) and watch it automatically match or convert to Japanese Kana as you type.
-- **Answer Validation**: Instant verification against Romaji, Hiragana/Katakana readings, and English meanings.
-- **Context Sentences & Translations**: Correctly answering Kanji cards reveals an authentic Japanese sample sentence with Furigana/Romaji breakdown and English translation.
-- **Native Audio Speech (`ja-JP`)**: Built-in speech synthesis plays native Japanese audio for both symbols and sample sentences!
+| Key | Action |
+| --- | --- |
+| `Enter` | Submit the answer, or go to the next card |
+| `Space` | Replay the audio (when the answer box isn't focused) |
+| `Esc` | Close the character details in the codex |
 
-### 📖 2. Exhaustive Japanese Symbol Codex
-- **Comprehensive Catalog**: Browse, search, and filter every single character in Japanese:
-  - **Hiragana**: Basic Gojūon (46), Dakuon & Handakuon (25), Yōon Digraphs (36).
-  - **Katakana**: Basic Gojūon (46), Dakuon (25), Yōon (36), Extended Katakana loanwords (12).
-  - **Kanji (N5 & N4)**: Fundamental Kanji entries.
-- **Interactive Character Inspector Modal**: Click any symbol to inspect Onyomi, Kunyomi, English meanings, stroke count, radicals, personal mastery stats, and hear native pronunciation.
+## Development
 
-### 🎮 3. Gamification & Metric Analytics (50 Achievements)
-- **XP & Level Progression**: Level up from *見習い (Apprentice)* to *漢字王 (Kanji King)*.
-- **Combo Multipliers & Sound Effects**: Earn 1.2x - 2.0x XP multipliers for 5x, 10x, and 20x correct streaks with synthesized sound chimes!
-- **Daily Streak & Goals**: Track consecutive study days and complete your daily card targets.
-- **Problem Character Heatmap**: Automatically identifies your top 5 most missed characters with a 1-click **"Practice Weakest Characters"** review deck!
-- **50 Unlockable Achievements**: Badges across 8 categories (*Kana Hero*, *Speed Demon*, *Century Club*, *Rising Bushi*, etc.).
+The source lives in `js/` as ES modules. Browsers block modules on `file://`, so `index.html` loads a single generated file, `js/app.bundle.js`. After editing anything in `js/`, rebuild it:
 
----
+```bash
+npm install
+npm run build
+```
 
-## ⌨️ Keyboard Shortcuts
+```
+js/
+  app.js          app controller: routing, header, themes, backup
+  engine/         spaced repetition, flashcard deck, kana input, gamification
+  views/          flashcards, codex, stats screens
+  data/           hiragana, katakana, kanji and achievement lists
+  utils/          storage and audio
+css/              one stylesheet per screen
+```
 
-| Shortcut Key | Action |
-| :--- | :--- |
-| `Enter` ↵ | Submit answer / Advance to next card |
-| `Space` | Replay native Japanese speech audio |
-| `1` / `2` / `3` / `4` | Self-grading confidence buttons (*1: Again*, *2: Hard*, *3: Good*, *4: Easy*) |
-| `Esc` | Close character modal inspector |
+`CODEX.txt` describes how the app is put together, and `JAPANESE_CODEX.md` is a printable reference of every character in the app.
+
+## Privacy
+
+Everything stays on your machine. Progress is kept in your browser's local storage under one key (`flashme_japan_app_data_v1`), and the app sends no data anywhere. Clearing your browser's site data resets it.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -10,7 +10,8 @@ export class SRSEngine {
   }
 
   getItemStats(itemId) {
-    if (!this.progress[itemId]) {
+    const existing = this.progress[itemId];
+    if (!existing || typeof existing !== 'object' || !(existing.box >= 1 && existing.box <= 5)) {
       this.progress[itemId] = {
         box: 1, // 1: New, 2: Learning, 3: Review, 4: Advanced, 5: Mastered
         totalSeen: 0,

@@ -55,7 +55,7 @@ css/              one stylesheet per screen
 
 ## Privacy
 
-Everything stays on your machine. Progress is kept in your browser's local storage under one key (`flashme_japan_app_data_v1`), and the app sends no data anywhere. Clearing your browser's site data resets it.
+Study progress stays in your browser under `flashme_japan_app_data_v1`. When you're online, the page requests fonts from Google Fonts. Use **Save USB** before clearing site data so you can restore your progress.
 
 ## License
 
